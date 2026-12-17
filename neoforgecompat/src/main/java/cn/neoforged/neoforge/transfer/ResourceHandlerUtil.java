@@ -286,6 +286,10 @@ public final class ResourceHandlerUtil {
             int size = from.size();
 
             for (int index = 0; index < size; ++index) {
+                // 槽位数可能随搬运内容变化（例如多流体储罐未满时会多出一个空槽），越界时直接结束
+                if (index >= from.size()) {
+                    break;
+                }
                 T fromResource = from.getResource(index);
                 if (fromResource.isEmpty() || !filter.test(fromResource)) continue;
 
@@ -395,6 +399,10 @@ public final class ResourceHandlerUtil {
             int size = from.size();
 
             for (int index = 0; index < size; ++index) {
+                // 槽位数可能随搬运内容变化（例如多流体储罐未满时会多出一个空槽），越界时直接结束
+                if (index >= from.size()) {
+                    break;
+                }
                 T fromResource = from.getResource(index);
 
                 // Either select the first resource that matches the filter, or continue moving if it matches the previously selected resource.

@@ -68,19 +68,26 @@ public class SmelteryTank<T extends MantleBlockEntity & ISmelteryTankHandler> ex
 
   @Override
   public FluidResource getResource(int index) {
-    Objects.checkIndex(index, size());
+    // 储罐的槽位数会随内容变化（未满时多一个空槽），遍历期间索引可能失效，这里按空槽处理
+    if (index < 0 || index >= size()) {
+      return FluidResource.EMPTY;
+    }
     return index < fluids.size() ? FluidResource.of(fluids.get(index)) : FluidResource.EMPTY;
   }
 
   @Override
   public long getAmountAsLong(int index) {
-    Objects.checkIndex(index, size());
+    if (index < 0 || index >= size()) {
+      return 0;
+    }
     return index < fluids.size() ? fluids.get(index).getAmount() : 0;
   }
 
   @Override
   public long getCapacityAsLong(int index, FluidResource resource) {
-    Objects.checkIndex(index, size());
+    if (index < 0 || index >= size()) {
+      return 0;
+    }
     int remaining = getRemainingSpace();
     return index < fluids.size() ? fluids.get(index).getAmount() + remaining : remaining;
   }
