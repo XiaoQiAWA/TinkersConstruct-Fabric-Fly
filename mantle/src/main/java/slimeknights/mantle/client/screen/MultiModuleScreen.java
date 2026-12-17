@@ -178,13 +178,36 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
   }
 
   protected void drawContainerName(GuiGraphicsExtractor graphics) {
-    graphics.text(this.font, this.getTitle(), 8, 6, 0x404040, false);
+    // 26.4 的 GUI 提取管线按 ARGB 解析颜色，缺少 alpha 会直接透明不可见
+    graphics.text(this.font, this.getTitle(), 8, 6, 0xFF404040, false);
   }
 
   protected void drawPlayerInventoryName(GuiGraphicsExtractor graphics) {
     if (this.minecraft != null && this.minecraft.player != null) {
-      graphics.text(this.font, this.minecraft.player.getInventory().getDisplayName(), 8, this.imageHeight - 96 + 2, 0x404040, false);
+      graphics.text(this.font, this.minecraft.player.getInventory().getDisplayName(), 8, this.imageHeight - 96 + 2, 0xFF404040, false);
     }
+  }
+
+  /**
+   * 组合界面的可点击区域必须覆盖主面板与所有模块。
+   *
+   * <p>原版使用 {@code leftPos + imageWidth} 判断点击是否在界面外，而 26.1 中
+   * {@code imageWidth} 是构造期的固定值，无法随侧边模块扩展。点击主面板右侧
+   * （储罐/燃料等区域）时会被判为“界面外”，手里拿着的物品就会被丢到地上。</p>
+   */
+  @Override
+  protected boolean hasClickedOutside(double mouseX, double mouseY) {
+    int minX = this.cornerX;
+    int minY = this.cornerY;
+    int maxX = this.cornerX + this.realWidth;
+    int maxY = this.cornerY + this.realHeight;
+    for (ModuleScreen<?,?> module : this.modules) {
+      minX = Math.min(minX, module.getLeftPos());
+      minY = Math.min(minY, module.getTopPos());
+      maxX = Math.max(maxX, module.guiRight());
+      maxY = Math.max(maxY, module.guiBottom());
+    }
+    return mouseX < minX || mouseY < minY || mouseX >= maxX || mouseY >= maxY;
   }
 
   @Override

@@ -67,7 +67,7 @@ public class ModifierWorktableCategory implements slimeknights.tconstruct.plugin
         slotIcons[i].draw(graphics, 43 + i * 18, 16);
       }
     }
-    graphics.text(Minecraft.getInstance().font, recipe.getTitle(), 3, 2, 0x404040, false);
+    graphics.text(Minecraft.getInstance().font, recipe.getTitle(), 3, 2, 0xFF404040, false);
   }
 
   @Override
