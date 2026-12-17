@@ -1,0 +1,82 @@
+accessWidener v2 official
+
+# 数据生成入口需要读取原版输出目录
+accessible field net/minecraft/data/DataGenerator vanillaPackOutput Lnet/minecraft/data/PackOutput;
+
+# 匠魂移植：原 NeoForge access transformer 中仍然存在的成员
+
+# 合成结果槽
+accessible field net/minecraft/world/inventory/ResultSlot player Lnet/minecraft/world/entity/player/Player;
+accessible field net/minecraft/world/inventory/ResultSlot removeCount I
+
+# 材料配方读取原版结果
+accessible field net/minecraft/world/item/crafting/ShapedRecipe result Lnet/minecraft/world/item/ItemStackTemplate;
+accessible field net/minecraft/world/item/crafting/ShapedRecipe pattern Lnet/minecraft/world/item/crafting/ShapedRecipePattern;
+accessible field net/minecraft/world/item/crafting/ShapelessRecipe result Lnet/minecraft/world/item/ItemStackTemplate;
+
+# 药水效果时长
+accessible field net/minecraft/world/effect/MobEffectInstance duration I
+
+# 实体类型追踪范围
+accessible field net/minecraft/world/entity/EntityType$Builder clientTrackingRange I
+accessible field net/minecraft/world/entity/EntityType$Builder updateInterval I
+accessible field net/minecraft/world/entity/EntityType$Builder trackDeltas Z
+
+# 方块可燃性
+accessible field net/minecraft/world/level/block/FireBlock igniteOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+accessible field net/minecraft/world/level/block/FireBlock burnOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+accessible method net/minecraft/world/level/block/FireBlock setFlammable (Lnet/minecraft/world/level/block/Block;II)V
+
+# 透明物品模型
+accessible field net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState quads Lnet/minecraft/client/resources/model/geometry/ItemQuads;
+
+# 使用物品时的移动速度
+accessible field net/minecraft/client/player/ClientInput moveVector Lnet/minecraft/world/phys/Vec2;
+
+# 桶内容流体
+accessible field net/minecraft/world/item/BucketItem content Lnet/minecraft/world/level/material/Fluid;
+
+# 替换方块放置上下文
+accessible field net/minecraft/world/item/context/BlockPlaceContext replaceClicked Z
+
+# 头颅渲染皮肤
+accessible field net/minecraft/client/renderer/blockentity/SkullBlockRenderer SKIN_BY_TYPE Ljava/util/Map;
+
+# 简单粒子类型
+accessible method net/minecraft/core/particles/SimpleParticleType <init> (Z)V
+
+# 盔甲层染色
+accessible method net/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer getColorForLayer (Lnet/minecraft/client/resources/model/EquipmentClientInfo$Layer;I)I
+
+# 实体渲染器添加层
+accessible method net/minecraft/client/renderer/entity/LivingEntityRenderer addLayer (Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
+
+# 方块实体数据包
+accessible method net/minecraft/network/protocol/game/ClientboundBlockEntityDataPacket <init> (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/nbt/CompoundTag;)V
+
+# 弹射物基础伤害（NeoForge 提供 getter/字段，原版仅有 setter）
+accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow baseDamage D
+
+# 物品模型包装器（NeoForge 将其构造器公开）
+accessible method net/minecraft/client/renderer/item/CuboidItemModelWrapper <init> (Ljava/util/List;Lnet/minecraft/client/resources/model/geometry/QuadCollection;Lnet/minecraft/client/renderer/item/ModelRenderProperties;Lorg/joml/Matrix4fc;)V
+
+# 结构模板重写（NeoForge 允许直接构造空模板）
+accessible method net/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplate <init> ()V
+
+# 进度触发器注册（NeoForge 公开该方法）
+accessible method net/minecraft/advancements/triggers/CriteriaTriggers register (Ljava/lang/String;Lnet/minecraft/advancements/triggers/CriterionTrigger;)Lnet/minecraft/advancements/triggers/CriterionTrigger;
+
+# 注册表操作的持有器提供器
+accessible field net/minecraft/resources/RegistryOps getterProvider Lnet/minecraft/core/HolderGetter$Provider;
+
+# 容器界面尺寸与原点（NeoForge 提供 getter，原版为 protected 字段）
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen leftPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen topPos I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageWidth I
+accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen imageHeight I
+
+# 网络连接（NeoForge 提供 getConnection，原版为 protected 字段）
+accessible field net/minecraft/server/network/ServerCommonPacketListenerImpl connection Lnet/minecraft/network/Connection;
+
+# 炼药锅交互注册（NeoForge 公开该分发方法）
+accessible method net/minecraft/core/cauldron/CauldronInteraction$Dispatcher put (Lnet/minecraft/world/item/Item;Lnet/minecraft/core/cauldron/CauldronInteraction;)V

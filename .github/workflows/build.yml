@@ -1,0 +1,45 @@
+name: build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build 3-in-1 jar (Tinkers + Mantle + NeoForge compat)
+        run: bash ./gradlew :tconstruct:build3in1jar --no-daemon --stacktrace
+
+      - name: Collect jar
+        run: |
+          mkdir -p dist
+          cp tconstruct/build/libs/*-3in1.jar dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TinkersConstruct-26.4-3in1
+          path: dist/*.jar
+          if-no-files-found: error
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.jar
+          generate_release_notes: true

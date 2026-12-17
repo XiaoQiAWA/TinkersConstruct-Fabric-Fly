@@ -1,0 +1,13 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:is_fire",
+      "required": false
+    },
+    {
+      "id": "#minecraft:is_lightning",
+      "required": false
+    },
+    "tconstruct:shock"
+  ]
+}

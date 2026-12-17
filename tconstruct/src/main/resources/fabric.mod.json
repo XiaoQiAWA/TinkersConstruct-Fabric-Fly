@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "tconstruct",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "Tools, materials, and smeltery for Minecraft. Unofficial Minecraft 26.4 Fabric port.",
+  "authors": [
+    "Slime Knights",
+    "unofficial 26.4 port by BiAn-CQ"
+  ],
+  "license": "${mod_license}",
+  "icon": "assets/tconstruct/logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "slimeknights.tconstruct.TConstructFabric"
+    ],
+    "fabric-datagen": [
+      "slimeknights.tconstruct.common.data.TConstructDataGenerator"
+    ],
+    "jei_mod_plugin": [
+      "slimeknights.tconstruct.plugin.jei.JEIPlugin"
+    ]
+  },
+  "mixins": [
+    "tconstruct.mixins.json"
+  ],
+  "accessWidener": "tconstruct.accesswidener",
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25",
+    "fabric-api": ">=${fabric_api_version}",
+    "neoforgeapi-fabric": ">=1.0.0",
+    "mantle": ">=26.4-1.12.20"
+  },
+  "suggests": {
+    "jei": "${jei_range}"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/world/item/crafting/Ingredient": [
+        "slimeknights/mantle/fabric/extensions/IIngredientExtension"
+      ],
+      "net/minecraft/data/loot/BlockLootSubProvider": [
+        "cn/neoforged/neoforge/common/extensions/IBlockLootSubProviderExtension"
+      ],
+      "net/minecraft/data/loot/EntityLootSubProvider": [
+        "cn/neoforged/neoforge/common/extensions/IEntityLootSubProviderExtension"
+      ],
+      "net/minecraft/world/level/material/Fluid": [
+        "cn/neoforged/neoforge/common/extensions/IFluidExtension"
+      ],
+      "net/minecraft/world/item/ItemStack": [
+        "cn/neoforged/neoforge/common/extensions/IItemStackExtension"
+      ],
+      "net/minecraft/world/inventory/Slot": [
+        "cn/neoforged/neoforge/common/extensions/ISlotExtension"
+      ],
+      "net/minecraft/world/item/Item": [
+        "cn/neoforged/neoforge/common/extensions/IItemExtension"
+      ],
+      "net/minecraft/world/level/block/Block": [
+        "cn/neoforged/neoforge/common/extensions/IBlockExtension",
+        "slimeknights/mantle/fabric/extensions/IBlockExtension"
+      ],
+      "net/minecraft/world/Container": [
+        "cn/neoforged/neoforge/common/extensions/ContainerExtension"
+      ],
+      "net/minecraft/world/level/Level": [
+        "cn/neoforged/neoforge/common/extensions/ILevelExtension",
+        "slimeknights/mantle/fabric/extensions/ILevelExtension"
+      ],
+      "net/minecraft/client/renderer/blockentity/BlockEntityRenderer": [
+        "cn/neoforged/neoforge/client/extensions/IBlockEntityRendererExtension<TT;>"
+      ],
+      "net/minecraft/world/item/Item$TooltipContext": [
+        "cn/neoforged/neoforge/common/extensions/ITooltipContextExtension"
+      ],
+      "net/minecraft/world/item/crafting/RecipeManager": [
+        "cn/neoforged/neoforge/common/extensions/IRecipeManagerExtension"
+      ],
+      "net/minecraft/data/DataGenerator": [
+        "cn/neoforged/neoforge/common/extensions/IDataGeneratorExtension"
+      ],
+      "net/minecraft/data/recipes/RecipeOutput": [
+        "cn/neoforged/neoforge/common/extensions/IRecipeOutputExtension"
+      ],
+      "net/minecraft/tags/TagEntry": [
+        "cn/neoforged/neoforge/common/extensions/ITagEntryExtension"
+      ],
+      "net/minecraft/client/renderer/block/BlockAndTintGetter": [
+        "cn/neoforged/neoforge/client/extensions/IBlockAndTintGetterExtension"
+      ],
+      "net/minecraft/client/renderer/block/FluidModel": [
+        "cn/neoforged/neoforge/client/extensions/IFluidModelExtension"
+      ],
+      "net/minecraft/world/level/block/entity/BlockEntityType": [
+        "cn/neoforged/neoforge/common/extensions/IBlockEntityTypeExtension"
+      ],
+      "net/minecraft/world/entity/EntityType$Builder": [
+        "cn/neoforged/neoforge/common/extensions/IEntityTypeBuilderExtension<TT;>"
+      ],
+      "net/minecraft/world/entity/Entity": [
+        "cn/neoforged/neoforge/common/extensions/IEntityExtension"
+      ],
+      "net/minecraft/world/entity/EntityFluidInteraction": [
+        "cn/neoforged/neoforge/common/extensions/IEntityFluidInteractionExtension"
+      ],
+      "net/minecraft/world/level/block/entity/BlockEntity": [
+        "cn/neoforged/neoforge/common/extensions/IBlockEntityExtension"
+      ],
+      "net/minecraft/data/tags/TagAppender": [
+        "cn/neoforged/neoforge/common/extensions/ITagAppenderExtension<TT;>"
+      ],
+      "net/minecraft/client/renderer/texture/TextureAtlasSprite": [
+        "cn/neoforged/neoforge/client/extensions/ITextureAtlasSpriteExtension"
+      ],
+      "net/minecraft/client/renderer/state/level/PlayerRenderState": [
+        "cn/neoforged/neoforge/client/extensions/IPlayerRenderStateExtension"
+      ],
+      "net/minecraft/client/renderer/block/dispatch/BlockStateModel": [
+        "cn/neoforged/neoforge/client/extensions/IBlockStateModelExtension"
+      ],
+      "net/minecraft/client/gui/screens/Screen": [
+        "cn/neoforged/neoforge/client/extensions/IScreenExtension"
+      ],
+      "net/minecraft/client/gui/Hud": [
+        "cn/neoforged/neoforge/client/extensions/IHudExtension"
+      ],
+      "net/minecraft/world/level/storage/loot/LootTable": [
+        "cn/neoforged/neoforge/common/extensions/ILootTableExtension"
+      ],
+      "net/minecraft/world/level/storage/loot/LootPool": [
+        "cn/neoforged/neoforge/common/extensions/ILootPoolExtension"
+      ],
+      "net/minecraft/client/gui/GuiGraphicsExtractor": [
+        "cn/neoforged/neoforge/client/extensions/IGuiGraphicsExtractorExtension"
+      ]
+    }
+  }
+}

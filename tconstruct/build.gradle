@@ -1,0 +1,197 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// 三合一发布包需要引用 Mantle 的 jar
+evaluationDependsOn(':mantle')
+
+version = "${minecraft_version}-${tinkers_version}"
+group = 'slimeknights.tconstruct'
+
+base {
+    archivesName = 'TinkersConstruct'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/tconstruct.accesswidener')
+
+    interfaceInjection {
+        enableDependencyInterfaceInjection = true
+    }
+
+    runs {
+        datagen {
+            inherit client
+            name = "Data Generation"
+            vmArg "-Dfabric-api.datagen"
+            vmArg "-Dfabric-api.datagen.output-dir=${file('src/generated')}"
+            vmArg "-Dfabric-api.datagen.modid=tconstruct"
+            runDir "run"
+        }
+    }
+
+    mods {
+        tconstruct {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+sourceSets.main {
+    resources {
+        // 数据生成产物优先于手写资源中的同名文件（如调色板贴图）。
+        srcDirs = ['src/generated', 'src/main/resources']
+        exclude('.cache')
+    }
+}
+
+sourceSets.main {
+    java.exclude(
+        'slimeknights/tconstruct/plugin/jsonthings/**',
+        'slimeknights/tconstruct/plugin/DietPlugin.java',
+        'slimeknights/tconstruct/plugin/ImmersiveEngineeringPlugin.java',
+        'slimeknights/tconstruct/common/data/FakeRegistryEntry.java'
+    )
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // 已移植的 Mantle 与 NeoForge API 兼容层。
+    // 兼容层只作为 Mantle 的嵌套依赖分发，这里不再重复 include。
+    implementation project(':mantle')
+    implementation project(':neoforgecompat')
+
+    compileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
+    compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
+
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+    compileOnly 'com.google.errorprone:error_prone_annotations:2.48.0'
+    compileOnly 'org.jetbrains:annotations:26.0.2'
+
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+}
+
+processResources {
+    // 石料调色板等文件既可能由数据生成产生，也可能已签入手写资源，保留先生成的一份。
+    duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.EXCLUDE
+    def replaceProperties = [
+            version          : project.version,
+            mod_id           : 'tconstruct',
+            mod_name         : 'Tinkers Construct (Unofficial 26.4 Fabric Port)',
+            mod_license      : 'MIT',
+            minecraft_version: project.minecraft_version,
+            loader_version   : project.loader_version,
+            fabric_api_version: project.fabric_api_version,
+            jei_range        : project.jei_range,
+            tinkers_version  : project.tinkers_version,
+            TooltipContext   : '$TooltipContext',
+            Builder          : '$Builder',
+    ]
+    inputs.properties replaceProperties
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+    it.options.compilerArgs.addAll(['-Xmaxerrs', '2000', '-Xmaxwarns', '1000', '-Xlint:-deprecation', '-Xlint:-unchecked'])
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from('../LICENSE') {
+        rename { "${it}_TinkersConstruct" }
+    }
+}
+
+// sourcesJar 会复制 sourceSets.main 的全部资源，重复文件同样需要策略。
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = org.gradle.api.file.DuplicatesStrategy.EXCLUDE
+}
+
+// 调试辅助：导出编译类路径，便于直接调用 javac 获取未折行的诊断信息。
+tasks.register('printCompileClasspath') {
+    def path = sourceSets.main.compileClasspath.asPath
+    def outputFile = layout.projectDirectory.file('compile-classpath.txt').asFile
+    doLast {
+        outputFile.text = path
+    }
+}
+
+/**
+ * 三合一发布包：匠魂 + 地幔（其内部已嵌套 NeoForge 兼容层）。
+ *
+ * <p>以匠魂的 remap 产物为基础，把 Mantle 的 remap 产物放进 META-INF/jars，
+ * Fabric Loader 会在加载匠魂时一并加载地幔与兼容层。</p>
+ */
+tasks.register('build3in1jar', Jar) {
+    group = 'build'
+    description = 'Packages Tinkers Construct together with Mantle and the NeoForge compat layer.'
+    archiveClassifier = '3in1'
+}
+
+// Loom 1.19 的最终产物就是 jar 任务（没有单独的 remapJar）。
+// 嵌套 jar 还必须写入 fabric.mod.json 的 jars 字段，否则 Fabric Loader 不会加载。
+afterEvaluate {
+    def tinkersJarTask = tasks.named('jar', Jar)
+    def mantleJarTask = project(':mantle').tasks.named('jar', Jar)
+    def tinkersJar = tinkersJarTask.flatMap { it.archiveFile }
+    def mantleJar = mantleJarTask.flatMap { it.archiveFile }
+    def patchedModJson = layout.buildDirectory.file('tmp/3in1/fabric.mod.json')
+
+    tasks.named('build3in1jar', Jar) {
+        dependsOn tinkersJarTask
+        dependsOn mantleJarTask
+        from(patchedModJson)
+        from(zipTree(tinkersJar)) {
+            exclude 'META-INF/MANIFEST.MF'
+            exclude 'META-INF/*.SF'
+            exclude 'META-INF/*.DSA'
+            exclude 'META-INF/*.RSA'
+            exclude 'fabric.mod.json'
+        }
+        into('META-INF/jars') {
+            from(mantleJar)
+        }
+        doFirst {
+            def tinkersFile = tinkersJar.get().asFile
+            def mantleFile = mantleJar.get().asFile
+            def zip = new java.util.zip.ZipFile(tinkersFile)
+            try {
+                def entry = zip.getEntry('fabric.mod.json')
+                if (entry == null) {
+                    throw new GradleException("fabric.mod.json not found in ${tinkersFile}")
+                }
+                def json = new groovy.json.JsonSlurper().parse(zip.getInputStream(entry))
+                def jars = (json.jars instanceof List) ? json.jars : []
+                jars.add([file: 'META-INF/jars/' + mantleFile.name])
+                json.jars = jars
+                def target = patchedModJson.get().asFile
+                target.parentFile.mkdirs()
+                target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json))
+            } finally {
+                zip.close()
+            }
+        }
+    }
+}
+

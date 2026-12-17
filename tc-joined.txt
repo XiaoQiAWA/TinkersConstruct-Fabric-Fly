@@ -1,0 +1,1837 @@
+﻿.\gradlew.bat : WARNING: A restricted method in java.lang.System has been called
+At line:15 char:1810
++ ... pgrep\bin'; .\gradlew.bat :tconstruct:compileJava --console=plain > t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A rest...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::load has been called by net.rubygrapefruit.platform.internal.NativeLibraryLoader in an unnamed module (file:/C:/Users/qi997/.gradle/wrapper/dists/gradle-9.8.2-bin/8wepis63pzuhrlfaiy04bagwu/gradle-9.8.2/lib/nativ
+e-platform-0.22-milestone-29.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Reusing configuration cache.
+> Task :neoforgecompat:compileJava
+> Task :compileJava
+D:\Mantle-Unofficial-26.1-Port-26.4\src\main\java\slimeknights\mantle\plugin\jei\entity\EntityIngredientRenderer.java:71: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, @Nullable EntityIngredient.EntityInput input, int x, int y) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\src\main\java\slimeknights\mantle\plugin\jei\entity\EntityIngredientRenderer.java:61: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, @Nullable EntityIngredient.EntityInput input) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\src\main\java\slimeknights\mantle\plugin\jei\fluid\FluidStackIngredientRenderer.java:39: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, FluidStack stack, int x, int y) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\src\main\java\slimeknights\mantle\plugin\jei\fluid\FluidStackIngredientRenderer.java:34: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, FluidStack stack) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+4 个警告
+
+> Task :tconstruct:compileJava
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\AddonMultilayerArmorClientExtension.java:215: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (material == null || IMaterial.UNKNOWN_ID.equals(material)) {
+                                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\CombatFishingHookRendererCompat.java:35: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (IMaterial.UNKNOWN_ID.equals(material)) {
+                 ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\entity\CombatFishingHook.java:119: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    builder.define(MATERIAL, IMaterial.UNKNOWN_ID);
+                                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\entity\CombatFishingHook.java:412: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    setMaterial(Objects.requireNonNullElse(MaterialVariantId.tryParse(input.getStringOr(TAG_MATERIAL, "")), IMaterial.UNKNOWN_ID));
+                                                                                                                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:711: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()) {
+                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:730: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()) {
+                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:748: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()) {
+                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:780: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      return material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()
+                                          ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:674: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+          .map(texture -> bakeMaterialBlockLayer(context, transformation, definition, texture, IMaterial.UNKNOWN_ID))
+                                                                                                        ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:677: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      return bakeMaterialBlockLayer(context, transformation, definition, materials.getFirst(), IMaterial.UNKNOWN_ID);
+                                                                                                        ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:709: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    } else if (!IMaterial.UNKNOWN_ID.equals(material)) {
+                         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:825: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        MaterialVariantId material = part.index() < materials.size() ? materials.get(part.index()) : IMaterial.UNKNOWN_ID;
+                                                                                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:1069: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      this.fallback = bakeMaterialBlock(context, transformation, definition, Blocks.AIR, IMaterial.UNKNOWN_ID);
+                                                                                                  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:1079: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+                                   : IMaterial.UNKNOWN_ID;
+                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:1080: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (texture == Blocks.AIR && IMaterial.UNKNOWN_ID.equals(material)) {
+                                            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\nbt\MaterialNBT.java:144: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      .map(tag -> requireNonNullElse(MaterialVariantId.tryParse(tag.asString().orElse("")), IMaterial.UNKNOWN_ID))
+                                                                                                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\SlimeskullRenderer.java:92: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (IMaterial.UNKNOWN_ID.equals(material)) {
+                 ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\TConstructArmorClientExtensions.java:305: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (material == null || IMaterial.UNKNOWN_ID.equals(material)) {
+                                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\TConstructArmorClientExtensions.java:331: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (material == null || IMaterial.UNKNOWN_ID.equals(material)) {
+                                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\common\data\render\RenderFluidProvider.java:19: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+    super(output, Target.RESOURCE_PACK, FluidCuboid.REGISTRY, TConstruct.MOD_ID);
+                                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\common\data\tags\FluidTagProvider.java:244: 警告: [removal] Fluids 中的 SOUP_TOOLTIPS 已过时, 且标记为待删除
+    this.tag(MantleTags.Fluids.SOUP).addTag(TinkerFluids.meatSoup.getTag()).add(TagEntry.optionalTag(TinkerTags.Fluids.SOUP_TOOLTIPS.location()));
+                                                                                                                      ^D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\fluids\TinkerFluids.java:442: 警告: 
+[removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+      .forEachOrdered(holder -> output.accept(PotionFluidType.potionBucket(holder)));
+                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\fluids\item\EmptyPotionTransfer.java:31: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+    if (PotionFluidType.getPotionContents(stack).potion().orElse(Potions.WATER).equals(Potions.WATER)) {
+        ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\material\MaterialFluidRecipe.java:42: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+  public static final MaterialFluidRecipe EMPTY = new MaterialFluidRecipe(TConstruct.getResource("missingno"), FluidTinkerIngredients.EMPTY, 0, null, IMaterial.UNKNOWN_ID);
+                                                                                                                                                               ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\client\book\sectiontransformer\materials\AbstractMaterialSectionTransformer.java:55: 警告: [removal] TierRangeMaterialSectionTransformer 中的 createP
+ages(BookData,SectionData,Predicate<IMaterial>,Function<MaterialVariantId,AbstractMaterialContent>,Comparator<IMaterial>) 已过时, 且标记为待删除
+    TierRangeMaterialSectionTransformer.createPages(book, sectionData, validMaterial, pageCreator, null);
+                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\modifiers\fluid\block\PotionCloudFluidEffect.java:39: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+      PotionContents contents = PotionFluidType.getPotionContents(fluid);
+                                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\modifiers\fluid\entity\PotionFluidEffect.java:42: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+      PotionFluidType.getPotionContents(fluid).forEachEffect(effects::add, 1.0F);
+      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\PotionCastingRecipe.java:125: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+    PotionContents potion = PotionFluidType.getPotionContents(inv.getFluidStack());
+                            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\TippingCastingRecipe.java:52: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+      return PotionFluidType.getPotionContents(inv.getFluidStack()).potion()
+             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\TippingCastingRecipe.java:63: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+    PotionFluidType.getPotionContents(inv.getFluidStack()).potion()
+    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                                                                                        ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+  public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                                                                                          ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\MaterialIngredient.java:39: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+    LoadableIngredientSerializer.mapCodec(MaterialIngredient::parse, MaterialIngredient::serialize));
+    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\MaterialValueIngredient.java:33: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+    LoadableIngredientSerializer.mapCodec(MaterialValueIngredient::parse, MaterialValueIngredient::serialize));
+    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\ToolHookIngredient.java:32: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+    LoadableIngredientSerializer.mapCodec(ToolHookIngredient::parse, ToolHookIngredient::serialize));
+    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairKitRecipe.java:25: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repair
+ing 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairKitRecipe extends CraftingTableRepairKitRecipe implements IModifierMaterialRepairRecipe {
+                                                                                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairKitRecipe.java:25: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repair
+ing 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairKitRecipe extends CraftingTableRepairKitRecipe implements IModifierMaterialRepairRecipe {
+                                                                                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairKitRecipe.java:25: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repair
+ing 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairKitRecipe extends CraftingTableRepairKitRecipe implements IModifierMaterialRepairRecipe {
+                                                                                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairKitRecipe.java:25: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repair
+ing 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairKitRecipe extends CraftingTableRepairKitRecipe implements IModifierMaterialRepairRecipe {
+                                                                                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairKitRecipe.java:25: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repair
+ing 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairKitRecipe extends CraftingTableRepairKitRecipe implements IModifierMaterialRepairRecipe {
+                                                                                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairRecipe.java:28: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repairing
+ 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairRecipe extends TinkerStationRepairRecipe implements IModifierMaterialRepairRecipe {
+                                                                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairRecipe.java:28: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repairing
+ 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairRecipe extends TinkerStationRepairRecipe implements IModifierMaterialRepairRecipe {
+                                                                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairRecipe.java:28: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repairing
+ 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairRecipe extends TinkerStationRepairRecipe implements IModifierMaterialRepairRecipe {
+                                                                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairRecipe.java:28: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repairing
+ 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairRecipe extends TinkerStationRepairRecipe implements IModifierMaterialRepairRecipe {
+                                                                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairRecipe.java:28: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repairing
+ 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+public class ModifierMaterialRepairRecipe extends TinkerStationRepairRecipe implements IModifierMaterialRepairRecipe {
+                                                                                       ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlock.java:40: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material != IMaterial.UNKNOWN_ID && level.getBlockEntity(pos) instanceof MaterialBlockEntity be) {
+                               ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlockEntity.java:26: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+  private MaterialVariantId material = IMaterial.UNKNOWN_ID;
+                                                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlockEntity.java:62: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (material != IMaterial.UNKNOWN_ID) {
+                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlockEntity.java:71: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      material = Objects.requireNonNullElse(MaterialVariantId.tryParse(tags.getStringOr(MATERIAL_TAG, "")), IMaterial.UNKNOWN_ID);
+                                                                                                                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:52: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    return IMaterial.UNKNOWN_ID;
+                    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:91: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (material.equals(IMaterial.UNKNOWN_ID)) {
+                                 ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:118: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (!materialVariant.equals(IMaterial.UNKNOWN_ID)) {
+                                           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:135: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (!IMaterial.UNKNOWN_ID.equals(material)) {
+                  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:172: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (!id.equals(IMaterial.UNKNOWN_ID)) {
+                            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:167: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(AlloyRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:76: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<AlloyRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:76: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<AlloyRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:76: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<AlloyRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:76: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<AlloyRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:76: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<AlloyRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:156: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+           .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getOutput());
+           ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\AbstractCastingCategory.java:195: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(IDisplayableCastingRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingBasinCategory.java:18: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingBasinCategory.java:18: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingBasinCategory.java:18: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingBasinCategory.java:18: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingBasinCategory.java:18: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingTableCategory.java:19: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingTableCategory.java:19: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingTableCategory.java:19: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingTableCategory.java:19: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingTableCategory.java:19: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:115: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(EntityMeltingRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:66: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<EntityMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:66: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<EntityMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:66: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<EntityMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:66: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<EntityMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:66: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<EntityMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:104: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+           .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getOutput());
+           ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:75: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(SeveringRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:45: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<SeveringRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:45: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<SeveringRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:45: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<SeveringRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:45: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<SeveringRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:45: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<SeveringRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:71: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+    builder.addSlot(RecipeIngredientRole.OUTPUT, 76, 11).addItemStack(recipe.getOutput());
+                                                        ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:423: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时, 且
+标记为待删除
+    registration.addTypedRecipeManagerPlugin(TConstructJEIConstants.CASTING_BASIN, new CastingRecipeManager(ingredientManager, getFilteredCastingRecipes(access, manager, TinkerRecipeTypes.CASTING_BASIN)));
+                ^
+  其中, T是类型变量:
+    T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:424: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时, 且
+标记为待删除
+    registration.addTypedRecipeManagerPlugin(TConstructJEIConstants.CASTING_TABLE, new CastingRecipeManager(ingredientManager, getFilteredCastingRecipes(access, manager, TinkerRecipeTypes.CASTING_TABLE)));
+                ^
+  其中, T是类型变量:
+    T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:425: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时, 且
+标记为待删除
+    registration.addTypedRecipeManagerPlugin(TConstructJEIConstants.TOOL_MODIFICATION, new SimpleItemRecipeManager<>(ingredientManager, FilteredRecipe.filtered(TinkerRecipeHelper.getJEIRecipes(access, manager, TinkerRecipeTypes.TINKER_STA
+TION.get(), IDisplayToolTinkering.class))));
+                ^
+  其中, T是类型变量:
+    T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:441: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时, 且
+标记为待删除
+      registration.addTypedRecipeManagerPlugin(RecipeTypes.CRAFTING, SimpleItemRecipeManager.createCrafting(ingredientManager, craftingRecipes));
+                  ^
+  其中, T是类型变量:
+    T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:463: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T extends Recipe<C>, C extends RecipeInput> void addCastingCatalyst(IRecipeCatalystRegistration registry, ItemLike item, mezz.jei.api.recipe.RecipeType<IDisplayableCastingRecipe> ownCategory, RecipeType<MoldingRecipe> ty
+pe) {
+                                                                                                                                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:463: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T extends Recipe<C>, C extends RecipeInput> void addCastingCatalyst(IRecipeCatalystRegistration registry, ItemLike item, mezz.jei.api.recipe.RecipeType<IDisplayableCastingRecipe> ownCategory, RecipeType<MoldingRecipe> ty
+pe) {
+                                                                                                                                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:463: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T extends Recipe<C>, C extends RecipeInput> void addCastingCatalyst(IRecipeCatalystRegistration registry, ItemLike item, mezz.jei.api.recipe.RecipeType<IDisplayableCastingRecipe> ownCategory, RecipeType<MoldingRecipe> ty
+pe) {
+                                                                                                                                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:463: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T extends Recipe<C>, C extends RecipeInput> void addCastingCatalyst(IRecipeCatalystRegistration registry, ItemLike item, mezz.jei.api.recipe.RecipeType<IDisplayableCastingRecipe> ownCategory, RecipeType<MoldingRecipe> ty
+pe) {
+                                                                                                                                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:463: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T extends Recipe<C>, C extends RecipeInput> void addCastingCatalyst(IRecipeCatalystRegistration registry, ItemLike item, mezz.jei.api.recipe.RecipeType<IDisplayableCastingRecipe> ownCategory, RecipeType<MoldingRecipe> ty
+pe) {
+                                                                                                                                                              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:465: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+    registry.addRecipeCatalyst(stack, ownCategory);
+            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:468: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+      registry.addRecipeCatalyst(stack, TConstructJEIConstants.MOLDING);
+              ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:475: 警告: [removal] IRecipeCatalystRegistration 中的 <T>addRecipeCatalyst(IIngredientType<T>,T,IRecipeType<?>...) 已过时, 且标记为待删除
+      registry.addRecipeCatalyst(TConstructJEIConstants.MODIFIER_TYPE, new ModifierEntry(modifier, 1), types);
+              ^
+  其中, T是类型变量:
+    T扩展已在方法 <T>addRecipeCatalyst(IIngredientType<T>,T,IRecipeType<?>...)中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:492: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemLike,IRecipeType<?>...) 已过时, 且标记为待删除
+    registry.addRecipeCatalyst(TinkerSmeltery.searedMelter, TConstructJEIConstants.MELTING, TConstructJEIConstants.FUEL);
+            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:493: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemLike,IRecipeType<?>...) 已过时, 且标记为待删除
+    registry.addRecipeCatalyst(TinkerSmeltery.searedHeater, RecipeTypes.SMELTING_FUEL, TConstructJEIConstants.FUEL);
+            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:499: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemLike,IRecipeType<?>...) 已过时, 且标记为待删除
+    registry.addRecipeCatalyst(TinkerSmeltery.scorchedAlloyer, TConstructJEIConstants.ALLOY, TConstructJEIConstants.FUEL);
+            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:514: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+          registry.addRecipeCatalyst(modifiable.getRenderTool(), RecipeTypes.CRAFTING);
+                  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:517: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+          registry.addRecipeCatalyst(modifiable.getRenderTool(), RecipeTypes.SMELTING);
+                  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:520: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+          registry.addRecipeCatalyst(modifiable.getRenderTool(), TConstructJEIConstants.SEVERING);
+                  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:526: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+            registry.addRecipeCatalyst(modifiable.getRenderTool(), TConstructJEIConstants.MELTING, TConstructJEIConstants.ENTITY_MELTING);
+                    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:528: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+            registry.addRecipeCatalyst(modifiable.getRenderTool(), TConstructJEIConstants.MELTING);
+                    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:117: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(IDisplayMaterialRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:146: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+        builder.addOutputSlot(39, 20).addItemStack(leftover).addRichTooltipCallback(LEFTOVER_TOOLTIP);
+                                     ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:161: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+      .addIngredient(TConstructJEIConstants.MATERIAL_TYPE, material);
+      ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:170: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+        .addIngredient(TConstructJEIConstants.MATERIAL_TYPE, input);
+        ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:194: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+        builder.addDrawable(partBuilder, 21, 20);
+               ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:197: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+        builder.addDrawable(castingTable, 21, 20);
+               ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialTitleIngredientRenderer.java:36: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialTitleIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, MaterialVariant ingredient) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialIconIngredientRenderer.java:38: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialIconIngredientRenderer.java:33: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor guiGraphics, MaterialVariant material) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialsCraftingExtension.java:127: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+    builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStack(plainResult);
+                                                                ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialsCraftingExtension.java:178: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+    output.createDisplayOverrides().addItemStack(
+                                   ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\AbstractMeltingCategory.java:132: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(IDisplayableMeltingRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\FoundryCategory.java:41: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\FoundryCategory.java:41: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\FoundryCategory.java:41: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\FoundryCategory.java:41: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\FoundryCategory.java:41: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\MeltingCategory.java:63: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\MeltingCategory.java:63: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\MeltingCategory.java:63: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\MeltingCategory.java:63: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\MeltingCategory.java:63: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:69: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(T recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:57: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public AbstractTinkerStationCategory(IGuiHelper helper, RecipeType<T> recipeType, Component title, IDrawable icon) {
+                                                          ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:57: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public AbstractTinkerStationCategory(IGuiHelper helper, RecipeType<T> recipeType, Component title, IDrawable icon) {
+                                                          ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:57: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public AbstractTinkerStationCategory(IGuiHelper helper, RecipeType<T> recipeType, Component title, IDrawable icon) {
+                                                          ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:57: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public AbstractTinkerStationCategory(IGuiHelper helper, RecipeType<T> recipeType, Component title, IDrawable icon) {
+                                                          ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:57: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public AbstractTinkerStationCategory(IGuiHelper helper, RecipeType<T> recipeType, Component title, IDrawable icon) {
+                                                          ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:87: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+      builder.addDrawable(errorArrow, xPos, yPos);
+             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:105: 警告: [removal] IRecipeExtrasBuilder 中的 addRecipeArrow() 已过时, 且标记为待删除
+    builder.addRecipeArrow().setPosition(71, 33);
+           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierBookmarkIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierBookmarkIngredientRenderer.java:26: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierIngredientRenderer.java:36: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, ModifierEntry ingredient) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:102: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable) 已过时, 且标记为待删除
+      builder.addDrawable(requirements).setPosition(66, 58);
+             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:105: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable) 已过时, 且标记为待删除
+      builder.addDrawable(incremental).setPosition(83, 59);
+             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:108: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable) 已过时, 且标记为待删除
+      builder.addDrawable(SLOTLESS).setPosition(102, 58);
+             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:141: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+      .addIngredient(TConstructJEIConstants.MODIFIER_TYPE, recipe.getDisplayResult());
+      ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:148: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+        .addIngredient(TConstructJEIConstants.SLOT_TYPE, slots);
+        ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:98: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(IModifierWorktableRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:54: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IModifierWorktableRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:54: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IModifierWorktableRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:54: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IModifierWorktableRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:54: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IModifierWorktableRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:54: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<IModifierWorktableRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ToolTinkeringExtension.java:140: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+      builder.addDrawable(information, 56, 0);
+             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:105: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(MoldingRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:52: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<MoldingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:52: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<MoldingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:52: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<MoldingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:52: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<MoldingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:52: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<MoldingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:87: 警告: [removal] IIngredientAcceptor 中的 addIngredients(Ingredient) 已过时, 且标记为待删除
+    builder.addSlot(RecipeIngredientRole.INPUT, 3, 24).addIngredients(recipe.getMaterial());
+                                                      ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:90: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+      builder.addSlot(RecipeIngredientRole.OUTPUT, 51, 24).addItemStack(recipe.getResultItem(access));
+                                                          ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:96: 警告: [removal] IIngredientAcceptor 中的 addIngredients(Ingredient) 已过时, 且标记为待删除
+      IRecipeSlotBuilder inputSlot = builder.addSlot(RecipeIngredientRole.INPUT, 3, 1).addIngredients(pattern);
+                                                                                      ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:98: 警告: [removal] IIngredientAcceptor 中的 addIngredients(Ingredient) 已过时, 且标记为待删除
+        IRecipeSlotBuilder preservedSlot = builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 51, 8).addIngredients(pattern);
+                                                                                                   ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PartBuilderCategory.java:151: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(IDisplayPartBuilderRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PartBuilderCategory.java:67: 警告: [removal] IRecipeExtrasBuilder 中的 addRecipeArrow() 已过时, 且标记为待删除
+    builder.addRecipeArrow().setPosition(66, 15);
+           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PatternIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, @Nullable Pattern pattern, int posX, int posY) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PatternIngredientRenderer.java:26: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+  public void render(GuiGraphicsExtractor graphics, Pattern ingredient) {
+              ^
+  其中, T是类型变量:
+    T扩展已在接口 IIngredientRenderer中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:84: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_BASIN = type("casting_basin", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:84: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_BASIN = type("casting_basin", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:84: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_BASIN = type("casting_basin", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:84: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_BASIN = type("casting_basin", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:84: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_BASIN = type("casting_basin", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:85: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_TABLE = type("casting_table", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:85: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_TABLE = type("casting_table", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:85: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_TABLE = type("casting_table", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:85: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_TABLE = type("casting_table", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:85: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableCastingRecipe> CASTING_TABLE = type("casting_table", IDisplayableCastingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:86: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MoldingRecipe> MOLDING = type("molding", MoldingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:86: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MoldingRecipe> MOLDING = type("molding", MoldingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:86: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MoldingRecipe> MOLDING = type("molding", MoldingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:86: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MoldingRecipe> MOLDING = type("molding", MoldingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:86: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MoldingRecipe> MOLDING = type("molding", MoldingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:89: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> MELTING = type("melting", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:89: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> MELTING = type("melting", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:89: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> MELTING = type("melting", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:89: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> MELTING = type("melting", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:89: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> MELTING = type("melting", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:90: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<EntityMeltingRecipe> ENTITY_MELTING = type("entity_melting", EntityMeltingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:90: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<EntityMeltingRecipe> ENTITY_MELTING = type("entity_melting", EntityMeltingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:90: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<EntityMeltingRecipe> ENTITY_MELTING = type("entity_melting", EntityMeltingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:90: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<EntityMeltingRecipe> ENTITY_MELTING = type("entity_melting", EntityMeltingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:90: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<EntityMeltingRecipe> ENTITY_MELTING = type("entity_melting", EntityMeltingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:91: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<AlloyRecipe> ALLOY = type("alloy", AlloyRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:91: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<AlloyRecipe> ALLOY = type("alloy", AlloyRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:91: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<AlloyRecipe> ALLOY = type("alloy", AlloyRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:91: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<AlloyRecipe> ALLOY = type("alloy", AlloyRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:91: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<AlloyRecipe> ALLOY = type("alloy", AlloyRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:92: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> FOUNDRY = type("foundry", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:92: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> FOUNDRY = type("foundry", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:92: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> FOUNDRY = type("foundry", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:92: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> FOUNDRY = type("foundry", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:92: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayableMeltingRecipe> FOUNDRY = type("foundry", IDisplayableMeltingRecipe.class);                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:93: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MeltingFuel> FUEL = type("fuel", MeltingFuel.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:93: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MeltingFuel> FUEL = type("fuel", MeltingFuel.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:93: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MeltingFuel> FUEL = type("fuel", MeltingFuel.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:93: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MeltingFuel> FUEL = type("fuel", MeltingFuel.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:93: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<MeltingFuel> FUEL = type("fuel", MeltingFuel.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:96: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering> TOOL_MODIFICATION = type("tool_modification", slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:96: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering> TOOL_MODIFICATION = type("tool_modification", slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:96: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering> TOOL_MODIFICATION = type("tool_modification", slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:96: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering> TOOL_MODIFICATION = type("tool_modification", slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:96: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering> TOOL_MODIFICATION = type("tool_modification", slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:97: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayModifierRecipe> MODIFIERS = type("modifiers", IDisplayModifierRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:97: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayModifierRecipe> MODIFIERS = type("modifiers", IDisplayModifierRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:97: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayModifierRecipe> MODIFIERS = type("modifiers", IDisplayModifierRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:97: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayModifierRecipe> MODIFIERS = type("modifiers", IDisplayModifierRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:97: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayModifierRecipe> MODIFIERS = type("modifiers", IDisplayModifierRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:98: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<SeveringRecipe> SEVERING = type("severing", SeveringRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:98: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<SeveringRecipe> SEVERING = type("severing", SeveringRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:98: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<SeveringRecipe> SEVERING = type("severing", SeveringRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:98: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<SeveringRecipe> SEVERING = type("severing", SeveringRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:98: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<SeveringRecipe> SEVERING = type("severing", SeveringRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:99: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<ToolBuildingRecipe> TOOL_BUILDING = type("tool_recipes", ToolBuildingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:99: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<ToolBuildingRecipe> TOOL_BUILDING = type("tool_recipes", ToolBuildingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:99: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<ToolBuildingRecipe> TOOL_BUILDING = type("tool_recipes", ToolBuildingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:99: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<ToolBuildingRecipe> TOOL_BUILDING = type("tool_recipes", ToolBuildingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:99: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<ToolBuildingRecipe> TOOL_BUILDING = type("tool_recipes", ToolBuildingRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:102: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayMaterialRecipe> MATERIALS = type("materials", IDisplayMaterialRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:102: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayMaterialRecipe> MATERIALS = type("materials", IDisplayMaterialRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:102: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayMaterialRecipe> MATERIALS = type("materials", IDisplayMaterialRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:102: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayMaterialRecipe> MATERIALS = type("materials", IDisplayMaterialRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:102: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayMaterialRecipe> MATERIALS = type("materials", IDisplayMaterialRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:103: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayPartBuilderRecipe> PART_BUILDER = type("part_builder", IDisplayPartBuilderRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:103: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayPartBuilderRecipe> PART_BUILDER = type("part_builder", IDisplayPartBuilderRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:103: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayPartBuilderRecipe> PART_BUILDER = type("part_builder", IDisplayPartBuilderRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:103: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayPartBuilderRecipe> PART_BUILDER = type("part_builder", IDisplayPartBuilderRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:103: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IDisplayPartBuilderRecipe> PART_BUILDER = type("part_builder", IDisplayPartBuilderRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:106: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IModifierWorktableRecipe> MODIFIER_WORKTABLE = type("worktable", IModifierWorktableRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:106: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IModifierWorktableRecipe> MODIFIER_WORKTABLE = type("worktable", IModifierWorktableRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:106: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IModifierWorktableRecipe> MODIFIER_WORKTABLE = type("worktable", IModifierWorktableRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:106: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IModifierWorktableRecipe> MODIFIER_WORKTABLE = type("worktable", IModifierWorktableRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:106: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public static final RecipeType<IModifierWorktableRecipe> MODIFIER_WORKTABLE = type("worktable", IModifierWorktableRecipe.class);
+                      ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:108: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T> RecipeType<T> type(String name, Class<T> clazz) {
+                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:108: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T> RecipeType<T> type(String name, Class<T> clazz) {
+                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:108: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T> RecipeType<T> type(String name, Class<T> clazz) {
+                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:108: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T> RecipeType<T> type(String name, Class<T> clazz) {
+                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:108: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private static <T> RecipeType<T> type(String name, Class<T> clazz) {
+                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:109: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    return RecipeType.create(TConstruct.MOD_ID, name, clazz);
+           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:109: 警告: [removal] RecipeType 中的 <T>create(String,String,Class<? extends T>) 已过时, 且标记为待删除
+    return RecipeType.create(TConstruct.MOD_ID, name, clazz);
+                     ^
+  其中, T是类型变量:
+    T扩展已在方法 <T>create(String,String,Class<? extends T>)中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:196: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+  public Identifier getRegistryName(ToolBuildingRecipe recipe) {
+                    ^
+  其中, T是类型变量:
+    T扩展已在接口 IRecipeCategory中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:137: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+      resultSlot.createDisplayOverrides().addItemStack(CraftCountModifierHook.copyMaterials(new MaterialIdNBT(variants), recipe.getOutput(), recipe.getOutputCount()));
+                                         ^
+  其中, THIS是类型变量:
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:191: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<ToolBuildingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:191: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<ToolBuildingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:191: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<ToolBuildingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:191: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<ToolBuildingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:191: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public RecipeType<ToolBuildingRecipe> getRecipeType() {
+         ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:57: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boolean
+) 已过时, 且标记为待删除
+  public IRecipeTransferError transferRecipe(TinkerStationContainerMenu container, T recipe, IRecipeSlotsView recipeSlotsView, Player player, boolean maxTransfer, boolean doTransfer) {
+                              ^
+  其中, C,R是类型变量:
+    C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+    R扩展已在接口 IRecipeTransferHandler中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:30: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private final RecipeType<T> recipeType;
+                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:30: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private final RecipeType<T> recipeType;
+                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:30: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private final RecipeType<T> recipeType;
+                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:30: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private final RecipeType<T> recipeType;
+                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:30: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  private final RecipeType<T> recipeType;
+                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:34: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public TinkerStationTransferInfo(RecipeType<T> recipeType, IRecipeTransferHandlerHelper handlerHelper) {
+                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:34: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public TinkerStationTransferInfo(RecipeType<T> recipeType, IRecipeTransferHandlerHelper handlerHelper) {
+                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:34: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public TinkerStationTransferInfo(RecipeType<T> recipeType, IRecipeTransferHandlerHelper handlerHelper) {
+                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:34: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public TinkerStationTransferInfo(RecipeType<T> recipeType, IRecipeTransferHandlerHelper handlerHelper) {
+                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:34: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  public TinkerStationTransferInfo(RecipeType<T> recipeType, IRecipeTransferHandlerHelper handlerHelper) {
+                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:75: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boolean
+) 已过时, 且标记为待删除
+    return this.handler.transferRecipe(container, recipe, filteredSlotView, player, maxTransfer, doTransfer);
+                       ^
+  其中, C,R是类型变量:
+    C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+    R扩展已在接口 IRecipeTransferHandler中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:29: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  @Getter
+  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:29: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  @Getter
+  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:29: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  @Getter
+  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:29: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  @Getter
+  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:29: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+  @Getter
+  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:78: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+  private MaterialVariantId material = IMaterial.UNKNOWN_ID;
+                                                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:322: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      this.material = IMaterial.UNKNOWN_ID;
+                               ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:343: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (material != IMaterial.UNKNOWN_ID) {
+                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:352: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      material = Objects.requireNonNullElse(MaterialVariantId.tryParse(tags.getStringOr(MATERIAL_TAG, "")), IMaterial.UNKNOWN_ID);
+                                                                                                                     ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\ToolInventoryTransferInfo.java:60: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boolean
+) 已过时, 且标记为待删除
+  public IRecipeTransferError transferRecipe(ToolContainerMenu container, RecipeHolder<CraftingRecipe> recipe, IRecipeSlotsView recipeSlotsView, Player player, boolean maxTransfer, boolean doTransfer) {
+                              ^
+  其中, C,R是类型变量:
+    C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+    R扩展已在接口 IRecipeTransferHandler中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\ToolInventoryTransferInfo.java:74: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boolean
+) 已过时, 且标记为待删除
+      return handler.transferRecipe(container, recipe, recipeSlotsView, player, maxTransfer, doTransfer);
+                    ^
+  其中, C,R是类型变量:
+    C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+    R扩展已在接口 IRecipeTransferHandler中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\ToolInventoryTransferInfo.java:89: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boolean
+) 已过时, 且标记为待删除
+    return this.handler.transferRecipe(container, recipe, filteredRecipeSlots, player, maxTransfer, doTransfer);
+                       ^
+  其中, C,R是类型变量:
+    C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+    R扩展已在接口 IRecipeTransferHandler中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\ClickableIngredient.java:13: 警告: [removal] IClickableIngredient 中的 getIngredient() 已过时, 且标记为待删除
+public record ClickableIngredient<T>(IIngredientType<T> getType, T getIngredient, Rect2i getArea) implements IClickableIngredient<T>, ITypedIngredient<T>  {
+       ^
+  其中, T是类型变量:
+    T扩展已在接口 IClickableIngredient中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\GuiContainerTankHandler.java:18: 警告: [removal] IGuiContainerHandler 中的 getClickableIngredientUnderMouse(T,double,double) 已过时, 且标记为待删除
+  public Optional<IClickableIngredient<?>> getClickableIngredientUnderMouse(T containerScreen, double mouseX, double mouseY) {
+                                           ^
+  其中, T是类型变量:
+    T扩展已在接口 IGuiContainerHandler中声明的AbstractContainerScreen<?>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\GuiContainerTankHandler.java:21: 警告: [removal] slimeknights.tconstruct.plugin.jei.util 中的 ClickableIngredient 已过时, 且标记为待删除
+      return Optional.of(new ClickableIngredient<>(NeoForgeTypes.FLUID_STACK, fluid.fluid(), fluid.location()));
+                             ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\RecipeSlotsWrapper.java:31: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+      slots.get(index).createDisplayOverrides().addIngredient(type, ingredient);
+                                               ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\RecipeSlotWrapper.java:37: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+    slot.createDisplayOverrides().addIngredient(type, ingredient);
+                                 ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\RecipeSlotWrapper.java:39: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+      mirror.createDisplayOverrides().addIngredient(type, ingredient);
+                                     ^
+  其中, I,THIS是类型变量:
+    I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+    THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\ToolPartSubtypeInterpreter.java:19: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    if (materialId.equals(IMaterial.UNKNOWN_ID)) {
+                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\shared\client\ClientGeneratePartTexturesCommand.java:268: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+  private static final MaterialRenderInfo EMPTY = new MaterialRenderInfo(IMaterial.UNKNOWN_ID, null, new String[0], -1, 0);
+                                                                                  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\shared\data\CommonRecipeProvider.java:166: 错误: 不兼容的类型: Item无法转换为TagKey<Item>
+                         .define('X', ingredient(net.minecraft.world.item.Items.DYE.pick(color.getDye())))
+                                                                                        ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\shared\data\CommonRecipeProvider.java:184: 错误: 不兼容的类型: Item无法转换为TagKey<Item>
+                         .define('X', ingredient(net.minecraft.world.item.Items.DYE.pick(color.getDye())))
+                                                                                        ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\block\component\RetexturedOrientableSmelteryBlock.java:28: 警告: [removal] RetexturedHelper 中的 addTooltip(ItemStack,List<Component>) 已过时, 且标记为待删除
+    RetexturedHelper.addTooltip(stack, tooltip);
+                    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\block\component\SearedDuctBlock.java:62: 警告: [removal] RetexturedHelper 中的 addTooltip(ItemStack,List<Component>) 已过时, 且标记为待删除
+    RetexturedHelper.addTooltip(stack, tooltip);
+                    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\block\controller\HeatingControllerBlock.java:61: 警告: [removal] RetexturedHelper 中的 addTooltip(ItemStack,List<Component>) 已过时, 且标记为待删除
+    RetexturedHelper.addTooltip(stack, tooltip);
+                    ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\CastingBlockEntityRenderer.java:46: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+    state.fluidCuboids = List.copyOf(FluidCuboid.REGISTRY.get(blockState, List.of()));
+                                                ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\FaucetBlockEntityRenderer.java:54: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+    state.cuboids = List.copyOf(FluidCuboid.REGISTRY.get(blockState, List.of()));
+                                           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\GaugeBlockEntityRenderer.java:34: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+    state.cuboids = List.copyOf(FluidCuboid.REGISTRY.get(tile.getBlockState(), List.of()));
+                                           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\ProxyTankBlockEntityRenderer.java:53: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+      renderState.cuboids = List.copyOf(FluidCuboid.REGISTRY.get(blockState, List.of()));
+                                                   ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\TankBlockEntityRenderer.java:48: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+    List<FluidCuboid> cuboids = FluidCuboid.REGISTRY.get(blockState, List.of());
+                                           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\inventory\PartBuilderContainerWrapper.java:77: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (cost == 0 || IMaterial.UNKNOWN_ID.matchesVariant(material)) {
+                                  ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\PartBuilderBlockEntity.java:91: 错误: 不兼容的类型: 无法推断类型变量 T,U
+                       .sorted(Comparator.comparing(holder -> holder.id()))
+                                                   ^
+    (参数不匹配; lambda 表达式中的参数类型不兼容)
+  其中, T,U是类型变量:
+    T扩展已在方法 <T,U>comparing(Function<? super T,? extends U>)中声明的Object
+    U扩展已在方法 <T,U>comparing(Function<? super T,? extends U>)中声明的Comparable<? super U>
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\network\UpdatePartBuilderRecipesPacket.java:46: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (value == null || value.getMaterial().getVariant().equals(IMaterial.UNKNOWN_ID)) {
+                                                                            ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\network\UpdatePartBuilderRecipesPacket.java:124: 警告: [removal] BlockEntityHelper 中的 <T>get(Class<T>,BlockGetter,BlockPos) 已过时, 且标记为待删除
+        BlockEntityHelper.get(PartBuilderBlockEntity.class, world, packet.pos)
+                         ^
+  其中, T是类型变量:
+    T扩展已在方法 <T>get(Class<T>,BlockGetter,BlockPos)中声明的Object
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\data\ModifierProvider.java:1761: 警告: [removal] BasicModifier 中的 TooltipDisplay 已过时, 且标记为待删除
+    buildModifier(modifier).tooltipDisplay(TooltipDisplay.NEVER)
+                                           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\data\ModifierProvider.java:1761: 警告: [removal] Builder 中的 tooltipDisplay(TooltipDisplay) 已过时, 且标记为待删除
+    buildModifier(modifier).tooltipDisplay(TooltipDisplay.NEVER)
+                           ^
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\recipe\ArmorDyeingRecipe.java:107: 错误: 找不到符号
+          if (stack.is(Items.DYE.pick(candidate))) {
+                            ^
+  符号:   变量 DYE
+  位置: 类 Items
+D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\recipe\ArmorDyeingRecipe.java:198: 错误: 找不到符号
+      this.dyes = List.of(new ItemStack(Items.DYE.pick(color)));
+                                             ^
+  符号:   变量 DYE
+  位置: 类 Items
+注: 某些输入文件使用或覆盖了已过时的 API。
+注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+注: 某些输入文件使用了未经检查或不安全的操作。
+注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+注: 某些消息已经过简化; 请使用 -Xdiags:verbose 重新编译以获得完整输出
+5 个错误
+311 个警告
+
+> Task :tconstruct:compileJava FAILED
+
+[Incubating] Problems report is available at: file:///D:/Mantle-Unofficial-26.1-Port-26.4/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':tconstruct:compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\AddonMultilayerArmorClientExtension.java:215: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material == null || IMaterial.UNKNOWN_ID.equals(material)) {
+                                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\CombatFishingHookRendererCompat.java:35: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (IMaterial.UNKNOWN_ID.equals(material)) {
+                   ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\entity\CombatFishingHook.java:119: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      builder.define(MATERIAL, IMaterial.UNKNOWN_ID);
+                                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\entity\CombatFishingHook.java:412: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      setMaterial(Objects.requireNonNullElse(MaterialVariantId.tryParse(input.getStringOr(TAG_MATERIAL, "")), IMaterial.UNKNOWN_ID));
+                                                                                                                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:711: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()) {
+                                         ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:730: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()) {
+                                         ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:748: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()) {
+                                         ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerBlockStateModel.java:780: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        return material == null || IMaterial.UNKNOWN_ID.equals(material) || slots.isEmpty()
+                                            ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:674: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+            .map(texture -> bakeMaterialBlockLayer(context, transformation, definition, texture, IMaterial.UNKNOWN_ID))                                                                                                          ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:677: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        return bakeMaterialBlockLayer(context, transformation, definition, materials.getFirst(), IMaterial.UNKNOWN_ID);                                                                                                          ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:709: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      } else if (!IMaterial.UNKNOWN_ID.equals(material)) {
+                           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:825: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+          MaterialVariantId material = part.index() < materials.size() ? materials.get(part.index()) : IMaterial.UNKNOWN_ID;
+                                                                                                                ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:1069: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        this.fallback = bakeMaterialBlock(context, transformation, definition, Blocks.AIR, IMaterial.UNKNOWN_ID);
+                                                                                                    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:1079: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+                                     : IMaterial.UNKNOWN_ID;
+                                                ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\model\NativeTinkerItemModel.java:1080: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (texture == Blocks.AIR && IMaterial.UNKNOWN_ID.equals(material)) {
+                                              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\nbt\MaterialNBT.java:144: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        .map(tag -> requireNonNullElse(MaterialVariantId.tryParse(tag.asString().orElse("")), IMaterial.UNKNOWN_ID))
+                                                                                                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\SlimeskullRenderer.java:92: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (IMaterial.UNKNOWN_ID.equals(material)) {
+                   ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\TConstructArmorClientExtensions.java:305: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material == null || IMaterial.UNKNOWN_ID.equals(material)) {
+                                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\client\TConstructArmorClientExtensions.java:331: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material == null || IMaterial.UNKNOWN_ID.equals(material)) {
+                                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\common\data\render\RenderFluidProvider.java:19: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+      super(output, Target.RESOURCE_PACK, FluidCuboid.REGISTRY, TConstruct.MOD_ID);
+                                                     ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\common\data\tags\FluidTagProvider.java:244: 警告: [removal] Fluids 中的 SOUP_TOOLTIPS 已过时, 且标记为待删除
+      this.tag(MantleTags.Fluids.SOUP).addTag(TinkerFluids.meatSoup.getTag()).add(TagEntry.optionalTag(TinkerTags.Fluids.SOUP_TOOLTIPS.location()));
+                                                                                                                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\fluids\TinkerFluids.java:442: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+        .forEachOrdered(holder -> output.accept(PotionFluidType.potionBucket(holder)));
+                                                ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\fluids\item\EmptyPotionTransfer.java:31: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+      if (PotionFluidType.getPotionContents(stack).potion().orElse(Potions.WATER).equals(Potions.WATER)) {
+          ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\material\MaterialFluidRecipe.java:42: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    public static final MaterialFluidRecipe EMPTY = new MaterialFluidRecipe(TConstruct.getResource("missingno"), FluidTinkerIngredients.EMPTY, 0, null, IMaterial.UNKNOWN_ID);
+                                                                                                                                                                 ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\client\book\sectiontransformer\materials\AbstractMaterialSectionTransformer.java:55: 警告: [removal] TierRangeMaterialSectionTransformer 中的 creat
+ePages(BookData,SectionData,Predicate<IMaterial>,Function<MaterialVariantId,AbstractMaterialContent>,Comparator<IMaterial>) 已过时, 且标记为待删除
+      TierRangeMaterialSectionTransformer.createPages(book, sectionData, validMaterial, pageCreator, null);
+                                         ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\modifiers\fluid\block\PotionCloudFluidEffect.java:39: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+        PotionContents contents = PotionFluidType.getPotionContents(fluid);
+                                  ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\modifiers\fluid\entity\PotionFluidEffect.java:42: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+        PotionFluidType.getPotionContents(fluid).forEachEffect(effects::add, 1.0F);
+        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\PotionCastingRecipe.java:125: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+      PotionContents potion = PotionFluidType.getPotionContents(inv.getFluidStack());
+                              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\TippingCastingRecipe.java:52: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+        return PotionFluidType.getPotionContents(inv.getFluidStack()).potion()
+               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\casting\TippingCastingRecipe.java:63: 警告: [removal] slimeknights.tconstruct.fluids.fluids 中的 PotionFluidType 已过时, 且标记为待删除
+      PotionFluidType.getPotionContents(inv.getFluidStack()).potion()
+      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+    public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\BlockTagIngredient.java:30: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+    public static final LoadableIngredientSerializer<BlockTagIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                                                                                          ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+    public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\InstrumentIngredient.java:29: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+    public static final LoadableIngredientSerializer<InstrumentIngredient> SERIALIZER = new LoadableIngredientSerializer<>(RecordLoadable.create(
+                                                                                            ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\MaterialIngredient.java:39: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+      LoadableIngredientSerializer.mapCodec(MaterialIngredient::parse, MaterialIngredient::serialize));
+      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\MaterialValueIngredient.java:33: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+      LoadableIngredientSerializer.mapCodec(MaterialValueIngredient::parse, MaterialValueIngredient::serialize));
+      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\ingredient\ToolHookIngredient.java:32: 警告: [removal] slimeknights.mantle.recipe.helper 中的 LoadableIngredientSerializer 已过时, 且标记为待删除
+      LoadableIngredientSerializer.mapCodec(ToolHookIngredient::parse, ToolHookIngredient::serialize));
+      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairKitRecipe.java:25: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repa
+iring 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+  public class ModifierMaterialRepairKitRecipe extends CraftingTableRepairKitRecipe implements IModifierMaterialRepairRecipe {
+                                                                                               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\recipe\tinkerstation\repairing\ModifierMaterialRepairRecipe.java:28: 警告: [removal] slimeknights.tconstruct.library.recipe.tinkerstation.repairi
+ng 中的 IModifierMaterialRepairRecipe 已过时, 且标记为待删除
+  public class ModifierMaterialRepairRecipe extends TinkerStationRepairRecipe implements IModifierMaterialRepairRecipe {
+                                                                                         ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlock.java:40: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (material != IMaterial.UNKNOWN_ID && level.getBlockEntity(pos) instanceof MaterialBlockEntity be) {
+                                 ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlockEntity.java:26: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    private MaterialVariantId material = IMaterial.UNKNOWN_ID;
+                                                  ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlockEntity.java:62: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material != IMaterial.UNKNOWN_ID) {
+                               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\block\MaterialBlockEntity.java:71: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        material = Objects.requireNonNullElse(MaterialVariantId.tryParse(tags.getStringOr(MATERIAL_TAG, "")), IMaterial.UNKNOWN_ID);
+                                                                                                                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:52: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      return IMaterial.UNKNOWN_ID;
+                      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:91: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material.equals(IMaterial.UNKNOWN_ID)) {
+                                   ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:118: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (!materialVariant.equals(IMaterial.UNKNOWN_ID)) {
+                                             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:135: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (!IMaterial.UNKNOWN_ID.equals(material)) {
+                    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\library\tools\part\MaterialItem.java:172: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (!id.equals(IMaterial.UNKNOWN_ID)) {
+                              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:167: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(AlloyRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:76: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<AlloyRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\AlloyRecipeCategory.java:156: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+             .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getOutput());
+             ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\AbstractCastingCategory.java:195: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(IDisplayableCastingRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingBasinCategory.java:18: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\casting\CastingTableCategory.java:19: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<IDisplayableCastingRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:115: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(EntityMeltingRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:66: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<EntityMeltingRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\EntityMeltingRecipeCategory.java:104: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+             .addIngredient(NeoForgeTypes.FLUID_STACK, recipe.getOutput());
+             ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:75: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(SeveringRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:45: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<SeveringRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\entity\SeveringCategory.java:71: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+      builder.addSlot(RecipeIngredientRole.OUTPUT, 76, 11).addItemStack(recipe.getOutput());
+                                                          ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:423: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时,
+ 且标记为待删除
+      registration.addTypedRecipeManagerPlugin(TConstructJEIConstants.CASTING_BASIN, new CastingRecipeManager(ingredientManager, getFilteredCastingRecipes(access, manager, TinkerRecipeTypes.CASTING_BASIN)));
+                  ^
+    其中, T是类型变量:
+      T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:424: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时,
+ 且标记为待删除
+      registration.addTypedRecipeManagerPlugin(TConstructJEIConstants.CASTING_TABLE, new CastingRecipeManager(ingredientManager, getFilteredCastingRecipes(access, manager, TinkerRecipeTypes.CASTING_TABLE)));
+                  ^
+    其中, T是类型变量:
+      T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:425: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时,
+ 且标记为待删除
+      registration.addTypedRecipeManagerPlugin(TConstructJEIConstants.TOOL_MODIFICATION, new SimpleItemRecipeManager<>(ingredientManager, FilteredRecipe.filtered(TinkerRecipeHelper.getJEIRecipes(access, manager, TinkerRecipeTypes.TINKER_S
+TATION.get(), IDisplayToolTinkering.class))));
+                  ^
+    其中, T是类型变量:
+      T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:441: 警告: [removal] IAdvancedRegistration 中的 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>) 已过时,
+ 且标记为待删除
+        registration.addTypedRecipeManagerPlugin(RecipeTypes.CRAFTING, SimpleItemRecipeManager.createCrafting(ingredientManager, craftingRecipes));
+                    ^
+    其中, T是类型变量:
+      T扩展已在方法 <T>addTypedRecipeManagerPlugin(IRecipeType<T>,ISimpleRecipeManagerPlugin<T>)中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:463: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    private static <T extends Recipe<C>, C extends RecipeInput> void addCastingCatalyst(IRecipeCatalystRegistration registry, ItemLike item, mezz.jei.api.recipe.RecipeType<IDisplayableCastingRecipe> ownCategory, RecipeType<MoldingRecipe> 
+type) {
+                                                                                                                                                                ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:465: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+      registry.addRecipeCatalyst(stack, ownCategory);
+              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:468: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+        registry.addRecipeCatalyst(stack, TConstructJEIConstants.MOLDING);
+                ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:475: 警告: [removal] IRecipeCatalystRegistration 中的 <T>addRecipeCatalyst(IIngredientType<T>,T,IRecipeType<?>...) 已过时, 且标记为待删除
+        registry.addRecipeCatalyst(TConstructJEIConstants.MODIFIER_TYPE, new ModifierEntry(modifier, 1), types);
+                ^
+    其中, T是类型变量:
+      T扩展已在方法 <T>addRecipeCatalyst(IIngredientType<T>,T,IRecipeType<?>...)中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:492: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemLike,IRecipeType<?>...) 已过时, 且标记为待删除
+      registry.addRecipeCatalyst(TinkerSmeltery.searedMelter, TConstructJEIConstants.MELTING, TConstructJEIConstants.FUEL);
+              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:493: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemLike,IRecipeType<?>...) 已过时, 且标记为待删除
+      registry.addRecipeCatalyst(TinkerSmeltery.searedHeater, RecipeTypes.SMELTING_FUEL, TConstructJEIConstants.FUEL);
+              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:499: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemLike,IRecipeType<?>...) 已过时, 且标记为待删除
+      registry.addRecipeCatalyst(TinkerSmeltery.scorchedAlloyer, TConstructJEIConstants.ALLOY, TConstructJEIConstants.FUEL);
+              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:514: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+            registry.addRecipeCatalyst(modifiable.getRenderTool(), RecipeTypes.CRAFTING);
+                    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:517: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+            registry.addRecipeCatalyst(modifiable.getRenderTool(), RecipeTypes.SMELTING);
+                    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:520: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+            registry.addRecipeCatalyst(modifiable.getRenderTool(), TConstructJEIConstants.SEVERING);
+                    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:526: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+              registry.addRecipeCatalyst(modifiable.getRenderTool(), TConstructJEIConstants.MELTING, TConstructJEIConstants.ENTITY_MELTING);
+                      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\JEIPlugin.java:528: 警告: [removal] IRecipeCatalystRegistration 中的 addRecipeCatalyst(ItemStack,IRecipeType<?>...) 已过时, 且标记为待删除
+              registry.addRecipeCatalyst(modifiable.getRenderTool(), TConstructJEIConstants.MELTING);
+                      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:117: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(IDisplayMaterialRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:146: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+          builder.addOutputSlot(39, 20).addItemStack(leftover).addRichTooltipCallback(LEFTOVER_TOOLTIP);
+                                       ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:161: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+        .addIngredient(TConstructJEIConstants.MATERIAL_TYPE, material);
+        ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:170: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+          .addIngredient(TConstructJEIConstants.MATERIAL_TYPE, input);
+          ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:194: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+          builder.addDrawable(partBuilder, 21, 20);
+                 ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialCategory.java:197: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+          builder.addDrawable(castingTable, 21, 20);
+                 ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialTitleIngredientRenderer.java:36: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialTitleIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, MaterialVariant ingredient) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialIconIngredientRenderer.java:38: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, MaterialVariant material, int posX, int posY) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialIconIngredientRenderer.java:33: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor guiGraphics, MaterialVariant material) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialsCraftingExtension.java:127: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+      builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStack(plainResult);
+                                                                  ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\material\MaterialsCraftingExtension.java:178: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+      output.createDisplayOverrides().addItemStack(
+                                     ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\AbstractMeltingCategory.java:132: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(IDisplayableMeltingRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\FoundryCategory.java:41: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\melting\MeltingCategory.java:63: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<IDisplayableMeltingRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:69: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(T recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:57: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public AbstractTinkerStationCategory(IGuiHelper helper, RecipeType<T> recipeType, Component title, IDrawable icon) {
+                                                            ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:87: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+        builder.addDrawable(errorArrow, xPos, yPos);
+               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\AbstractTinkerStationCategory.java:105: 警告: [removal] IRecipeExtrasBuilder 中的 addRecipeArrow() 已过时, 且标记为待删除
+      builder.addRecipeArrow().setPosition(71, 33);
+             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierBookmarkIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待
+删除
+    public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierBookmarkIngredientRenderer.java:26: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierIngredientRenderer.java:36: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, @Nullable ModifierEntry entry, int posX, int posY) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, ModifierEntry ingredient) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:102: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable) 已过时, 且标记为待删除
+        builder.addDrawable(requirements).setPosition(66, 58);
+               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:105: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable) 已过时, 且标记为待删除
+        builder.addDrawable(incremental).setPosition(83, 59);
+               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:108: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable) 已过时, 且标记为待删除
+        builder.addDrawable(SLOTLESS).setPosition(102, 58);
+               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:141: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+        .addIngredient(TConstructJEIConstants.MODIFIER_TYPE, recipe.getDisplayResult());
+        ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierRecipeCategory.java:148: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+          .addIngredient(TConstructJEIConstants.SLOT_TYPE, slots);
+          ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:98: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(IModifierWorktableRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ModifierWorktableCategory.java:54: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<IModifierWorktableRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\modifiers\ToolTinkeringExtension.java:140: 警告: [removal] IRecipeExtrasBuilder 中的 addDrawable(IDrawable,int,int) 已过时, 且标记为待删除
+        builder.addDrawable(information, 56, 0);
+               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:105: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(MoldingRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:52: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<MoldingRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:87: 警告: [removal] IIngredientAcceptor 中的 addIngredients(Ingredient) 已过时, 且标记为待删除
+      builder.addSlot(RecipeIngredientRole.INPUT, 3, 24).addIngredients(recipe.getMaterial());
+                                                        ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:90: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+        builder.addSlot(RecipeIngredientRole.OUTPUT, 51, 24).addItemStack(recipe.getResultItem(access));
+                                                            ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:96: 警告: [removal] IIngredientAcceptor 中的 addIngredients(Ingredient) 已过时, 且标记为待删除
+        IRecipeSlotBuilder inputSlot = builder.addSlot(RecipeIngredientRole.INPUT, 3, 1).addIngredients(pattern);
+                                                                                        ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\MoldingRecipeCategory.java:98: 警告: [removal] IIngredientAcceptor 中的 addIngredients(Ingredient) 已过时, 且标记为待删除
+          IRecipeSlotBuilder preservedSlot = builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 51, 8).addIngredients(pattern);
+                                                                                                     ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PartBuilderCategory.java:151: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(IDisplayPartBuilderRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PartBuilderCategory.java:67: 警告: [removal] IRecipeExtrasBuilder 中的 addRecipeArrow() 已过时, 且标记为待删除
+      builder.addRecipeArrow().setPosition(66, 15);
+             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PatternIngredientRenderer.java:31: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T,int,int) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, @Nullable Pattern pattern, int posX, int posY) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\partbuilder\PatternIngredientRenderer.java:26: 警告: [removal] IIngredientRenderer 中的 render(GuiGraphicsExtractor,T) 已过时, 且标记为待删除
+    public void render(GuiGraphicsExtractor graphics, Pattern ingredient) {
+                ^
+    其中, T是类型变量:
+      T扩展已在接口 IIngredientRenderer中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:84: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IDisplayableCastingRecipe> CASTING_BASIN = type("casting_basin", IDisplayableCastingRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:85: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IDisplayableCastingRecipe> CASTING_TABLE = type("casting_table", IDisplayableCastingRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:86: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<MoldingRecipe> MOLDING = type("molding", MoldingRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:89: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IDisplayableMeltingRecipe> MELTING = type("melting", IDisplayableMeltingRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:90: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<EntityMeltingRecipe> ENTITY_MELTING = type("entity_melting", EntityMeltingRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:91: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<AlloyRecipe> ALLOY = type("alloy", AlloyRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:92: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IDisplayableMeltingRecipe> FOUNDRY = type("foundry", IDisplayableMeltingRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:93: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<MeltingFuel> FUEL = type("fuel", MeltingFuel.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:96: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering> TOOL_MODIFICATION = type("tool_modification", slimeknights.tconstruct.library.recipe.tinkerstation.IDisplayToolTinkering.class)
+;
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:97: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IDisplayModifierRecipe> MODIFIERS = type("modifiers", IDisplayModifierRecipe.class);                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:98: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<SeveringRecipe> SEVERING = type("severing", SeveringRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:99: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<ToolBuildingRecipe> TOOL_BUILDING = type("tool_recipes", ToolBuildingRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:102: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IDisplayMaterialRecipe> MATERIALS = type("materials", IDisplayMaterialRecipe.class);                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:103: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IDisplayPartBuilderRecipe> PART_BUILDER = type("part_builder", IDisplayPartBuilderRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:106: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public static final RecipeType<IModifierWorktableRecipe> MODIFIER_WORKTABLE = type("worktable", IModifierWorktableRecipe.class);
+                        ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:108: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    private static <T> RecipeType<T> type(String name, Class<T> clazz) {
+                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:109: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+      return RecipeType.create(TConstruct.MOD_ID, name, clazz);
+             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\TConstructJEIConstants.java:109: 警告: [removal] RecipeType 中的 <T>create(String,String,Class<? extends T>) 已过时, 且标记为待删除
+      return RecipeType.create(TConstruct.MOD_ID, name, clazz);
+                       ^
+    其中, T是类型变量:
+      T扩展已在方法 <T>create(String,String,Class<? extends T>)中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:196: 警告: [removal] IRecipeCategory 中的 getRegistryName(T) 已过时, 且标记为待删除
+    public Identifier getRegistryName(ToolBuildingRecipe recipe) {
+                      ^
+    其中, T是类型变量:
+      T扩展已在接口 IRecipeCategory中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:137: 警告: [removal] IIngredientAcceptor 中的 addItemStack(ItemStack) 已过时, 且标记为待删除
+        resultSlot.createDisplayOverrides().addItemStack(CraftCountModifierHook.copyMaterials(new MaterialIdNBT(variants), recipe.getOutput(), recipe.getOutputCount()));
+                                           ^
+    其中, THIS是类型变量:
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\ToolBuildingCategory.java:191: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public RecipeType<ToolBuildingRecipe> getRecipeType() {
+           ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:57: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boole
+an) 已过时, 且标记为待删除
+    public IRecipeTransferError transferRecipe(TinkerStationContainerMenu container, T recipe, IRecipeSlotsView recipeSlotsView, Player player, boolean maxTransfer, boolean doTransfer) {
+                                ^
+    其中, C,R是类型变量:
+      C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+      R扩展已在接口 IRecipeTransferHandler中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:30: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    private final RecipeType<T> recipeType;
+                  ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:34: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    public TinkerStationTransferInfo(RecipeType<T> recipeType, IRecipeTransferHandlerHelper handlerHelper) {
+                                     ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:75: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boole
+an) 已过时, 且标记为待删除
+      return this.handler.transferRecipe(container, recipe, filteredSlotView, player, maxTransfer, doTransfer);
+                         ^
+    其中, C,R是类型变量:
+      C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+      R扩展已在接口 IRecipeTransferHandler中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\TinkerStationTransferInfo.java:29: 警告: [removal] mezz.jei.api.recipe 中的 RecipeType 已过时, 且标记为待删除
+    @Getter
+    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:78: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    private MaterialVariantId material = IMaterial.UNKNOWN_ID;
+                                                  ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:322: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        this.material = IMaterial.UNKNOWN_ID;
+                                 ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:343: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (material != IMaterial.UNKNOWN_ID) {
+                               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\TinkerStationBlockEntity.java:352: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        material = Objects.requireNonNullElse(MaterialVariantId.tryParse(tags.getStringOr(MATERIAL_TAG, "")), IMaterial.UNKNOWN_ID);
+                                                                                                                       ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\ToolInventoryTransferInfo.java:60: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boole
+an) 已过时, 且标记为待删除
+    public IRecipeTransferError transferRecipe(ToolContainerMenu container, RecipeHolder<CraftingRecipe> recipe, IRecipeSlotsView recipeSlotsView, Player player, boolean maxTransfer, boolean doTransfer) {
+                                ^
+    其中, C,R是类型变量:
+      C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+      R扩展已在接口 IRecipeTransferHandler中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\ToolInventoryTransferInfo.java:74: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boole
+an) 已过时, 且标记为待删除
+        return handler.transferRecipe(container, recipe, recipeSlotsView, player, maxTransfer, doTransfer);
+                      ^
+    其中, C,R是类型变量:
+      C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+      R扩展已在接口 IRecipeTransferHandler中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\transfer\ToolInventoryTransferInfo.java:89: 警告: [removal] IRecipeTransferHandler 中的 transferRecipe(C,R,IRecipeSlotsView,Player,boolean,boole
+an) 已过时, 且标记为待删除
+      return this.handler.transferRecipe(container, recipe, filteredRecipeSlots, player, maxTransfer, doTransfer);
+                         ^
+    其中, C,R是类型变量:
+      C扩展已在接口 IRecipeTransferHandler中声明的AbstractContainerMenu
+      R扩展已在接口 IRecipeTransferHandler中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\ClickableIngredient.java:13: 警告: [removal] IClickableIngredient 中的 getIngredient() 已过时, 且标记为待删除
+  public record ClickableIngredient<T>(IIngredientType<T> getType, T getIngredient, Rect2i getArea) implements IClickableIngredient<T>, ITypedIngredient<T>  {
+         ^
+    其中, T是类型变量:
+      T扩展已在接口 IClickableIngredient中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\GuiContainerTankHandler.java:18: 警告: [removal] IGuiContainerHandler 中的 getClickableIngredientUnderMouse(T,double,double) 已过时, 且标记为待删除
+    public Optional<IClickableIngredient<?>> getClickableIngredientUnderMouse(T containerScreen, double mouseX, double mouseY) {
+                                             ^
+    其中, T是类型变量:
+      T扩展已在接口 IGuiContainerHandler中声明的AbstractContainerScreen<?>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\GuiContainerTankHandler.java:21: 警告: [removal] slimeknights.tconstruct.plugin.jei.util 中的 ClickableIngredient 已过时, 且标记为待删除
+        return Optional.of(new ClickableIngredient<>(NeoForgeTypes.FLUID_STACK, fluid.fluid(), fluid.location()));
+                               ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\RecipeSlotsWrapper.java:31: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+        slots.get(index).createDisplayOverrides().addIngredient(type, ingredient);
+                                                 ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\RecipeSlotWrapper.java:37: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+      slot.createDisplayOverrides().addIngredient(type, ingredient);
+                                   ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\RecipeSlotWrapper.java:39: 警告: [removal] IIngredientAcceptor 中的 <I>addIngredient(IIngredientType<I>,I) 已过时, 且标记为待删除
+        mirror.createDisplayOverrides().addIngredient(type, ingredient);
+                                       ^
+    其中, I,THIS是类型变量:
+      I扩展已在方法 <I>addIngredient(IIngredientType<I>,I)中声明的Object
+      THIS扩展已在接口 IIngredientAcceptor中声明的IIngredientAcceptor<THIS>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\plugin\jei\util\ToolPartSubtypeInterpreter.java:19: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+      if (materialId.equals(IMaterial.UNKNOWN_ID)) {
+                                     ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\shared\client\ClientGeneratePartTexturesCommand.java:268: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+    private static final MaterialRenderInfo EMPTY = new MaterialRenderInfo(IMaterial.UNKNOWN_ID, null, new String[0], -1, 0);
+                                                                                    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\block\component\RetexturedOrientableSmelteryBlock.java:28: 警告: [removal] RetexturedHelper 中的 addTooltip(ItemStack,List<Component>) 已过时, 且标记为待删
+除
+      RetexturedHelper.addTooltip(stack, tooltip);
+3 actionable tasks: 3 executed
+Configuration cache entry reused.
+                      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\block\component\SearedDuctBlock.java:62: 警告: [removal] RetexturedHelper 中的 addTooltip(ItemStack,List<Component>) 已过时, 且标记为待删除
+      RetexturedHelper.addTooltip(stack, tooltip);
+                      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\block\controller\HeatingControllerBlock.java:61: 警告: [removal] RetexturedHelper 中的 addTooltip(ItemStack,List<Component>) 已过时, 且标记为待删除
+      RetexturedHelper.addTooltip(stack, tooltip);
+                      ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\CastingBlockEntityRenderer.java:46: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+      state.fluidCuboids = List.copyOf(FluidCuboid.REGISTRY.get(blockState, List.of()));
+                                                  ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\FaucetBlockEntityRenderer.java:54: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+      state.cuboids = List.copyOf(FluidCuboid.REGISTRY.get(blockState, List.of()));
+                                             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\GaugeBlockEntityRenderer.java:34: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+      state.cuboids = List.copyOf(FluidCuboid.REGISTRY.get(tile.getBlockState(), List.of()));
+                                             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\ProxyTankBlockEntityRenderer.java:53: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+        renderState.cuboids = List.copyOf(FluidCuboid.REGISTRY.get(blockState, List.of()));
+                                                     ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\smeltery\client\render\TankBlockEntityRenderer.java:48: 警告: [removal] FluidCuboid 中的 REGISTRY 已过时, 且标记为待删除
+      List<FluidCuboid> cuboids = FluidCuboid.REGISTRY.get(blockState, List.of());
+                                             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\inventory\PartBuilderContainerWrapper.java:77: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+          if (cost == 0 || IMaterial.UNKNOWN_ID.matchesVariant(material)) {
+                                    ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\network\UpdatePartBuilderRecipesPacket.java:46: 警告: [removal] IMaterial 中的 UNKNOWN_ID 已过时, 且标记为待删除
+        if (value == null || value.getMaterial().getVariant().equals(IMaterial.UNKNOWN_ID)) {
+                                                                              ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\network\UpdatePartBuilderRecipesPacket.java:124: 警告: [removal] BlockEntityHelper 中的 <T>get(Class<T>,BlockGetter,BlockPos) 已过时, 且标记为待删除
+          BlockEntityHelper.get(PartBuilderBlockEntity.class, world, packet.pos)
+                           ^
+    其中, T是类型变量:
+      T扩展已在方法 <T>get(Class<T>,BlockGetter,BlockPos)中声明的Object
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\data\ModifierProvider.java:1761: 警告: [removal] BasicModifier 中的 TooltipDisplay 已过时, 且标记为待删除
+      buildModifier(modifier).tooltipDisplay(TooltipDisplay.NEVER)
+                                             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\data\ModifierProvider.java:1761: 警告: [removal] Builder 中的 tooltipDisplay(TooltipDisplay) 已过时, 且标记为待删除
+      buildModifier(modifier).tooltipDisplay(TooltipDisplay.NEVER)
+                             ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\shared\data\CommonRecipeProvider.java:166: 错误: 不兼容的类型: Item无法转换为TagKey<Item>
+                           .define('X', ingredient(net.minecraft.world.item.Items.DYE.pick(color.getDye())))
+                                                                                          ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\shared\data\CommonRecipeProvider.java:184: 错误: 不兼容的类型: Item无法转换为TagKey<Item>
+                           .define('X', ingredient(net.minecraft.world.item.Items.DYE.pick(color.getDye())))
+                                                                                          ^
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tables\block\entity\table\PartBuilderBlockEntity.java:91: 错误: 不兼容的类型: 无法推断类型变量 T,U
+                         .sorted(Comparator.comparing(holder -> holder.id()))
+                                                     ^
+      (参数不匹配; lambda 表达式中的参数类型不兼容)
+    其中, T,U是类型变量:
+      T扩展已在方法 <T,U>comparing(Function<? super T,? extends U>)中声明的Object
+      U扩展已在方法 <T,U>comparing(Function<? super T,? extends U>)中声明的Comparable<? super U>
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\recipe\ArmorDyeingRecipe.java:107: 错误: 找不到符号
+            if (stack.is(Items.DYE.pick(candidate))) {
+                              ^
+    符号:   变量 DYE
+    位置: 类 Items
+  D:\Mantle-Unofficial-26.1-Port-26.4\tconstruct\src\main\java\slimeknights\tconstruct\tools\recipe\ArmorDyeingRecipe.java:198: 错误: 找不到符号
+        this.dyes = List.of(new ItemStack(Items.DYE.pick(color)));
+                                               ^
+    符号:   变量 DYE
+    位置: 类 Items
+  注: 某些输入文件使用或覆盖了已过时的 API。
+  注: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+  注: 某些输入文件使用了未经检查或不安全的操作。
+  注: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+  注: 某些消息已经过简化; 请使用 -Xdiags:verbose 重新编译以获得完整输出
+  5 个错误
+  311 个警告
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 2m 46s

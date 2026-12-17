@@ -1,0 +1,11 @@
+{
+    "model": {
+        "type": "mantle:custom_data_key",
+        "parent": "tconstruct:item/native/crystalshot",
+        "textures": {
+            "default": "tconstruct:item/arrow/crystalshot_random"
+        },
+        "custom_data_key": "variant",
+        "extra_textures_key": "tconstruct:crystalshot"
+    }
+}

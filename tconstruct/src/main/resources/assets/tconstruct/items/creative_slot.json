@@ -1,0 +1,11 @@
+{
+    "model": {
+        "type": "mantle:custom_data_key",
+        "parent": "tconstruct:item/native/creative_slot",
+        "textures": {
+            "default": "tconstruct:item/slot/default"
+        },
+        "custom_data_key": "slot",
+        "extra_textures_key": "tconstruct:creative_slot"
+    }
+}

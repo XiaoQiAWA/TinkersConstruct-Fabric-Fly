@@ -1,0 +1,9 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:volatile_int",
+      "each_level": 1,
+      "flag": "tconstruct:loyalty"
+    }
+  ]
+}

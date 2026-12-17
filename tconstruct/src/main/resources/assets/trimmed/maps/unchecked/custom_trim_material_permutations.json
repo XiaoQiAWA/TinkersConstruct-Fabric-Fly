@@ -1,0 +1,20 @@
+{
+  "pairs": {
+    "tconstruct:amethyst_bronze": "tconstruct_amethyst_bronze",
+    "tconstruct:cinderslime": "tconstruct_cinderslime",
+    "tconstruct:cobalt": "tconstruct_cobalt",
+    "tconstruct:earthslime": "tconstruct_earthslime",
+    "tconstruct:enderslime": "tconstruct_enderslime",
+    "tconstruct:hepatizon": "tconstruct_hepatizon",
+    "tconstruct:ichor": "tconstruct_ichor",
+    "tconstruct:knightmetal": "tconstruct_knightmetal",
+    "tconstruct:knightslime": "tconstruct_knightslime",
+    "tconstruct:manyullyn": "tconstruct_manyullyn",
+    "tconstruct:pig_iron": "tconstruct_pig_iron",
+    "tconstruct:queens_slime": "tconstruct_queens_slime",
+    "tconstruct:rose_gold": "tconstruct_rose_gold",
+    "tconstruct:skyslime": "tconstruct_skyslime",
+    "tconstruct:slimesteel": "tconstruct_slimesteel",
+    "tconstruct:steel": "tconstruct_steel"
+  }
+}

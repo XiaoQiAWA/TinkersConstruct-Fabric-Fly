@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:netherite_shovel",
+    "minecraft:netherite_spear",
+    {
+      "id": "tools_complement:netherite_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:netherite_knife",
+      "required": false
+    }
+  ]
+}

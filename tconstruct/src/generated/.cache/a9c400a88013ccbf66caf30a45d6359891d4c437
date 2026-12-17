@@ -1,0 +1,6 @@
+// 26.4	-999999999-01-01T00:00:00	Tinkers Construct (Unofficial 26.4 Fabric Port)/Tinkers' Construct Configuration Data Provider
+97dedc2b09494c2f70404191b81dbd3c400e32e8 data/tconstruct/command/generate_melting_recipes.json
+dc59da8876f194a1e80ae9db7ac0024d39f6462d data/tconstruct/mantle/remove_recipes/ingot_smelting.json
+6e6f6ceef19d33ba7d2b9e7d3082d5acd610ef8c data/tconstruct/mantle/remove_recipes/netherite_smithing.json
+e64bc171648ef797b376348ce4ba734f30e78d3e data/tconstruct/mantle/remove_recipes/nugget_smelting.json
+9eff1f3ad3a9fbd4c43fab2ae311ad8cc1c3fa48 data/tconstruct/mantle/remove_recipes/vanilla_tools.json

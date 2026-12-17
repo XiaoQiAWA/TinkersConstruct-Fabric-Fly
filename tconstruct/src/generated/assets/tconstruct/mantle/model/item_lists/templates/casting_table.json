@@ -1,0 +1,24 @@
+[
+  {
+    "center": {
+      "x": 8.0,
+      "y": 15.5,
+      "z": 8.0
+    },
+    "size": 14.0,
+    "transform": "minecraft:fixed",
+    "x": 270,
+    "y": 180
+  },
+  {
+    "center": {
+      "x": 8.0,
+      "y": 15.5,
+      "z": 8.0
+    },
+    "size": 14.1,
+    "transform": "minecraft:fixed",
+    "x": 270,
+    "y": 180
+  }
+]

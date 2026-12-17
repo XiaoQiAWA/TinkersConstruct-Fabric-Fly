@@ -1,0 +1,9 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:projectile_bounce",
+      "each_level": 2,
+      "flat": -1
+    }
+  ]
+}

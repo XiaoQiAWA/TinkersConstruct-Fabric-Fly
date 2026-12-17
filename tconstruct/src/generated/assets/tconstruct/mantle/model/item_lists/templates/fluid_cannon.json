@@ -1,0 +1,9 @@
+{
+  "center": {
+    "x": 8.0,
+    "y": 4.0,
+    "z": 16.0
+  },
+  "size": 7.5,
+  "transform": "minecraft:fixed"
+}

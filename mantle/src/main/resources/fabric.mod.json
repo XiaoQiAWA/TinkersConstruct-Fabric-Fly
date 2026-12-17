@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "mantle",
+  "version": "26.4-1.12.20",
+  "name": "Mantle (Unofficial 26.4 Fabric Port)",
+  "description": "Shared code for Slime Knights mods and others. Unofficial Minecraft 26.4 Fabric port.",
+  "authors": [
+    "Slime Knights",
+    "unofficial 26.4 port by BiAn-CQ"
+  ],
+  "contact": {
+    "homepage": "https://github.com/BiAn-CQ/Mantle-Unofficial-26.1-Port",
+    "issues": "https://github.com/BiAn-CQ/Mantle-Unofficial-26.1-Port/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/mantle/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "slimeknights.mantle.MantleFabric"
+    ],
+    "client": [
+      "slimeknights.mantle.client.MantleClient"
+    ],
+    "fabric-datagen": [
+      "slimeknights.mantle.datagen.MantleDataGenerator"
+    ],
+    "jei_mod_plugin": [
+      "slimeknights.mantle.plugin.jei.JEIPlugin"
+    ]
+  },
+  "mixins": [
+    "mantle.mixins.json"
+  ],
+  "accessWidener": "mantle.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": ">=0.169.3+26.4",
+    "neoforgeapi-fabric": ">=1.0.0"
+  },
+  "custom": {
+    "loom:injected_interfaces": {
+      "net/minecraft/world/item/crafting/Ingredient": [
+        "slimeknights/mantle/fabric/extensions/IIngredientExtension"
+      ],
+      "net/minecraft/world/level/Level": [
+        "slimeknights/mantle/fabric/extensions/ILevelExtension"
+      ],
+      "net/minecraft/world/level/block/Block": [
+        "slimeknights/mantle/fabric/extensions/IBlockExtension"
+      ]
+    }
+  },
+  "suggests": {
+    "jei": "[32.2.0.2,)"
+  }
+}

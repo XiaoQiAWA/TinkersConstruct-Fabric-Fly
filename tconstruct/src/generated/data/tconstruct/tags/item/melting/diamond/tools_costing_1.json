@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:diamond_shovel",
+    "minecraft:diamond_spear",
+    {
+      "id": "tools_complement:diamond_knife",
+      "required": false
+    },
+    {
+      "id": "farmersdelight:diamond_knife",
+      "required": false
+    }
+  ]
+}

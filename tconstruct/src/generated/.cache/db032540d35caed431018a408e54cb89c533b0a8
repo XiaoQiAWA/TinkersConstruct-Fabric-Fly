@@ -1,0 +1,21 @@
+// 26.4	-999999999-01-01T00:00:00	Tinkers Construct (Unofficial 26.4 Fabric Port)/Tinkers' Construct Structure Repaletter
+4c5fe3212889eae4a0fb9a653bbdb855810348ea data/tconstruct/structure/islands/blood/0x1x0.nbt
+c6fc6053bc4210fa735f733d215579a699af7593 data/tconstruct/structure/islands/blood/11x1x11.nbt
+3d180b1bfb6ababd6a5042cedbfbc27be16b1a94 data/tconstruct/structure/islands/blood/2x2x4.nbt
+3d180b1bfb6ababd6a5042cedbfbc27be16b1a94 data/tconstruct/structure/islands/blood/4x1x6.nbt
+a11f732aea913d4dcde75dcdee17ef1a9155b637 data/tconstruct/structure/islands/blood/8x1x11.nbt
+600350bf67eed9e9fa962063bf8e841bee8b3a9c data/tconstruct/structure/islands/earth/0x1x0.nbt
+309107cc0940487eb71c4f68504c73a2b8e99378 data/tconstruct/structure/islands/earth/11x1x11.nbt
+f37bb4c1860952bb3a3617acdbe8542c06f640bc data/tconstruct/structure/islands/earth/2x2x4.nbt
+f37bb4c1860952bb3a3617acdbe8542c06f640bc data/tconstruct/structure/islands/earth/4x1x6.nbt
+12777393dc630ffbae846214b472095a8cdacb12 data/tconstruct/structure/islands/earth/8x1x11.nbt
+91a900e407e3d04e6b781f5b4b52389683aadf1d data/tconstruct/structure/islands/ender/0x1x0.nbt
+91a900e407e3d04e6b781f5b4b52389683aadf1d data/tconstruct/structure/islands/ender/11x1x11.nbt
+91a900e407e3d04e6b781f5b4b52389683aadf1d data/tconstruct/structure/islands/ender/2x2x4.nbt
+91a900e407e3d04e6b781f5b4b52389683aadf1d data/tconstruct/structure/islands/ender/4x1x6.nbt
+91a900e407e3d04e6b781f5b4b52389683aadf1d data/tconstruct/structure/islands/ender/8x1x11.nbt
+13118f2d0a929c385a8106b36e6989a60ee1421e data/tconstruct/structure/islands/sky/0x1x0.nbt
+afa00399340563dca0097ed3b01b3b17349bacc6 data/tconstruct/structure/islands/sky/11x1x11.nbt
+ca531d7a62c5537b7adcb5804efb488228f24ec4 data/tconstruct/structure/islands/sky/2x2x4.nbt
+ca531d7a62c5537b7adcb5804efb488228f24ec4 data/tconstruct/structure/islands/sky/4x1x6.nbt
+da8f9fc9b53484ffa7f5922def4cc3ed2918ac1c data/tconstruct/structure/islands/sky/8x1x11.nbt

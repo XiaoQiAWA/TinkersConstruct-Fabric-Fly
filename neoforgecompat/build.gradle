@@ -1,0 +1,88 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = "${neoforgecompat_version}+${minecraft_version}"
+group = 'cn.neoforged.compat'
+
+base {
+    archivesName = 'NeoForgeCompat'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/neoforgecompat.accesswidener')
+
+    interfaceInjection {
+        enableDependencyInterfaceInjection = true
+    }
+
+    mods {
+        neoforgecompat {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // JEI 的 NeoForge 平台配料类型桥接
+    compileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
+
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+    compileOnly 'com.google.errorprone:error_prone_annotations:2.48.0'
+    compileOnly 'org.jetbrains:annotations:26.0.2'
+}
+
+processResources {
+    def replaceProperties = [
+            version     : project.version,
+            minecraft_version: project.minecraft_version,
+            loader_version: project.loader_version,
+            fabric_api_version: project.fabric_api_version,
+            jei_range   : project.jei_range,
+            // 让 fabric.mod.json 中的 Item$TooltipContext 通过模板展开后保持原样
+            TooltipContext: '$TooltipContext',
+    ]
+    inputs.properties replaceProperties
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+    it.options.compilerArgs.addAll(['-Xmaxerrs', '2000', '-Xlint:-deprecation', '-Xlint:-unchecked'])
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    from('../LICENSE') {
+        rename { "${it}_NeoForgeCompat" }
+    }
+}
+
+// 调试辅助：导出编译类路径，便于直接调用 javac 获取未折行的诊断信息。
+tasks.register('printCompileClasspath') {
+    def path = sourceSets.main.compileClasspath.asPath
+    def outputFile = layout.projectDirectory.file('compile-classpath.txt').asFile
+    doLast {
+        outputFile.text = path
+    }
+}

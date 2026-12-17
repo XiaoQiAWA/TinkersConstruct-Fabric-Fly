@@ -1,0 +1,27 @@
+{
+  "faces": {
+    "east": {
+      "flowing": true
+    },
+    "north": {
+      "flowing": true
+    },
+    "south": {
+      "flowing": true
+    },
+    "up": {},
+    "west": {
+      "flowing": true
+    }
+  },
+  "from": {
+    "x": 6.0,
+    "y": 0.0,
+    "z": 6.0
+  },
+  "to": {
+    "x": 10.0,
+    "y": 16.0,
+    "z": 10.0
+  }
+}

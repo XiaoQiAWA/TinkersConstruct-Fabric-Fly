@@ -1,0 +1,8 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:arrow_pierce",
+      "each_level": 1
+    }
+  ]
+}

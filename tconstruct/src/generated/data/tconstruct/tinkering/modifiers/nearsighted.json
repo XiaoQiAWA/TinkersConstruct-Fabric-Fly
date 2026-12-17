@@ -1,0 +1,9 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:fov",
+      "action": "increase",
+      "each_level": 0.05
+    }
+  ]
+}

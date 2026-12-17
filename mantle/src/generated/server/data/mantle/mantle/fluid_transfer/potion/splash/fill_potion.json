@@ -1,0 +1,29 @@
+{
+  "type": "mantle:fill_copy_data",
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "registry": "minecraft:fluid",
+      "tag": "c:potion"
+    },
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:bottles/splash"
+    }
+  ],
+  "fluid": {
+    "amount": 250,
+    "ingredient": {
+      "neoforge:ingredient_type": "mantle:potion",
+      "fluids": "#c:potion",
+      "potion": {
+        "type": "neoforge:not",
+        "value": "minecraft:water"
+      }
+    }
+  },
+  "input": "#c:bottles/splash",
+  "result": {
+    "id": "minecraft:splash_potion"
+  }
+}

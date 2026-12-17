@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#c:slime",
+    "#tconstruct:sky_slime",
+    {
+      "id": "#tconstruct:ichor",
+      "required": false
+    },
+    "#tconstruct:ender_slime"
+  ]
+}

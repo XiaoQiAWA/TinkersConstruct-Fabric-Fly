@@ -1,0 +1,132 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+}
+
+version = "${minecraft_version}-${mod_version}"
+group = mod_group_id
+
+base {
+    archivesName = 'Mantle'
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/mantle.accesswidener')
+
+    interfaceInjection {
+        enableDependencyInterfaceInjection = true
+    }
+
+    mods {
+        mantle {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+sourceSets.main {
+    resources {
+        srcDir('src/generated/resources')
+        srcDir('src/generated/server')
+        exclude('.cache')
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // NeoForge API 兼容层，作为 jar-in-jar 嵌入
+    implementation project(':neoforgecompat')
+    include project(':neoforgecompat')
+
+    // JEI 26.4 Fabric API is optional at runtime but needed to compile the
+    // Mantle ingredient helpers and plugin.
+    compileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
+
+    // 注解依赖（NeoForge 运行时原先会提供）
+    compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+    compileOnly 'com.google.errorprone:error_prone_annotations:2.48.0'
+    compileOnly 'org.jetbrains:annotations:26.0.2'
+
+    compileOnly 'org.projectlombok:lombok:1.18.38'
+    annotationProcessor 'org.projectlombok:lombok:1.18.38'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.13.4'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.mockito:mockito-core:5.19.0'
+    testImplementation 'org.assertj:assertj-core:3.27.4'
+    testCompileOnly 'org.projectlombok:lombok:1.18.38'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.38'
+}
+
+processResources {
+    def replaceProperties = [
+            version     : project.version,
+            mod_id      : project.mod_id,
+            mod_name    : project.mod_name,
+            mod_license : project.mod_license,
+            minecraft_version: project.minecraft_version,
+            loader_version: project.loader_version,
+            fabric_api_version: project.fabric_api_version,
+            jei_range   : project.jei_range,
+    ]
+    inputs.properties replaceProperties
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = 'UTF-8'
+    it.options.compilerArgs.addAll(['-Xmaxerrs', '2000', '-Xmaxwarns', '1000', '-Xlint:-deprecation', '-Xlint:-unchecked'])
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+    def projectName = project.name
+    inputs.property 'projectName', projectName
+    from('../LICENSE') {
+        rename { "${it}_$projectName" }
+    }
+}
+
+// The legacy JUnit suite targets NeoForge's test harness; keep it out of the
+// Fabric build until it is ported.
+sourceSets.test {
+    java.srcDirs = []
+    resources.srcDirs = []
+}
+
+// 调试辅助：导出编译类路径，便于直接调用 javac 获取未折行的诊断信息。
+tasks.register('printCompileClasspath') {
+    def path = sourceSets.main.compileClasspath.asPath
+    def outputFile = layout.projectDirectory.file('compile-classpath.txt').asFile
+    doLast {
+        outputFile.text = path
+    }
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            from components.java
+        }
+    }
+}

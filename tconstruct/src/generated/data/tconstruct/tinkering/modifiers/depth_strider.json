@@ -1,0 +1,9 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:constant_enchantment",
+      "level": 1,
+      "name": "minecraft:depth_strider"
+    }
+  ]
+}

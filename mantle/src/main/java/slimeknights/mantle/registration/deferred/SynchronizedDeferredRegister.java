@@ -1,0 +1,53 @@
+package slimeknights.mantle.registration.deferred;
+
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import cn.neoforged.bus.api.IEventBus;
+import cn.neoforged.neoforge.registries.DeferredRegister;
+import cn.neoforged.neoforge.registries.DeferredHolder;
+
+import java.util.function.Supplier;
+
+/** Deferred register instance that synchronizes register calls */
+public class SynchronizedDeferredRegister<T> {
+  private final DeferredRegister<T> internal;
+
+  private SynchronizedDeferredRegister(DeferredRegister<T> internal) {
+    this.internal = internal;
+  }
+
+  public static <T> SynchronizedDeferredRegister<T> create(DeferredRegister<T> internal) {
+    return new SynchronizedDeferredRegister<>(internal);
+  }
+
+  /** Creates a new instance for the given resource key */
+  public static <T> SynchronizedDeferredRegister<T> create(ResourceKey<? extends Registry<T>> key, String modid) {
+    return create(DeferredRegister.create(key, modid));
+  }
+
+  /** Creates a new instance for the given forge registry */
+  public static <B> SynchronizedDeferredRegister<B> create(Registry<B> registry, String modid) {
+    return create(DeferredRegister.create(registry, modid));
+  }
+
+  /** Registers the given object, synchronized over the internal register */
+  public <I extends T> DeferredHolder<T,I> register(final String name, final Supplier<? extends I> sup) {
+    synchronized (internal) {
+      return internal.register(name, sup);
+    }
+  }
+
+  public void addAlias(Identifier from, Identifier to) {
+    synchronized (internal) {
+      internal.addAlias(from, to);
+    }
+  }
+
+  /**
+   * Registers the internal register with the event bus
+   */
+  public void register(IEventBus bus) {
+    internal.register(bus);
+  }
+}

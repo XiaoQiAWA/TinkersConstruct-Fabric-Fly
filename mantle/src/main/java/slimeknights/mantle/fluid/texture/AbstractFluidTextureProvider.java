@@ -1,0 +1,109 @@
+package slimeknights.mantle.fluid.texture;
+
+import net.minecraft.data.CachedOutput;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.PackOutput.Target;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.material.Fluid;
+import cn.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import slimeknights.mantle.data.GenericDataProvider;
+import slimeknights.mantle.registration.object.FluidObject;
+
+import javax.annotation.Nullable;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Data provider for {@link FluidTexture}.
+ */
+@SuppressWarnings("unused")
+public abstract class AbstractFluidTextureProvider extends GenericDataProvider {
+  private final Map<Identifier,FluidTexture.Builder> allTextures = new HashMap<>();
+  private final Set<Identifier> ignore = new HashSet<>();
+  @Nullable
+  private final String modId;
+
+  public AbstractFluidTextureProvider(PackOutput packOutput, @Nullable String modId) {
+    super(packOutput, Target.RESOURCE_PACK, FluidTextureManager.FOLDER);
+    this.modId = modId;
+  }
+
+  @Override
+  public final CompletableFuture<?> run(CachedOutput cache) {
+    ensureTexturesAdded();
+
+    // ensure we added textures for all our fluids
+    if (modId != null) {
+      List<String> missing = BuiltInRegistries.FLUID.keySet().stream()
+        .filter(key -> key.getNamespace().equals(modId) && !allTextures.containsKey(key) && !ignore.contains(key))
+        .map(Identifier::toString).toList();
+      if (!missing.isEmpty()) {
+        throw new IllegalStateException("Missing fluid textures for: " + String.join(", ", missing));
+      }
+    }
+    // save files
+    return allOf(allTextures.entrySet().stream().map(entry -> saveJson(cache, entry.getKey(), entry.getValue().build().serialize())));
+  }
+
+  /** Adds the textures if not already added */
+  private void ensureTexturesAdded() {
+    if (allTextures.isEmpty()) {
+      addTextures();
+    }
+  }
+
+  /** Gets the map of all textures. Should not be called in {@link #addTextures()}, meant for other data generators to use. */
+  public Map<Identifier,FluidTexture.Builder> getAllTextures() {
+    ensureTexturesAdded();
+    return allTextures;
+  }
+
+  /** Override to add your textures at the proper time */
+  public abstract void addTextures();
+
+  /** Create a new builder for the give fluid */
+  public FluidTexture.Builder texture(Identifier fluid) {
+    return allTextures.computeIfAbsent(fluid, FluidTexture.Builder::new);
+  }
+
+  /** Create a new builder for the give fluid */
+  public FluidTexture.Builder texture(Fluid fluid) {
+    return texture(Objects.requireNonNull(BuiltInRegistries.FLUID.getKey(fluid)));
+  }
+
+  /** Create a new builder for the give fluid */
+  public FluidTexture.Builder texture(FluidObject<?> fluid) {
+    return texture(fluid.id());
+  }
+
+  /** Create a new builder for the give fluid */
+  public FluidTexture.Builder texture(DeferredHolder<Fluid,? extends Fluid> fluid) {
+    return texture(fluid.get());
+  }
+
+  /** Marks the given fluid to be ignored by this texture provider */
+  public void skip(Identifier fluid) {
+    ignore.add(fluid);
+  }
+
+  /** Marks the given fluid to be ignored by this texture provider */
+  public void skip(Fluid fluid) {
+    ignore.add(BuiltInRegistries.FLUID.getKey(fluid));
+  }
+
+  /** Marks the given fluid to be ignored by this texture provider */
+  public void skip(FluidObject<?> fluid) {
+    skip(fluid.id());
+  }
+
+  /** Marks the given fluid to be ignored by this texture provider */
+  public void skip(DeferredHolder<Fluid,? extends Fluid> fluid) {
+    skip(fluid.get());
+  }
+}

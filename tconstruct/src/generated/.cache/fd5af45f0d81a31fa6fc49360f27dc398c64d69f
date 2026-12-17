@@ -1,0 +1,10 @@
+// 26.4	-999999999-01-01T00:00:00	Tinkers Construct (Unofficial 26.4 Fabric Port)/Tinkers' Construct Biome Tags
+c51679c52f4830fdfbffad5f7ab8bfe6121eec2a data/c/tags/worldgen/biome/no_default_monsters.json
+5c74ea17cdd9446afe4d0efd1aff2950754cfc5d data/tconstruct/tags/worldgen/biome/features/ender_geode.json
+c0eae2e4c4b8d92d0acd7d806177863a4c96f462 data/tconstruct/tags/worldgen/biome/features/sky_geode.json
+527733b03afceb98389d8eaa2b3bcda8f51c9049 data/tconstruct/tags/worldgen/biome/islands/blood.json
+1028bcd9adf985e13d4a639a5bf2180ec38f6e7a data/tconstruct/tags/worldgen/biome/islands/clay.json
+38fbe4a9632d7c08a679c47a67114570d26a3a95 data/tconstruct/tags/worldgen/biome/islands/earthslime.json
+fb0b25668f1e615d890d1707ba840f152ab93135 data/tconstruct/tags/worldgen/biome/islands/enderslime.json
+4708d594ed2fcd8742da40d7ff4b0613bb01e36b data/tconstruct/tags/worldgen/biome/islands/skyslime.json
+ae3380acec0ecc1d09dabd034387a5a2a4b013a4 data/tconstruct/tags/worldgen/biome/spawns/terracube.json

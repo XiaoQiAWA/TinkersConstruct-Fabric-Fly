@@ -1,0 +1,113 @@
+package cn.neoforged.neoforge.event;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Explosion;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import cn.neoforged.neoforge.common.NeoForge;
+import cn.neoforged.neoforge.common.util.BlockSnapshot;
+import cn.neoforged.neoforge.event.entity.ProjectileImpactEvent;
+import cn.neoforged.neoforge.event.entity.player.PlayerEvent;
+import cn.neoforged.neoforge.event.level.ExplosionEvent;
+import cn.neoforged.neoforge.event.level.ExplosionKnockbackEvent;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
+
+/** NeoForge 兼容层：原版逻辑钩子。 */
+public final class EventHooks {
+  private EventHooks() {
+  }
+
+  /** 新液体源是否允许形成。Mantle 的反转流体保持水类行为。 */
+  public static boolean canCreateFluidSource(Fluid fluid, ServerLevel level, BlockPos pos, BlockState state) {
+    return true;
+  }
+
+  /** 物品被消耗时触发的事件；Fabric 移植层暂不广播。 */
+  public static void onPlayerDestroyItem(Player player, ItemStack stack, InteractionHand hand) {
+  }
+
+  /** 爆炸开始；返回 true 表示事件被取消，调用方应中止爆炸。 */
+  public static boolean onExplosionStart(Level level, Explosion explosion) {
+    ExplosionEvent.Start event = new ExplosionEvent.Start(level, explosion);
+    NeoForge.EVENT_BUS.post(event);
+    return event.isCanceled();
+  }
+
+  /** 爆炸计算完成，允许参与者修改受影响实体与方块列表。 */
+  public static void onExplosionDetonate(Level level, Explosion explosion, List<Entity> entities, List<BlockPos> affectedBlocks) {
+    NeoForge.EVENT_BUS.post(new ExplosionEvent.Detonate(level, explosion, entities, affectedBlocks));
+  }
+
+  /** 计算爆炸对实体的击退速度，可被参与者改写或取消。 */
+  public static Vec3 getExplosionKnockback(Level level, Explosion explosion, Entity entity, Vec3 defaultKnockback,
+                                           List<BlockPos> affectedBlocks) {
+    ExplosionKnockbackEvent event = new ExplosionKnockbackEvent(explosion, entity, defaultKnockback, affectedBlocks);
+    NeoForge.EVENT_BUS.post(event);
+    return event.isCanceled() ? Vec3.ZERO : event.getKnockbackVelocity();
+  }
+
+  /** 玩家能否采集该方块，默认使用原版工具判定。 */
+  public static boolean doPlayerHarvestCheck(Player player, BlockState state, BlockGetter level, BlockPos pos) {
+    PlayerEvent.HarvestCheck event = new PlayerEvent.HarvestCheck(player, state, level, pos,
+      player.hasCorrectToolForDrops(state));
+    NeoForge.EVENT_BUS.post(event);
+    return event.canHarvest();
+  }
+
+  /** 玩家合成完成事件，返回可能被参与者替换的结果物品。 */
+  public static ItemStack firePlayerCraftingEvent(Player player, ItemStack crafted, Container craftMatrix) {
+    PlayerEvent.ItemCraftedEvent event = new PlayerEvent.ItemCraftedEvent(player, crafted, craftMatrix);
+    NeoForge.EVENT_BUS.post(event);
+    return event.getCrafting();
+  }
+
+  /** 拉弓事件，返回非 {@code null} 表示参与者接管了本次交互。 */
+  @Nullable
+  public static InteractionResult onArrowNock(ItemStack item, Level level, Player player, InteractionHand hand, boolean hasAmmo) {
+    cn.neoforged.neoforge.event.entity.player.ArrowNockEvent event =
+      new cn.neoforged.neoforge.event.entity.player.ArrowNockEvent(player, item, hand, level, hasAmmo);
+    NeoForge.EVENT_BUS.post(event);
+    return event.getAction();
+  }
+
+  /** 松弓事件，返回最终的蓄力时间（0 表示取消发射）。 */
+  public static int onArrowLoose(ItemStack item, Level level, Player player, int charge, boolean hasAmmo) {
+    cn.neoforged.neoforge.event.entity.player.ArrowLooseEvent event =
+      new cn.neoforged.neoforge.event.entity.player.ArrowLooseEvent(player, item, level, charge, hasAmmo);
+    NeoForge.EVENT_BUS.post(event);
+    return event.isCanceled() ? 0 : event.getCharge();
+  }
+
+  /** 弹射物命中事件，返回 {@code true} 表示命中已被处理，调用方应终止原版逻辑。 */
+  public static boolean onProjectileImpact(Projectile projectile, HitResult result) {
+    ProjectileImpactEvent event = new ProjectileImpactEvent(projectile, result);
+    NeoForge.EVENT_BUS.post(event);
+    return event.isCanceled();
+  }
+
+  /** 生物放置方块前的事件，返回 {@code true} 表示取消放置。 */
+  public static boolean onBlockPlace(LivingEntity entity, BlockSnapshot blockSnapshot, Direction direction) {
+    cn.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent event =
+      new cn.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent(blockSnapshot, direction, entity);
+    NeoForge.EVENT_BUS.post(event);
+    return event.isCanceled();
+  }
+}

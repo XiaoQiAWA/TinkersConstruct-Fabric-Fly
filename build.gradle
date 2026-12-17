@@ -1,0 +1,15 @@
+// 聚合工程：默认 build 会构建三个并列子项目。
+plugins {
+    id 'base'
+}
+
+tasks.named('build') {
+    dependsOn ':mantle:build', ':neoforgecompat:build', ':tconstruct:build'
+}
+
+// 便捷入口：在根目录直接生成三合一发布包
+tasks.register('build3in1jar') {
+    group = 'build'
+    description = 'Builds the combined Tinkers Construct + Mantle + NeoForge compat jar.'
+    dependsOn ':tconstruct:build3in1jar'
+}

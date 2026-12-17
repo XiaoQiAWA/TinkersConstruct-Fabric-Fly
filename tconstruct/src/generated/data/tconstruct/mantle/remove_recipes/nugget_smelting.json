@@ -1,0 +1,16 @@
+{
+  "recipe_type": [
+    "minecraft:smelting",
+    "minecraft:blasting"
+  ],
+  "result": {
+    "type": "mantle:and",
+    "predicates": [
+      {
+        "type": "mantle:tag",
+        "tag": "c:nuggets"
+      },
+      "tconstruct:castable"
+    ]
+  }
+}

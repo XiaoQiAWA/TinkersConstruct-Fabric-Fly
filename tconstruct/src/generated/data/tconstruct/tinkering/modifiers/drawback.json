@@ -1,0 +1,8 @@
+{
+  "modules": [
+    {
+      "type": "tconstruct:reverse_punch",
+      "each_level": 0.6
+    }
+  ]
+}

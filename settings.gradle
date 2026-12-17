@@ -1,0 +1,23 @@
+pluginManagement {
+    repositories {
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'Mantle-Unofficial-26.4-Port'
+
+// 地幔（Mantle）Fabric 移植子工程
+include 'mantle'
+
+// 独立的 NeoForge API 兼容层模组，作为 jar-in-jar 嵌入 Mantle
+include 'neoforgecompat'
+project(':neoforgecompat').projectDir = file('neoforgecompat')
+
+// 匠魂（Tinkers' Construct）Fabric 移植子工程
+include 'tconstruct'
+

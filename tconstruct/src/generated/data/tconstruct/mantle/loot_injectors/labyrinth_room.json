@@ -1,0 +1,57 @@
+{
+  "name": "twilightforest:chests/labyrinth_room",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    }
+  ],
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "tconstruct:item_name",
+          "modifier": {
+            "type": "tconstruct:add_tool_data",
+            "materials": [
+              {
+                "type": "tconstruct:ancient"
+              },
+              {
+                "type": "tconstruct:ancient"
+              },
+              {
+                "type": "tconstruct:ancient"
+              }
+            ]
+          },
+          "name": "tconstruct:minotaur_axe"
+        }
+      ],
+      "name": "pool1"
+    },
+    {
+      "entries": [
+        {
+          "type": "tconstruct:item_name",
+          "modifier": {
+            "type": "tconstruct:add_tool_data",
+            "materials": [
+              {
+                "type": "tconstruct:ancient"
+              },
+              {
+                "type": "tconstruct:ancient"
+              },
+              {
+                "type": "tconstruct:ancient"
+              }
+            ]
+          },
+          "name": "tconstruct:minotaur_axe"
+        }
+      ],
+      "name": "pool2"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+package slimeknights.mantle.data.loadable.record;
+
+import com.google.gson.JsonObject;
+import com.mojang.datafixers.util.Function3;
+import net.minecraft.network.FriendlyByteBuf;
+import slimeknights.mantle.data.loadable.field.RecordField;
+import slimeknights.mantle.util.typed.TypedMap;
+
+/** Record loadable with 3 fields */
+record RecordLoadable3<A,B,C,R>(
+  RecordField<A,? super R> fieldA,
+  RecordField<B,? super R> fieldB,
+  RecordField<C,? super R> fieldC,
+  Function3<A,B,C,R> constructor
+) implements RecordLoadable<R> {
+  @Override
+  public R deserialize(JsonObject json, TypedMap context) {
+    return constructor.apply(
+      fieldA.get(json, context),
+      fieldB.get(json, context),
+      fieldC.get(json, context)
+    );
+  }
+
+  @Override
+  public void serialize(R object, JsonObject json) {
+    serialize(object, json, TypedMap.EMPTY);
+  }
+
+  public void serialize(R object, JsonObject json, TypedMap context) {
+    fieldA.serialize(object, json, context);
+    fieldB.serialize(object, json, context);
+    fieldC.serialize(object, json, context);
+  }
+
+  @Override
+  public R decode(FriendlyByteBuf buffer, TypedMap context) {
+    return constructor.apply(
+      fieldA.decode(buffer, context),
+      fieldB.decode(buffer, context),
+      fieldC.decode(buffer, context)
+    );
+  }
+
+  @Override
+  public void encode(FriendlyByteBuf buffer, R object) {
+    encode(buffer, object, TypedMap.EMPTY);
+  }
+
+  public void encode(FriendlyByteBuf buffer, R object, TypedMap context) {
+    fieldA.encode(buffer, object, context);
+    fieldB.encode(buffer, object, context);
+    fieldC.encode(buffer, object, context);
+  }
+}

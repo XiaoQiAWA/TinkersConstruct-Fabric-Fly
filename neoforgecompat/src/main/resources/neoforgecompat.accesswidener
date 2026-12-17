@@ -1,0 +1,78 @@
+accessWidener v2 official
+
+# ConditionalOps 需要在 RegistryOps 上保存额外的求值上下文
+accessible method net/minecraft/resources/RegistryOps <init> (Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/core/HolderGetter$Provider;)V
+accessible field net/minecraft/resources/RegistryOps getterProvider Lnet/minecraft/core/HolderGetter$Provider;
+accessible field net/minecraft/resources/DelegatingOps delegate Lcom/mojang/serialization/DynamicOps;
+
+# 物品层模型生成需要原版默认 UV 计算
+accessible method net/minecraft/client/resources/model/cuboid/FaceBakery defaultFaceUV (Lorg/joml/Vector3fc;Lorg/joml/Vector3fc;Lnet/minecraft/core/Direction;)Lnet/minecraft/client/resources/model/cuboid/CuboidFace$UVs;
+
+# 注册时序桥接需要访问注册表构建器的根注册表
+accessible field net/minecraft/core/registries/BuiltinRegistryBuilder registry Lnet/minecraft/core/WritableRegistry;
+
+# 自定义配料需要读取原版配料的 HolderSet
+accessible field net/minecraft/world/item/crafting/Ingredient values Lnet/minecraft/core/HolderSet;
+
+# 自定义配料用子类承载（对应 NeoForge 对 Ingredient 的补丁）
+extendable class net/minecraft/world/item/crafting/Ingredient
+accessible method net/minecraft/world/item/crafting/Ingredient <init> (Lnet/minecraft/core/HolderSet;)V
+
+# 扩展接口需要读取原版私有字段
+accessible field net/minecraft/data/DataGenerator vanillaPackOutput Lnet/minecraft/data/PackOutput;
+accessible field net/minecraft/tags/TagEntry id Lnet/minecraft/resources/Identifier;
+accessible field net/minecraft/tags/TagEntry tag Z
+accessible field net/minecraft/tags/TagEntry required Z
+accessible field net/minecraft/world/item/crafting/RecipeManager recipes Lnet/minecraft/world/item/crafting/RecipeMap;
+accessible field net/minecraft/world/level/block/entity/BlockEntityType validBlocks Ljava/util/Set;
+
+# 重载监听器事件需要拿到服务端已加载的资源（配方管理器等）
+accessible class net/minecraft/server/MinecraftServer$ReloadableResources
+accessible field net/minecraft/server/MinecraftServer resources Lnet/minecraft/server/MinecraftServer$ReloadableResources;
+accessible method net/minecraft/server/MinecraftServer$ReloadableResources managers ()Lnet/minecraft/server/ReloadableServerResources;
+
+# 战利品注入需要读取全部池
+accessible field net/minecraft/world/level/storage/loot/LootTable pools Ljava/util/List;
+
+# GUI 元素渲染状态提交需要访问私有字段
+accessible field net/minecraft/client/gui/GuiGraphicsExtractor guiRenderState Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+
+# 贴图精灵像素查询需要读取原始图像
+accessible field net/minecraft/client/renderer/texture/SpriteContents originalImage Lcom/mojang/blaze3d/platform/NativeImage;
+
+# 实体默认属性表需要在事件后重建
+accessible method net/minecraft/world/entity/ai/attributes/AttributeSupplier <init> (Ljava/util/Map;)V
+accessible field net/minecraft/world/entity/ai/attributes/AttributeSupplier instances Ljava/util/Map;
+
+# 客户端注册表根需要在冻结前广播注册事件
+accessible field net/minecraft/client/core/registries/BuiltInClientRegistries BUILDER Lnet/minecraft/core/registries/BuiltinRegistryBuilder;
+
+# 实体流体交互需要读取原版私有追踪数据
+accessible field net/minecraft/world/entity/Entity fluidInteraction Lnet/minecraft/world/entity/EntityFluidInteraction;
+accessible field net/minecraft/world/entity/EntityFluidInteraction fluidTrackers Ljava/util/List;
+accessible class net/minecraft/world/entity/EntityFluidInteraction$Tracker
+accessible field net/minecraft/world/entity/EntityFluidInteraction$Tracker fluidType Lnet/minecraft/core/Holder;
+accessible field net/minecraft/world/entity/EntityFluidInteraction$Tracker height D
+
+# 兼容层为实体类型构建器补上 NeoForge 的追踪设置
+accessible field net/minecraft/world/entity/EntityType$Builder clientTrackingRange I
+accessible field net/minecraft/world/entity/EntityType$Builder updateInterval I
+
+# 兼容层为 FireBlock 补上 setFlammable
+accessible field net/minecraft/world/level/block/FireBlock igniteOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+accessible field net/minecraft/world/level/block/FireBlock burnOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+
+# 贴图粒子提供器注册（原版把相关类型设为包内可见）
+accessible class net/minecraft/client/particle/ParticleResources$MutableSpriteSet
+accessible method net/minecraft/client/particle/ParticleResources$MutableSpriteSet <init> ()V
+accessible field net/minecraft/client/particle/ParticleResources SPRITE_SETS Ljava/util/Map;
+accessible method net/minecraft/client/particle/ParticleResources particleTypeKey (Lnet/minecraft/core/particles/ParticleType;)Lnet/minecraft/resources/ResourceKey;
+
+# 自定义头颅贴图需要写入原版的皮肤表
+accessible field net/minecraft/client/renderer/blockentity/SkullBlockRenderer SKIN_BY_TYPE Ljava/util/Map;
+
+# 数据包条件需要在注册表加载阶段读取待注册条目
+accessible class net/minecraft/resources/RegistryLoadTask$PendingRegistration
+
+
+

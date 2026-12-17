@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tconstruct:seared_ingot_tank",
+          "modifier": [
+            {
+              "source": "block_entity",
+              "include": [
+                "tconstruct:fluid_stack"
+              ],
+              "type": "minecraft:copy_components"
+            }
+          ]
+        }
+      ],
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
+    }
+  ],
+  "random_sequence": "tconstruct:blocks/seared_ingot_tank"
+}

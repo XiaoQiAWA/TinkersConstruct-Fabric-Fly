@@ -1,0 +1,49 @@
+[
+  {
+    "faces": {
+      "north": {},
+      "up": {
+        "flowing": true
+      }
+    },
+    "from": {
+      "x": 6.0,
+      "y": 6.0,
+      "z": 0.0
+    },
+    "to": {
+      "x": 10.0,
+      "y": 9.0,
+      "z": 6.0
+    }
+  },
+  {
+    "faces": {
+      "east": {
+        "flowing": true
+      },
+      "north": {
+        "flowing": true
+      },
+      "south": {
+        "flowing": true
+      },
+      "up": {
+        "flowing": true
+      },
+      "west": {
+        "flowing": true
+      }
+    },
+    "from": {
+      "x": 6.0,
+      "y": 0.0,
+      "z": 6.0
+    },
+    "to": {
+      "x": 10.0,
+      "y": 9.0,
+      "z": 8.0
+    }
+  }
+]
