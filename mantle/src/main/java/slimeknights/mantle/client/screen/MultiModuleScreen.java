@@ -214,7 +214,9 @@ public class MultiModuleScreen<CONTAINER extends MultiModuleContainerMenu<?>> ex
       Slot slot = this.menu.slots.get(index);
       ModuleScreen<?,?> module = this.getModuleForSlot(index);
       Slot original = slot instanceof WrapperSlot wrapper ? wrapper.parent : slot;
-      widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+      // 槽位坐标以主面板左上角为原点（模块扩展后 leftPos/imageWidth 会被放大），
+      // 这里必须用 cornerX/cornerY 建 widget，否则所有槽位会整体偏移。
+      widgets.add(new SlotWidget(slot, this.minecraft, this.realWidth, this.cornerX, this.cornerY, SlotWidget.defaultTooltip(this.minecraft)) {
         @Override
         public boolean isActive() {
           return super.isActive() && isVisible();

@@ -59,7 +59,11 @@ public final class MantleRenderTypes {
       .withVertexShader(Mantle.getResource("core/block_fullbright"))
       .withFragmentShader("core/block")
       .withShaderDefine("ALPHA_CUTOUT", 0.01f);
-    return RenderPipelines.finishDynamicPipeline(builder, Mantle.getResource("translucent_fullbright").toString(), true, stage,
+    // 26.4 的 finishDynamicPipeline 会用 "pipeline/" + name 拼出纹理路径，
+    // 因此这里只能传纯路径，带命名空间的 "mantle:xxx" 会因冒号非法而抛 IdentifierException。
+    String pipelineName = "mantle/translucent_fullbright"
+      + (stage == null ? "" : "/" + stage.name().toLowerCase(java.util.Locale.ROOT));
+    return RenderPipelines.finishDynamicPipeline(builder, pipelineName, true, stage,
       pipeline -> pipeline.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT)).withDepthStencilState(DepthStencilState.DEFAULT),
       null, null, pipeline -> pipeline.withBindGroupLayout(BindGroupLayouts.SAMPLER2), null);
   }
