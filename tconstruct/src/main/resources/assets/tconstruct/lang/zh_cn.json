@@ -414,6 +414,7 @@
   "item.tconstruct.potion_bucket.contents": "%s桶",
   "item.tconstruct.splash_bottle": "喷溅型玻璃瓶",
   "item.tconstruct.lingering_bottle": "滞留型玻璃瓶",
+  "fluid.minecraft.milk": "牛奶",
   "block.tconstruct.earth_slime_fluid": "大地黏液",
   "fluid.tconstruct.earth_slime": "大地黏液",
   "fluid.tconstruct.flowing_earth_slime": "流动的大地黏液",

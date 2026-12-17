@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 
 import javax.annotation.Nullable;
 
@@ -30,7 +31,7 @@ public final class FluidTintSources {
 
       @Override
       public int color(FluidState state) {
-        return color(state.createLegacyBlock());
+        return waterFallback(state, color(state.createLegacyBlock()));
       }
 
       @Override
@@ -48,6 +49,17 @@ public final class FluidTintSources {
         return tintSource.colorAsTerrainParticle(state, level, pos);
       }
     };
+  }
+
+  /**
+   * 原版水的着色来源依赖生物群系颜色，离开世界（GUI/JEI/方块实体渲染）时返回白色。
+   * 这里为水补上默认水色，避免冶炼炉等界面把水渲染成白色。
+   */
+  static int waterFallback(FluidState state, int color) {
+    if (color == -1 && state.getType() == Fluids.WATER) {
+      return 0xFF3F76E4;
+    }
+    return color;
   }
 
   public static FluidTintSource constant(int color) {

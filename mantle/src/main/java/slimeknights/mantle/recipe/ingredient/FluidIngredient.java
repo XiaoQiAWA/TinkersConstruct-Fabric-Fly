@@ -292,7 +292,17 @@ public abstract class FluidIngredient implements IAmLoadable {
 
     @Override
     public boolean test(Fluid fluid) {
-      return fluid == this.fluid;
+      if (fluid == this.fluid) {
+        return true;
+      }
+      // 同一液体的静止/流动形态视为等价，避免储罐中存到流动形态时配方失配
+      if (fluid instanceof net.minecraft.world.level.material.FlowingFluid flowing) {
+        return flowing.getSource().getType() == this.fluid;
+      }
+      if (this.fluid instanceof net.minecraft.world.level.material.FlowingFluid source) {
+        return source.getSource().getType() == fluid;
+      }
+      return false;
     }
 
     @Override

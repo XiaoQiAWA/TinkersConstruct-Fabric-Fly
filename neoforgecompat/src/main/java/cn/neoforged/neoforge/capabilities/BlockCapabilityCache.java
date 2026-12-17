@@ -51,9 +51,9 @@ public final class BlockCapabilityCache<T, C> {
 
   @Nullable
   public T getCapability() {
-    if (!isValid.getAsBoolean()) {
-      return null;
-    }
+    // 注意：isValid 只用于判断缓存条目是否仍然有效，不能阻断首次解析。
+    // 原版逻辑里缓存对象在创建时尚未加入调用方的容器，若在这里检查 isValid
+    // 会导致初次查询永远返回 null（冶炼炉因此查不到燃料、温度恒为 0）。
     if (!level.isLoaded(pos)) {
       return null;
     }

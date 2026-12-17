@@ -7,6 +7,7 @@ import mezz.jei.api.ingredients.IIngredientRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.gui.screens.social.EntityPortraitWidget;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -121,6 +122,14 @@ public class EntityIngredientRenderer implements IIngredientRenderer<EntityIngre
             var entityState = renderer.createRenderState(livingEntity, 1);
             entityState.shadowPieces.clear();
             entityState.outlineColor = 0;
+            // 与原版 EntityPortraitWidget 一致：把实体缩放并入包围盒后重置缩放，
+            // 否则带缩放/飞行姿态的实体会被画到预览框外，只剩空白
+            if (entityState instanceof LivingEntityRenderState livingState) {
+              livingState.boundingBoxWidth /= livingState.scale;
+              livingState.boundingBoxHeight /= livingState.scale;
+              livingState.eyeHeight /= livingState.scale;
+              livingState.scale = 1.0F;
+            }
             EntityPortraitWidget.extractEntityInInventoryFollowsMouse(
               graphics, x0, y0, Math.max(x0 + 1, x1), Math.max(y0 + 1, y1), scale, 0f, 0f, entityState);
             return;
@@ -133,6 +142,8 @@ public class EntityIngredientRenderer implements IIngredientRenderer<EntityIngre
           // not living, so might as well skip next time
           IGNORED_ENTITIES.add(type);
           ENTITY_MAP.remove(type);
+          Mantle.logger.warn("Entity {} cannot be used for JEI preview (entity={}), drawing missing icon",
+            BuiltInRegistries.ENTITY_TYPE.getKey(type), entity);
         }
       }
 

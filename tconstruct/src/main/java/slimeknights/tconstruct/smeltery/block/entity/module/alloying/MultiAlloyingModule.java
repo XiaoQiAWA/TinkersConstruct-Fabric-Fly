@@ -53,8 +53,29 @@ public class MultiAlloyingModule implements IAlloyingModule {
       Level level = getLevel();
       lastRecipes = createRecipeCache(TinkerRecipeHelper.getRecipesFor(
         TinkerRecipeHelper.getRecipeManager(level), TinkerRecipeTypes.ALLOYING.get(), alloyTank, level));
+      if (lastRecipes.isEmpty() && alloyTank.getTanks() > 0) {
+        logNoRecipes();
+      }
     }
     return lastRecipes;
+  }
+
+  /** 调试用：缓存为空时输出储罐内容与温度，便于定位合金失配原因。 */
+  private void logNoRecipes() {
+    StringBuilder fluids = new StringBuilder();
+    for (int i = 0; i < alloyTank.getTanks(); i++) {
+      cn.neoforged.neoforge.fluids.FluidStack stack = alloyTank.getFluidInTank(i);
+      if (!stack.isEmpty()) {
+        if (!fluids.isEmpty()) {
+          fluids.append(", ");
+        }
+        fluids.append(stack.getFluid()).append(' ').append(stack.getAmount()).append("mB");
+      }
+    }
+    if (!fluids.isEmpty()) {
+      slimeknights.tconstruct.TConstruct.LOG.info("No alloy recipe matches tank [{}] at temperature {}",
+        fluids, alloyTank.getTemperature());
+    }
   }
 
   /**

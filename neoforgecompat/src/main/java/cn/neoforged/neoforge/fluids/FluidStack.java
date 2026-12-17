@@ -19,7 +19,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.ExtraCodecs;
-import net.minecraft.util.Util;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
@@ -271,7 +270,8 @@ public final class FluidStack implements MutableDataComponentHolder, FluidInstan
   }
 
   public String getDescriptionId() {
-    return Util.makeDescriptionId("fluid", BuiltInRegistries.FLUID.getKey(this.getFluid()));
+    // 与原版一致：水/岩浆等液体复用方块名称，其余液体使用 fluid.<namespace>.<path>
+    return getFluid().getDescriptionId();
   }
 
   @Override

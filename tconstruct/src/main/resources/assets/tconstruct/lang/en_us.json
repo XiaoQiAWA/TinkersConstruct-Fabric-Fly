@@ -415,6 +415,7 @@
   "item.tconstruct.potion_bucket.contents": "%s Bucket",
   "item.tconstruct.splash_bottle": "Splash Bottle",
   "item.tconstruct.lingering_bottle": "Lingering Bottle",
+  "fluid.minecraft.milk": "Milk",
   "block.tconstruct.earth_slime_fluid": "Earthslime",
   "fluid.tconstruct.earth_slime": "Earthslime",
   "fluid.tconstruct.flowing_earth_slime": "Flowing Earthslime",

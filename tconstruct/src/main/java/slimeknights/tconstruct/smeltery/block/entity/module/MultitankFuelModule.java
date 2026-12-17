@@ -37,6 +37,8 @@ public class MultitankFuelModule extends FuelModule implements ResourceHandler<F
 
   /** Map of all tank handlers at each relevant position. Used for fast switching between handlers, notably in the UI */
   private Map<BlockPos,TankCache> tankHandlers;
+  /** 调试计数，用于限制“找不到燃料”日志的输出频率 */
+  private int missingFuelTimer;
 
   private final class TankCache {
     private final BlockPos pos;
@@ -179,8 +181,32 @@ public class MultitankFuelModule extends FuelModule implements ResourceHandler<F
     if (consume) {
       temperature = 0;
       rate = 0;
+    } else {
+      logMissingFuel();
     }
     return 0;
+  }
+
+  /** 调试用：探测不到燃料时输出每个燃料储罐的位置、能力与内容，便于定位加热失效原因。 */
+  private void logMissingFuel() {
+    if (++missingFuelTimer % 200 != 1) {
+      return;
+    }
+    List<BlockPos> positions = tankSupplier.get();
+    StringBuilder info = new StringBuilder();
+    int handlers = 0;
+    for (BlockPos pos : positions) {
+      ResourceHandler<FluidResource> handler = getHandler(pos);
+      if (handler == null) {
+        info.append(pos).append("=no-handler ");
+        continue;
+      }
+      handlers++;
+      FluidStack stack = FluidUtil.getStack(handler, 0);
+      info.append(pos).append('=').append(stack.getFluid()).append('/').append(stack.getAmount()).append("mB ");
+    }
+    slimeknights.tconstruct.TConstruct.LOG.info("No smeltery fuel found: tanks={}, handlers={}, contents=[{}]",
+      positions.size(), handlers, info);
   }
 
 

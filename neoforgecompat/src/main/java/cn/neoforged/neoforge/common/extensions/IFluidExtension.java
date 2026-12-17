@@ -8,6 +8,7 @@ import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import cn.neoforged.neoforge.common.SoundAction;
 import cn.neoforged.neoforge.fluids.FluidStack;
 
@@ -45,7 +46,15 @@ public interface IFluidExtension {
 
   /** 该流体的默认描述键。 */
   default String getDescriptionId() {
-    return net.minecraft.util.Util.makeDescriptionId("fluid", BuiltInRegistries.FLUID.getKey((Fluid) this));
+    Fluid self = (Fluid) this;
+    // 原版液体沿用方块名称，避免直接暴露 fluid.minecraft.* 这类没有翻译的键
+    if (self == Fluids.WATER) {
+      return "block.minecraft.water";
+    }
+    if (self == Fluids.LAVA) {
+      return "block.minecraft.lava";
+    }
+    return net.minecraft.util.Util.makeDescriptionId("fluid", BuiltInRegistries.FLUID.getKey(self));
   }
 
   /** 该流体的显示名称，默认借用桶物品的名称。 */
