@@ -16,6 +16,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntitySpawnRequest;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.TooltipFlag;
@@ -87,7 +88,9 @@ public class EntityIngredientRenderer implements IIngredientRenderer<EntityIngre
         } else {
           // entity is created with the client world, but the entity map is thrown away when JEI restarts so they should be okay I think
           entity = ENTITY_MAP.computeIfAbsent(type, t -> {
-            Entity created = t.create(world, EntitySpawnReason.COMMAND);
+            // 忽略生成检查：和平难度下敌对生物会被 canSpawn 拒绝，返回 null，
+            // 导致预览退化成缺失图标。预览实体不在世界中，无需这些检查。
+            Entity created = t.create(world, new EntitySpawnRequest(EntitySpawnReason.COMMAND, true));
             // 26.4 的实体物品渲染会读取实体 ID，离屏预览实体必须先分配 ID（与原版刷怪笼一致）
             if (created != null) {
               BaseSpawner.SET_DISPLAY_ENTITY_ID.process(created);
