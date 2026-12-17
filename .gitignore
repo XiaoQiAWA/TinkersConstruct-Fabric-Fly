@@ -12,9 +12,11 @@ ehthumbs.db
 Thumbs.db
 #gradle stuff
 /.gradle
-build/
+/build/
+/mantle/build/
+/tconstruct/build/
+/neoforgecompat/build/
 /run/
-run/
 #generated data caches
 /src/generated/**/.cache/
 #IDEA files from Gradle
