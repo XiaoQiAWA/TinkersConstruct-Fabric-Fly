@@ -162,6 +162,7 @@ public class DeferredRegister<T> {
           throw new IllegalStateException("Deferred supplier for " + entry.id() + " returned null");
         }
         entry.holder().setValueUnchecked(value);
+        registerIntoSynchedData(registryKey, value);
         if (registry != null) {
           try {
             Registry.register(registry, entry.id(), value);
@@ -181,10 +182,22 @@ public class DeferredRegister<T> {
     }
   }
 
+  /**
+   * NeoForge 在注册 {@code entity_data_serializers} 条目时会同步写入原版的可同步数据序列化器列表。
+   *
+   * <p>Fabric 没有这一步，若不补上，实体在 {@code SynchedEntityData.Builder#define} 时会因为
+   * 序列化器未注册而抛出 {@code IllegalArgumentException}（例如液体加农炮发射的弹射物）。</p>
+   */
+  private static void registerIntoSynchedData(ResourceKey<?> registryKey, Object value) {
+    if (registryKey.equals(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS)
+        && value instanceof net.minecraft.network.syncher.EntityDataSerializer<?> serializer) {
+      net.minecraft.network.syncher.EntityDataSerializers.registerSerializer(serializer);
+    }
+  }
+
   /** 启动期冻结前刷新所有注册器。 */
   @SuppressWarnings({"unchecked", "rawtypes"})
-  public static void flushAll(@Nullable Registry<? extends Registry<?>> root) {
-    List<DeferredRegister<?>> registers = new ArrayList<>();
+  public static void flushAll(@Nullable Registry<? extends Registry<?>> root) {    List<DeferredRegister<?>> registers = new ArrayList<>();
     synchronized (ALL) {
       for (List<DeferredRegister<?>> list : ALL.values()) {
         registers.addAll(list);
