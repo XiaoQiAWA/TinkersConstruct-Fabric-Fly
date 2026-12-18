@@ -42,3 +42,12 @@ javac-args-*.txt
 unwrapped.txt
 tc-errors*.txt
 **/compile-classpath.txt
+#root-level scratch scripts, logs and notes (kept locally, not published)
+/*.ps1
+/errors*.txt
+/errs.txt
+/head.txt
+/javac-args.txt
+/sources.list
+/tc-joined.txt
+/移植Mantle至Fabric平台.md
