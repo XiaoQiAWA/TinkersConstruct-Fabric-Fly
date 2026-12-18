@@ -15,6 +15,7 @@
     "client.HudMixin",
     "client.HudRenderMixin",
     "client.ItemFeatureRendererMixin",
+    "client.MinecraftColorHandlersMixin",
     "client.ModelBlockRendererMixin",
     "client.MultipartSelectorMixin",
     "client.PlayerRenderStateMixin",
