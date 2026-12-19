@@ -360,9 +360,10 @@ public class JsonHelper {
   private static void sendPackets(NetworkWrapper network, ServerPlayer player, ISimplePacket[] packets) {
     // on an integrated server, the modifier registries have a single instance on both the client and the server thread
     // this means syncing is unneeded, and has the side-effect of recreating all the modifier instances (which can lead to unexpected behavior)
-    // as a result, integrated servers just mark fullyLoaded as true without syncing anything, side-effect is listeners may run twice on single player
+    // as a result, local host players (memory connection) skip syncing without losing data, side-effect is listeners may run twice on single player
+    // note: LAN players on an integrated server are separate JVMs and must still be synced, so check the connection type instead of isSingleplayer()
 
-    if (!player.level().getServer().isSingleplayer()) {
+    if (!player.connection.connection.isMemoryConnection()) {
       for (ISimplePacket packet : packets) {
         network.sendTo(packet, player);
       }
