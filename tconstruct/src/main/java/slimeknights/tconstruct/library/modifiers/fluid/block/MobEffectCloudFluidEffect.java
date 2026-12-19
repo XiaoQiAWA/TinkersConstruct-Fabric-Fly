@@ -43,6 +43,8 @@ public record MobEffectCloudFluidEffect(List<FluidMobEffect> effects) implements
     cloud.setRadius(1);
     cloud.setRadiusOnUse(-0.5f);
     cloud.setWaitTime(10);
+    // 26.4 起 AreaEffectCloud 默认 duration 为 -1（无限），必须先设为原版滞留药水时长再计算收缩速率
+    cloud.setDuration(AreaEffectCloud.DEFAULT_LINGERING_DURATION);
     cloud.setRadiusPerTick(-cloud.getRadius() / cloud.getDuration());
     return cloud;
   }
