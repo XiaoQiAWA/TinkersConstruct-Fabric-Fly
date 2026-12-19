@@ -80,6 +80,8 @@ public final class CompatInitializer implements ModInitializer {
    * 因此这里等到重载完成后补跑一次，再广播标签更新事件。</p>
    */
   private static void reloadDataListeners(MinecraftServer server) {
+    // 全局战利品修改器（GLM）数据重载：直接扫描 data/*/loot_modifiers/*.json
+    cn.neoforged.neoforge.common.loot.LootModifierManager.reload(server.getResourceManager(), server.registryAccess());
     AddServerReloadListenersEvent event = new AddServerReloadListenersEvent(server.resources.managers());
     NeoForgeRegistrationBridge.post(event);
     Map<net.minecraft.resources.Identifier, PreparableReloadListener> listeners = event.getRegistry();

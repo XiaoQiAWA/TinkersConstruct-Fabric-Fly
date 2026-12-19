@@ -79,3 +79,6 @@ accessible class net/minecraft/resources/RegistryLoadTask$PendingRegistration
 
 # fallback item capability: horse inventory access (NeoForge getInventory patch)
 accessible field net/minecraft/world/entity/animal/equine/AbstractHorse inventory Lnet/minecraft/world/SimpleContainer;
+
+# RegisterKeyMappingsEvent needs to append modded categories to vanilla sort order
+accessible field net/minecraft/client/KeyMapping$Category SORT_ORDER Ljava/util/List;

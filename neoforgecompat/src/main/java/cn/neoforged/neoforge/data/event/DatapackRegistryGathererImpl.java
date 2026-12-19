@@ -179,6 +179,7 @@ public final class DatapackRegistryGathererImpl implements GlobalDatapackRegistr
       LOG.error("Failed to generate datapack entry {} in {}", id, registryKey.identifier(), exception);
       return;
     }
+    json = neocompat$injectConditions(registryKey, id, json, ops);
     Path file = output.resolve("data").resolve(id.getNamespace())
       .resolve(registryKey.identifier().getPath()).resolve(id.getPath() + ".json");
     try {
@@ -187,6 +188,26 @@ public final class DatapackRegistryGathererImpl implements GlobalDatapackRegistr
     } catch (IOException exception) {
       throw new java.io.UncheckedIOException("Failed to write " + file, exception);
     }
+  }
+
+  /** 把配方/进度在生成时登记的数据包条件写入 JSON 的 {@code neoforge:conditions} 字段。 */
+  private static JsonElement neocompat$injectConditions(ResourceKey<? extends Registry<?>> registryKey, Identifier id,
+                                                         JsonElement json, RegistryOps<JsonElement> ops) {
+    if (!registryKey.equals(Registries.RECIPE) && !registryKey.equals(Registries.ADVANCEMENT)) {
+      return json;
+    }
+    List<cn.neoforged.neoforge.common.conditions.ICondition> conditions =
+      cn.neoforged.neoforge.common.extensions.IRecipeOutputExtension.conditionsFor(id);
+    if (conditions.isEmpty() || !json.isJsonObject()) {
+      return json;
+    }
+    JsonElement conditionsJson = cn.neoforged.neoforge.common.conditions.ICondition.LIST_CODEC
+      .encodeStart(ops, conditions)
+      .getOrThrow(message -> new IllegalStateException("Failed to encode conditions for " + id + ": " + message));
+    com.google.gson.JsonObject result = new com.google.gson.JsonObject();
+    result.add(cn.neoforged.neoforge.common.conditions.ConditionalOps.DEFAULT_CONDITIONS_KEY, conditionsJson);
+    json.getAsJsonObject().entrySet().forEach(entry -> result.add(entry.getKey(), entry.getValue()));
+    return result;
   }
 
   @SuppressWarnings({"unchecked", "rawtypes"})

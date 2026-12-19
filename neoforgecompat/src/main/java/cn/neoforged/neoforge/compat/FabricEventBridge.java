@@ -3,7 +3,9 @@ package cn.neoforged.neoforge.compat;
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
@@ -51,6 +53,9 @@ public final class FabricEventBridge {
       NeoForgeRegistrationBridge.post(new PlayerEvent.Clone(newPlayer, oldPlayer, !alive));
       ((IEntityExtension) newPlayer).copyAttachmentsFrom(oldPlayer, !alive);
     });
+    // 重生完成后触发 PlayerRespawnEvent（末地返回时 alive=true 表示未经过死亡）
+    ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
+      NeoForgeRegistrationBridge.post(new PlayerEvent.PlayerRespawnEvent(newPlayer, alive)));
   }
 
   /** 实体卸载或跨维度切换时触发 {@code EntityLeaveLevelEvent}。 */
@@ -70,6 +75,23 @@ public final class FabricEventBridge {
           player, hand, hitResult.getBlockPos(), hitResult);
       NeoForgeRegistrationBridge.post(event);
       // 与 NeoForge 一致：取消时返回事件指定的 cancellationResult（默认 PASS，继续后续交互）。
+      return event.isCanceled() ? event.getCancellationResult() : InteractionResult.PASS;
+    });
+    // 左键方块：Post Action.START（记录命中面、胸甲工具交互）
+    AttackBlockCallback.EVENT.register((player, level, hand, pos, direction) -> {
+      PlayerInteractEvent.LeftClickBlock event = new PlayerInteractEvent.LeftClickBlock(
+          player, pos, direction, PlayerInteractEvent.LeftClickBlock.Action.START);
+      NeoForgeRegistrationBridge.post(event);
+      if (event.isCanceled() || event.getUseBlock() == net.minecraft.util.TriState.FALSE) {
+        return InteractionResult.FAIL;
+      }
+      return InteractionResult.PASS;
+    });
+    // 右键实体：Post EntityInteract（胸甲/工具右键实体）
+    UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
+      PlayerInteractEvent.EntityInteract event = new PlayerInteractEvent.EntityInteract(
+          player, hand, entity, hitResult.getLocation());
+      NeoForgeRegistrationBridge.post(event);
       return event.isCanceled() ? event.getCancellationResult() : InteractionResult.PASS;
     });
   }

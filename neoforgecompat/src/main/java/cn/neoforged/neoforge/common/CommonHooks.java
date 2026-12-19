@@ -99,6 +99,31 @@ public final class CommonHooks {
     return event.getApplicationResult();
   }
 
+  /** 伤害流程：护甲/附魔减伤后广播 {@code LivingDamageEvent.Pre}，返回可修改的最终伤害。 */
+  public static float onLivingDamagePre(net.minecraft.world.entity.LivingEntity entity,
+                                        cn.neoforged.neoforge.common.damagesource.DamageContainer container) {
+    return NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre(entity, container)).getNewDamage();
+  }
+
+  /** 伤害流程：生命值结算后广播 {@code LivingDamageEvent.Post}。 */
+  public static void onLivingDamagePost(net.minecraft.world.entity.LivingEntity entity,
+                                        cn.neoforged.neoforge.common.damagesource.DamageContainer container) {
+    NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post(entity, container));
+  }
+
+  /** 生物起跳时广播 {@code LivingEvent.LivingJumpEvent}。 */
+  public static void onLivingJump(net.minecraft.world.entity.LivingEntity entity) {
+    NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent(entity));
+  }
+
+  /** 实体可见度倍率：广播 {@code LivingVisibilityEvent} 并返回钳制后的最终倍率。 */
+  public static double getEntityVisibilityMultiplier(net.minecraft.world.entity.LivingEntity entity,
+                                                     @Nullable Entity lookingEntity, double visibilityMultiplier) {
+    var event = new cn.neoforged.neoforge.event.entity.living.LivingEvent.LivingVisibilityEvent(entity, lookingEntity, visibilityMultiplier);
+    NeoForge.EVENT_BUS.post(event);
+    return Math.clamp(event.getVisibilityModifier(), 0.0D, 10.0D);
+  }
+
   /** 生物落地事件，允许参与者改写坠落距离与伤害倍率。 */
   public static cn.neoforged.neoforge.event.entity.living.LivingFallEvent onLivingFall(
       net.minecraft.world.entity.LivingEntity entity, double distance, float damageMultiplier) {
@@ -113,6 +138,16 @@ public final class CommonHooks {
     var event = new cn.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level, pos, state, player);
     NeoForge.EVENT_BUS.post(event);
     return event;
+  }
+
+  /** 右键空气点击（主副手各触发一次 RightClickEmpty）。 */
+  public static void onEmptyClick(Player player, net.minecraft.world.InteractionHand hand) {
+    NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickEmpty(player, hand));
+  }
+
+  /** 左键空气点击。 */
+  public static void onEmptyLeftClick(Player player) {
+    NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.player.PlayerInteractEvent.LeftClickEmpty(player));
   }
 
   /** 玩家击杀实体的战利品事件由 {@link cn.neoforged.neoforge.event.EventHooks} 处理，这里保持空实现占位。 */

@@ -44,6 +44,14 @@ public final class CompatClientInitializer implements ClientModInitializer {
         (payload, context) -> AttachmentSyncClient.handle(payload));
     ClientPlayConnectionEvents.DISCONNECT.register((listener, client) ->
       NeoForgeRegistrationBridge.post(new ClientPlayerNetworkEvent.LoggingOut(client.gameMode, client.player, listener.getConnection())));
+    // 物品提示：把 Fabric 回调转发为 ItemTooltipEvent（工具修饰器提示依赖此事件）
+    net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
+      var minecraft = net.minecraft.client.Minecraft.getInstance();
+      var display = stack.getOrDefault(net.minecraft.core.component.DataComponents.TOOLTIP_DISPLAY,
+        net.minecraft.world.item.component.TooltipDisplay.DEFAULT);
+      NeoForgeRegistrationBridge.post(new cn.neoforged.neoforge.event.entity.player.ItemTooltipEvent(
+        stack, minecraft == null ? null : minecraft.player, lines, flag, context, display));
+    });
     NeoForgeRegistrationBridge.addClientSetupHook(CompatClientInitializer::onClientSetup);
   }
 

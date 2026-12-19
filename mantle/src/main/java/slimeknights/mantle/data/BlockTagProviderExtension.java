@@ -53,26 +53,14 @@ public abstract class BlockTagProviderExtension extends BlockTagsProvider {
       return this;
     }
     public BlockItemTagAppender remove(ResourceKey<Block> block) { removeId(block.identifier()); return this; }
-    public BlockItemTagAppender remove(TagKey<Block> tag) { removeId(tag.location()); return this; }
-
-    /** 从构建器中移除引用了给定 id 的条目。 */
-    private void removeId(Identifier id) {
-      builder.entries.removeIf(entry -> references(entry, id));
+    public BlockItemTagAppender remove(TagKey<Block> tag) {
+      ((net.fabricmc.fabric.api.datagen.v1.provider.FabricTagBuilder) builder).removeTag(tag.location());
+      return this;
     }
 
-    private static boolean references(TagEntry entry, Identifier id) {
-      boolean[] found = {false};
-      entry.visitRequiredDependencies(dep -> {
-        if (dep.equals(id)) {
-          found[0] = true;
-        }
-      });
-      entry.visitOptionalDependencies(dep -> {
-        if (dep.equals(id)) {
-          found[0] = true;
-        }
-      });
-      return found[0];
+    /** 记录移除项，由 Fabric 标签写出器生成 {@code fabric:remove} 列表；可移除标签间接引入的元素。 */
+    private void removeId(Identifier id) {
+      ((net.fabricmc.fabric.api.datagen.v1.provider.FabricTagBuilder) builder).removeElement(id);
     }
   }
 }

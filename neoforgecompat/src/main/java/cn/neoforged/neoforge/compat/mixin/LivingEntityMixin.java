@@ -2,31 +2,42 @@ package cn.neoforged.neoforge.compat.mixin;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import cn.neoforged.neoforge.common.CommonHooks;
+import cn.neoforged.neoforge.common.damagesource.DamageContainer;
 import cn.neoforged.neoforge.common.extensions.IEntityExtension;
 import cn.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import cn.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import cn.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import cn.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
+import cn.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import cn.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import cn.neoforged.neoforge.registries.NeoForgeRegistrationBridge;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Deque;
+import java.util.Map;
 
 /** 把 NeoForge 的生物死亡、掉落、经验事件桥接到原版 {@link LivingEntity} 流程。 */
 @Mixin(LivingEntity.class)
@@ -96,6 +107,108 @@ public abstract class LivingEntityMixin {
       return;
     }
     original.call((double) event.getStrength(), event.getRatioX(), event.getRatioZ(), source, damage, flag);
+  }
+
+  /** 当前伤害序列的容器栈（支持反伤等嵌套伤害）。 */
+  @Unique
+  private static final ThreadLocal<Deque<DamageContainer>> neocompat$damageContainers =
+    ThreadLocal.withInitial(ArrayDeque::new);
+
+  /** 伤害流程入口：广播 {@code LivingIncomingDamageEvent}，并在结算后广播 {@code LivingDamageEvent.Post}。 */
+  @WrapMethod(method = "actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V")
+  private void neocompat$incomingDamage(ServerLevel level, DamageSource source, float amount, Operation<Void> original) {
+    LivingEntity self = (LivingEntity) (Object) this;
+    DamageContainer container = new DamageContainer(source, amount);
+    LivingIncomingDamageEvent event = new LivingIncomingDamageEvent(self, container);
+    NeoForgeRegistrationBridge.post(event);
+    if (event.isCanceled()) {
+      return;
+    }
+    Deque<DamageContainer> stack = neocompat$damageContainers.get();
+    stack.push(container);
+    float healthBefore = self.getHealth();
+    try {
+      original.call(level, source, container.getNewDamage());
+    } finally {
+      stack.pop();
+      if (stack.isEmpty()) {
+        neocompat$damageContainers.remove();
+      }
+    }
+    // 结算后记录实际扣血并广播 Post 事件；吸收护盾已由原版在健康值之外处理
+    float dealt = Math.max(0.0F, healthBefore - self.getHealth());
+    container.setNewDamage(dealt);
+    container.captureInflictedDamage();
+    CommonHooks.onLivingDamagePost(self, container);
+  }
+
+  /** 护甲减伤后记录到伤害容器。 */
+  @WrapOperation(method = "actuallyHurt",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getDamageAfterArmorAbsorb(Lnet/minecraft/world/damagesource/DamageSource;F)F"))
+  private float neocompat$recordArmorReduction(LivingEntity self, DamageSource source, float amount, Operation<Float> original) {
+    float reduced = original.call(self, source, amount);
+    Deque<DamageContainer> stack = neocompat$damageContainers.get();
+    if (!stack.isEmpty()) {
+      DamageContainer container = stack.peek();
+      container.setReduction(DamageContainer.Reduction.ARMOR, Math.max(0.0F, amount - reduced));
+      container.setNewDamage(reduced);
+    }
+    return reduced;
+  }
+
+  /** 附魔/状态效果减伤后广播 {@code LivingDamageEvent.Pre}，允许修正最终伤害值。 */
+  @WrapOperation(method = "actuallyHurt",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getDamageAfterMagicAbsorb(Lnet/minecraft/world/damagesource/DamageSource;F)F"))
+  private float neocompat$magicReductionAndDamagePre(LivingEntity self, DamageSource source, float amount, Operation<Float> original) {
+    float reduced = original.call(self, source, amount);
+    Deque<DamageContainer> stack = neocompat$damageContainers.get();
+    if (!stack.isEmpty()) {
+      DamageContainer container = stack.peek();
+      container.setReduction(DamageContainer.Reduction.ENCHANTMENTS, Math.max(0.0F, amount - reduced));
+      container.setNewDamage(reduced);
+      return CommonHooks.onLivingDamagePre(self, container);
+    }
+    return reduced;
+  }
+
+  /** 装备变化检测完成后广播 {@code LivingEquipmentChangeEvent}（覆盖主副手与护甲槽）。 */
+  @Inject(method = "collectEquipmentChanges", at = @At("RETURN"))
+  private void neocompat$fireEquipmentChanges(Map<EquipmentSlot, ItemStack> lastEquipmentItems,
+                                              CallbackInfoReturnable<Map<EquipmentSlot, ItemStack>> cir) {
+    Map<EquipmentSlot, ItemStack> changed = cir.getReturnValue();
+    if (changed == null || changed.isEmpty()) {
+      return;
+    }
+    LivingEntity self = (LivingEntity) (Object) this;
+    for (Map.Entry<EquipmentSlot, ItemStack> entry : changed.entrySet()) {
+      ItemStack previous = lastEquipmentItems == null ? ItemStack.EMPTY : lastEquipmentItems.get(entry.getKey());
+      if (previous == null) {
+        previous = ItemStack.EMPTY;
+      }
+      NeoForgeRegistrationBridge.post(new LivingEquipmentChangeEvent(self, entry.getKey(), previous, entry.getValue()));
+    }
+  }
+
+  /** 起跳后广播 {@code LivingJumpEvent}。 */
+  @Inject(method = "jumpFromGround", at = @At("TAIL"))
+  private void neocompat$fireLivingJump(CallbackInfo ci) {
+    CommonHooks.onLivingJump((LivingEntity) (Object) this);
+  }
+
+  /** 可见度查询时广播 {@code LivingVisibilityEvent}。 */
+  @WrapMethod(method = "getVisibilityPercent(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)D")
+  private double neocompat$visibility(ServerLevel level, Entity lookingEntity, Operation<Double> original) {
+    LivingEntity self = (LivingEntity) (Object) this;
+    double percent = original.call(level, lookingEntity);
+    return CommonHooks.getEntityVisibilityMultiplier(self, lookingEntity, percent);
+  }
+
+  /** 弹药查询时广播 {@code LivingGetProjectileEvent}。 */
+  @WrapMethod(method = "getProjectile(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/ItemStack;")
+  private ItemStack neocompat$getProjectile(ItemStack heldWeapon, Operation<ItemStack> original) {
+    LivingEntity self = (LivingEntity) (Object) this;
+    ItemStack ammo = original.call(heldWeapon);
+    return CommonHooks.getProjectile(self, heldWeapon, ammo);
   }
 
   /** 状态效果施加前广播 {@code MobEffectEvent.Applicable}，并让事件决定是否施加。 */

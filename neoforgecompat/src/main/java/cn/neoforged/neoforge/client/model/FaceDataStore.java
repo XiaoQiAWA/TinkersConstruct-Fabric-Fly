@@ -77,6 +77,14 @@ public final class FaceDataStore {
     }
   }
 
+  /** 把颜色记录到单个烘焙面片。 */
+  public static void applyQuadColor(net.minecraft.client.resources.model.geometry.BakedQuad quad, int color) {
+    if (color == -1 || color == WHITE) {
+      return;
+    }
+    QUAD_COLORS.put(quad, color);
+  }
+
   /** 读取面片颜色，缺失时返回白色。 */
   public static int quadColor(net.minecraft.client.resources.model.geometry.BakedQuad quad) {
     Integer color = QUAD_COLORS.get(quad);

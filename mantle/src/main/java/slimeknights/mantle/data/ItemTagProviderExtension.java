@@ -41,43 +41,29 @@ public abstract class ItemTagProviderExtension extends TagsProvider<Item> {
     TagBuilder target=getOrCreateRawBuilder(itemTag);
     TagBuilder source=resolvedBlockTags.apply(blockTag).orElseThrow(() -> new IllegalArgumentException("Missing block tag " + blockTag.location()));
     for (TagEntry entry:source.build()) {
-      boolean[] required={true};
-      entry.build(new TagEntry.Lookup<Block>() {
-        @Override public Block element(Identifier id, boolean isRequired) {
-          required[0]=isRequired;
-          return BuiltInRegistries.BLOCK.get(id).map(holder -> holder.value()).orElse(null);
+      // 与原版 NeoForge 一致：标签引用原样复制到物品标签，避免展开嵌套标签时丢失外部标签内容
+      cn.neoforged.neoforge.common.extensions.ITagEntryExtension ext =
+        (cn.neoforged.neoforge.common.extensions.ITagEntryExtension) entry;
+      if (ext.isTag()) {
+        if (ext.isRequired()) {
+          target.addTag(ext.getId());
+        } else {
+          target.addOptionalTag(ext.getId());
         }
-        @Override public Collection<Block> tag(Identifier id) {
-          required[0]=false;
-          return resolveTag(id);
-        }
-      }, block -> {
+        continue;
+      }
+      Block block = BuiltInRegistries.BLOCK.get(ext.getId()).map(holder -> holder.value()).orElse(null);
+      if (block != null) {
         Item item=block.asItem();
         if (item!=Items.AIR) {
           Identifier id=BuiltInRegistries.ITEM.getKey(item);
-          if (required[0]) { target.addElement(id); } else { target.addOptionalElement(id); }
+          if (ext.isRequired()) { target.addElement(id); } else { target.addOptionalElement(id); }
         }
-      });
+      }
     }
   }
   protected void copy(BlockItemTagKey tags) { copy(tags.block(),tags.item()); }
   protected void copy(BlockItemTagKey... tags) { for (var pair:tags) { copy(pair); } }
-
-  /** 解析嵌套方块标签中的方块。 */
-  private Collection<Block> resolveTag(Identifier tagId) {
-    return resolvedBlockTags.apply(TagKey.create(Registries.BLOCK, tagId)).map(builder -> {
-      List<Block> blocks=new ArrayList<>();
-      for (TagEntry entry:builder.build()) {
-        entry.build(new TagEntry.Lookup<Block>() {
-          @Override public Block element(Identifier id, boolean isRequired) {
-            return BuiltInRegistries.BLOCK.get(id).map(holder -> holder.value()).orElse(null);
-          }
-          @Override public Collection<Block> tag(Identifier id) { return List.of(); }
-        }, blocks::add);
-      }
-      return blocks;
-    }).orElse(List.of());
-  }
 
   @Override protected BlockItemTagAppender tag(TagKey<Item> tag) { return new BlockItemTagAppender(getOrCreateRawBuilder(tag)); }
   protected BlockItemTagAppender tag(BlockItemTagKey tag) { return tag(tag.item()); }
@@ -109,26 +95,14 @@ public abstract class ItemTagProviderExtension extends TagsProvider<Item> {
     public BlockItemTagAppender replace(boolean replace) { builder.setReplace(replace); return this; }
     public BlockItemTagAppender remove(Item item) { return remove(item.builtInRegistryHolder().key()); }
     public BlockItemTagAppender remove(ResourceKey<Item> item) { removeId(item.identifier()); return this; }
-    public BlockItemTagAppender remove(TagKey<Item> tag) { removeId(tag.location()); return this; }
-
-    /** 从构建器中移除引用了给定 id 的条目。 */
-    private void removeId(Identifier id) {
-      builder.entries.removeIf(entry -> references(entry, id));
+    public BlockItemTagAppender remove(TagKey<Item> tag) {
+      ((net.fabricmc.fabric.api.datagen.v1.provider.FabricTagBuilder) builder).removeTag(tag.location());
+      return this;
     }
 
-    private static boolean references(TagEntry entry, Identifier id) {
-      boolean[] found = {false};
-      entry.visitRequiredDependencies(dep -> {
-        if (dep.equals(id)) {
-          found[0] = true;
-        }
-      });
-      entry.visitOptionalDependencies(dep -> {
-        if (dep.equals(id)) {
-          found[0] = true;
-        }
-      });
-      return found[0];
+    /** 记录移除项，由 Fabric 标签写出器生成 {@code fabric:remove} 列表；可移除标签间接引入的元素。 */
+    private void removeId(Identifier id) {
+      ((net.fabricmc.fabric.api.datagen.v1.provider.FabricTagBuilder) builder).removeElement(id);
     }
   }
 

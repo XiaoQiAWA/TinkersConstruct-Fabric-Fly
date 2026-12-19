@@ -39,4 +39,28 @@ public abstract class ModelBlockRendererMixin {
       model.collectParts(random, output);
     }
   }
+
+  /** 方块面片提交前叠加烘焙时记录的 {@code ExtraFaceData} 颜色。 */
+  @Redirect(
+      method = "putQuadWithTint",
+      at = @At(value = "INVOKE",
+          target = "Lnet/minecraft/client/renderer/block/BlockQuadOutput;put(FFFLnet/minecraft/client/resources/model/geometry/BakedQuad;Lcom/mojang/blaze3d/vertex/QuadInstance;)V"))
+  private void neoforgecompat$applyQuadColor(BlockQuadOutput output, float x, float y, float z,
+                                             net.minecraft.client.resources.model.geometry.BakedQuad quad,
+                                             com.mojang.blaze3d.vertex.QuadInstance instance) {
+    int faceColor = cn.neoforged.neoforge.client.model.FaceDataStore.quadColor(quad);
+    if (faceColor != cn.neoforged.neoforge.client.model.FaceDataStore.WHITE) {
+      int tint = instance.getColor();
+      if (tint == -1) {
+        instance.setColor(faceColor);
+      } else {
+        int a = ((tint >>> 24) & 0xFF) * ((faceColor >>> 24) & 0xFF) / 255;
+        int r = ((tint >> 16) & 0xFF) * ((faceColor >> 16) & 0xFF) / 255;
+        int g = ((tint >> 8) & 0xFF) * ((faceColor >> 8) & 0xFF) / 255;
+        int b = (tint & 0xFF) * (faceColor & 0xFF) / 255;
+        instance.setColor((a << 24) | (r << 16) | (g << 8) | b);
+      }
+    }
+    output.put(x, y, z, quad, instance);
+  }
 }
