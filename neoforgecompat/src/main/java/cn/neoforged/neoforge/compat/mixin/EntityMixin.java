@@ -1,14 +1,19 @@
 package cn.neoforged.neoforge.compat.mixin;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import cn.neoforged.neoforge.attachment.AttachmentType;
 import cn.neoforged.neoforge.common.extensions.IEntityExtension;
+import cn.neoforged.neoforge.common.util.ValueIOSerializable;
 import cn.neoforged.neoforge.network.PacketDistributor;
 import cn.neoforged.neoforge.network.payload.SyncAttachmentPayload;
 import cn.neoforged.neoforge.registries.CustomRegistries;
@@ -141,11 +146,61 @@ public abstract class EntityMixin implements IEntityExtension {
       if (isDeath && !type.copyOnDeath()) {
         continue;
       }
-      target.put(type, entry.getValue());
+      Object copy = neocompat$copyAttachment(type, entry.getValue(), from);
+      if (copy != null) {
+        target.put(type, copy);
+      }
     }
   }
 
-  /** 存档时把带编解码器的附件写入实体 NBT。 */
+  /** 复制附件：与 NeoForge 一致，序列化后反序列化得到独立副本，避免新旧实体共享同一可变状态。 */
+  @Unique
+  @SuppressWarnings({"unchecked", "rawtypes"})
+  @Nullable
+  private Object neocompat$copyAttachment(AttachmentType<?> type, Object value, Entity from) {
+    if (type.isValueIoSerializable()) {
+      if (from.level() == null) {
+        return value;
+      }
+      HolderLookup.Provider provider = from.level().registryAccess();
+      ProblemReporter.Collector reporter = new ProblemReporter.Collector();
+      TagValueOutput out = TagValueOutput.createWithContext(reporter, provider);
+      ((ValueIOSerializable) value).serialize(out);
+      if (reporter.hasAnyProblems()) {
+        throw new IllegalArgumentException("Attachment failed to serialise during copy: " + reporter.getReport());
+      }
+      ValueInput in = TagValueInput.create(reporter, provider, out.buildResult());
+      Object created = type.create(this);
+      ((ValueIOSerializable) created).deserialize(in);
+      if (reporter.hasAnyProblems()) {
+        throw new IllegalArgumentException("Attachment failed to deserialise during copy: " + reporter.getReport());
+      }
+      return created;
+    }
+    Codec codec = type.codec();
+    if (codec != null) {
+      if (from.level() == null) {
+        return value;
+      }
+      HolderLookup.Provider provider = from.level().registryAccess();
+      ProblemReporter.Collector reporter = new ProblemReporter.Collector();
+      TagValueOutput out = TagValueOutput.createWithContext(reporter, provider);
+      out.store("v", codec, value);
+      if (reporter.hasAnyProblems()) {
+        throw new IllegalArgumentException("Attachment failed to serialise during copy: " + reporter.getReport());
+      }
+      ValueInput in = TagValueInput.create(reporter, provider, out.buildResult());
+      Object copy = in.read("v", codec).orElse(null);
+      if (reporter.hasAnyProblems()) {
+        throw new IllegalArgumentException("Attachment failed to deserialise during copy: " + reporter.getReport());
+      }
+      return copy;
+    }
+    // 没有序列化器的附件无法深拷贝，退回共享实例
+    return value;
+  }
+
+  /** 存档时把可序列化附件写入实体 NBT。 */
   @Inject(method = "saveWithoutId", at = @At("TAIL"))
   private void neocompat$saveAttachments(ValueOutput output, CallbackInfo ci) {
     if (neocompat$attachments == null || neocompat$attachments.isEmpty()) {
@@ -155,7 +210,7 @@ public abstract class EntityMixin implements IEntityExtension {
     for (Map.Entry<AttachmentType<?>, Object> entry : neocompat$attachments.entrySet()) {
       AttachmentType<?> type = entry.getKey();
       Codec<?> codec = type.codec();
-      if (codec == null) {
+      if (codec == null && !type.isValueIoSerializable()) {
         continue;
       }
       Identifier id = neocompat$idOf(type);
@@ -165,7 +220,11 @@ public abstract class EntityMixin implements IEntityExtension {
       if (child == null) {
         child = output.child("NeoForgeAttachments");
       }
-      neocompat$store(child, id.getPath(), codec, entry.getValue());
+      if (type.isValueIoSerializable()) {
+        ((ValueIOSerializable) entry.getValue()).serialize(child.child(id.getPath()));
+      } else {
+        neocompat$store(child, id.getPath(), codec, entry.getValue());
+      }
     }
   }
 
@@ -175,6 +234,15 @@ public abstract class EntityMixin implements IEntityExtension {
     input.child("NeoForgeAttachments").ifPresent(child -> {
       for (Map.Entry<Identifier, AttachmentType<?>> entry : CustomRegistries.values(NeoForgeRegistries.Keys.ATTACHMENT_TYPES).entrySet()) {
         AttachmentType<?> type = entry.getValue();
+        if (type.isValueIoSerializable()) {
+          String path = entry.getKey().getPath();
+          child.child(path).ifPresent(sub -> {
+            Object created = type.create(this);
+            ((ValueIOSerializable) created).deserialize(sub);
+            neocompat$attachmentMap().put(type, created);
+          });
+          continue;
+        }
         Codec<?> codec = type.codec();
         if (codec == null) {
           continue;

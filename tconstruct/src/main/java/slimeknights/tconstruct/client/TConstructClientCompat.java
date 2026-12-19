@@ -294,6 +294,7 @@ public final class TConstructClientCompat {
     registerBlockEntity(event, TinkerSmeltery.castingTank.get(), context -> new TankInventoryBlockEntityRenderer<>(context, BlockStateProperties.HORIZONTAL_FACING));
     registerBlockEntity(event, TinkerSmeltery.gauge.get(), GaugeBlockEntityRenderer::new);
     registerBlockEntity(event, TinkerSmeltery.proxyTank.get(), ProxyTankBlockEntityRenderer::new);
+    registerBlockEntity(event, TinkerSmeltery.lantern.get(), TankBlockEntityRenderer::new);
     registerBlockEntity(event, TinkerSmeltery.faucet.get(), FaucetBlockEntityRenderer::new);
     registerBlockEntity(event, TinkerSmeltery.channel.get(), ChannelBlockEntityRenderer::new);
     registerBlockEntity(event, TinkerSmeltery.table.get(), CastingBlockEntityRenderer::new);

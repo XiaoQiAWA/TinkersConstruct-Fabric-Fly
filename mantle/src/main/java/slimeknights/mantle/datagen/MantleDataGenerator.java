@@ -27,6 +27,8 @@ public final class MantleDataGenerator implements DataGeneratorEntrypoint {
     GatherDataEvent.Generator dataGenerator = new GatherDataEvent.Generator(output);
     NeoForgeRegistrationBridge.getOrCreateModBus()
       .post(new GatherDataEvent.Server(dataGenerator, generator.getWorldRegistries()));
+    NeoForgeRegistrationBridge.getOrCreateModBus()
+      .post(new GatherDataEvent.Client(dataGenerator));
     for (DataProvider provider : dataGenerator.getProviders()) {
       FabricDataGenerator.Pack.Factory<DataProvider> factory = ignored -> provider;
       pack.addProvider(factory);

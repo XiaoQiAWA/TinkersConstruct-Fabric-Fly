@@ -26,7 +26,8 @@ public interface IMenuTypeExtension {
 
   static <T extends AbstractContainerMenu> MenuType<T> create(IContainerFactory<T> factory) {
     return new ExtendedMenuType<T, byte[]>(
-      (containerId, inventory, data) -> factory.create(containerId, inventory, new FriendlyByteBuf(Unpooled.wrappedBuffer(data))),
+      (containerId, inventory, data) -> factory.create(containerId, inventory,
+        new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(data), inventory.player.registryAccess())),
       DATA_CODEC);
   }
 }

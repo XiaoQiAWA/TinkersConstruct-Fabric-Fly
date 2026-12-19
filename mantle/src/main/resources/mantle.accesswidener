@@ -49,3 +49,6 @@ accessible field net/minecraft/core/HolderSet$Named contents Ljava/util/List;
 
 
 
+
+# PacketHelper needs Connection#isMemoryConnection to skip local memory connections
+accessible field net/minecraft/server/network/ServerCommonPacketListenerImpl connection Lnet/minecraft/network/Connection;

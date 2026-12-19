@@ -1,5 +1,6 @@
 package cn.neoforged.neoforge.fluids;
 
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.material.FluidState;
  */
 public final class MilkFluid extends BaseFlowingFluid {
   public MilkFluid() {
-    super(Fluid.Properties.of(), null);
+    super(Fluid.Properties.of().bucketItem(Items.MILK_BUCKET.builtInRegistryHolder().key()), null);
   }
 
   @Override

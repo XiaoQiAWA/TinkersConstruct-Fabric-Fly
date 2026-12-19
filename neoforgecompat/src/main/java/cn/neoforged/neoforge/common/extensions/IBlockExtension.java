@@ -58,9 +58,9 @@ public interface IBlockExtension {
     return isStickyBlock(state) || isStickyBlock(other);
   }
 
-  /** 该方块对实体的弹跳恢复系数。 */
+  /** 该方块对实体的弹跳恢复系数。默认沿用原版方块属性（普通方块为 0）。 */
   default float getBounceRestitution() {
-    return 0.5f;
+    return self().getBounceRestitution();
   }
 
   default float getBounceRestitution(Level level, BlockPos pos, BlockState blockState, Entity entity) {

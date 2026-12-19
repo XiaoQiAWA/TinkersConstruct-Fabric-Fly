@@ -46,8 +46,7 @@ public class PacketHelper {
 
   /** Sends packets for a static registry, which is skipped on an integrated server */
   public static void sendStaticRegistry(ServerPlayer player, CustomPacketPayload payload, CustomPacketPayload... payloads) {
-    net.minecraft.server.MinecraftServer server = player.level().getServer();
-    if (server != null && !server.isSingleplayer()) {
+    if (!player.connection.connection.isMemoryConnection()) {
       PacketDistributor.sendToPlayer(player, payload, payloads);
     }
   }

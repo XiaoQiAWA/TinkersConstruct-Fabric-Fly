@@ -18,6 +18,8 @@ public final class Capabilities {
       new ItemCapability<>("fluid/item");
     public static final BlockCapability<ResourceHandler<FluidResource>, @Nullable Direction> BLOCK =
       new BlockCapability<>("fluid/block");
+    public static final EntityCapability<ResourceHandler<FluidResource>, @Nullable Direction> ENTITY =
+      EntityCapability.create("fluid_handler");
 
     private Fluid() {
     }
@@ -28,6 +30,8 @@ public final class Capabilities {
       new BlockCapability<>("item/block");
     public static final ItemCapability<ResourceHandler<ItemResource>, ItemAccess> ITEM =
       new ItemCapability<>("item/item");
+    public static final EntityCapability<ResourceHandler<ItemResource>, @Nullable Void> ENTITY =
+      EntityCapability.createVoid("item_handler", ResourceHandler.class);
     public static final EntityCapability<ResourceHandler<ItemResource>, @Nullable Direction> ENTITY_AUTOMATION =
       EntityCapability.create("item_handler_automation");
 

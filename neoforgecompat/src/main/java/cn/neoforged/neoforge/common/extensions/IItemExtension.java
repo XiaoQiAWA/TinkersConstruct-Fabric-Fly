@@ -179,8 +179,8 @@ public interface IItemExtension {
     return false;
   }
 
-  /** 猪灵是否把该物品视为中立/货币。 */
+  /** 猪灵是否把该物品视为中立/货币（与原版金质装备一致）。 */
   default boolean makesPiglinsNeutral(ItemStack stack, LivingEntity wearer) {
-    return false;
+    return stack.is(net.minecraft.tags.ItemTags.PIGLIN_SAFE_ARMOR);
   }
 }

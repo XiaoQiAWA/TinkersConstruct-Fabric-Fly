@@ -32,14 +32,21 @@ public final class JeiFluidHelper {
     return fluid;
   }
 
+  /** Fabric JEI 的液体单位是 droplets（1 桶 = 81000 droplets），台面堆叠使用 mB（1 桶 = 1000 mB）。 */
+  private static final long DROPLETS_PER_MB = 81L;
+
+  private static long toDroplets(long millibuckets) {
+    return millibuckets > Long.MAX_VALUE / DROPLETS_PER_MB ? Long.MAX_VALUE : millibuckets * DROPLETS_PER_MB;
+  }
+
   /** Converts a fluid stack into a JEI fluid ingredient */
   public static IJeiFluidIngredient of(FluidStack stack) {
-    return new JeiFluidIngredient(FluidVariant.of(displayFluid(stack.getFluid()), stack.getComponentsPatch()), stack.getAmount());
+    return new JeiFluidIngredient(FluidVariant.of(displayFluid(stack.getFluid()), stack.getComponentsPatch()), toDroplets(stack.getAmount()));
   }
 
   /** Converts a fluid into a JEI fluid ingredient */
   public static IJeiFluidIngredient of(Fluid fluid, long amount) {
-    return new JeiFluidIngredient(FluidVariant.of(displayFluid(fluid)), amount);
+    return new JeiFluidIngredient(FluidVariant.of(displayFluid(fluid)), toDroplets(amount));
   }
 
   /** Converts a list of fluid stacks into JEI fluid ingredients */
@@ -50,7 +57,7 @@ public final class JeiFluidHelper {
   /** Converts a JEI fluid ingredient into a fluid stack */
   public static FluidStack toStack(IJeiFluidIngredient ingredient) {
     FluidVariant variant = ingredient.getFluidVariant();
-    return new FluidStack(variant.getFluid(), (int)Math.min(Integer.MAX_VALUE, ingredient.getAmount()), variant.getComponentsPatch());
+    return new FluidStack(variant.getFluid(), (int)Math.min(Integer.MAX_VALUE, ingredient.getAmount() / DROPLETS_PER_MB), variant.getComponentsPatch());
   }
 
   /** Gets the fluid displayed in a JEI slot, or {@link FluidStack#EMPTY} if the slot has no fluid */

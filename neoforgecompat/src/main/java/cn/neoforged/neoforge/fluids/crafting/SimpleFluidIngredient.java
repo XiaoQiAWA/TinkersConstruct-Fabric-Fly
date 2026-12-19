@@ -58,7 +58,8 @@ public class SimpleFluidIngredient extends FluidIngredient {
 
   @Override
   public SlotDisplay display() {
-    return new SlotDisplay.Composite(List.of());
+    // 兼容层未单独注册标签槽位显示类型，这里统一展开为逐个液体的槽位显示组合
+    return super.display();
   }
 
   @Override

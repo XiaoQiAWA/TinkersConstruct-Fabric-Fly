@@ -170,7 +170,13 @@ public final class NeoForgeRegistrationBridge {
       for (ResourceKey<? extends Registry<?>> key : CUSTOM_KEYS) {
         post(new RegisterEvent(key));
       }
+      // 炼药锅内容必须先于能力事件初始化（包含原版水/熔岩锅与模组注册的粉末雪锅）
+      cn.neoforged.neoforge.fluids.CauldronFluidContent.init();
       post(new RegisterCapabilitiesEvent());
+      // 模组注册完成后再补充原版与兜底能力提供者（桶、容器、炼药锅、玩家物品栏等）
+      cn.neoforged.neoforge.capabilities.CapabilityHooks.registerVanillaProviders(new RegisterCapabilitiesEvent());
+      cn.neoforged.neoforge.capabilities.CapabilityHooks.registerFallbackVanillaProviders(new RegisterCapabilitiesEvent());
+      cn.neoforged.neoforge.capabilities.CapabilityHooks.registerCauldronProviders(new RegisterCapabilitiesEvent());
       postEntityAttributes();
       ensureEntityAttributesPosted();
       post(new RegisterPayloadHandlersEvent());

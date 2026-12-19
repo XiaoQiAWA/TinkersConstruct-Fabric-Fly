@@ -76,4 +76,49 @@ public abstract class ItemStackExtensionMixin implements IItemStackExtension {
     ItemStack stack = self();
     return ((IItemExtension) stack.getItem()).getEnchantmentLevel(stack, enchantment);
   }
+
+  /** 耐久上限：转发到物品级扩展，使匠魂工具/护甲的伪装耐久生效。 */
+  public int getMaxDamage() {
+    ItemStack stack = self();
+    return ((IItemExtension) stack.getItem()).getMaxDamage(stack);
+  }
+
+  /** 当前损伤值：转发到物品级扩展。 */
+  public int getDamageValue() {
+    ItemStack stack = self();
+    return ((IItemExtension) stack.getItem()).getDamage(stack);
+  }
+
+  /** 设置损伤值：转发到物品级扩展。 */
+  public void setDamageValue(int damage) {
+    ItemStack stack = self();
+    ((IItemExtension) stack.getItem()).setDamage(stack, damage);
+  }
+
+  /** 是否已受损：转发到物品级扩展。 */
+  public boolean isDamaged() {
+    ItemStack stack = self();
+    return stack.isDamageableItem() && ((IItemExtension) stack.getItem()).isDamaged(stack);
+  }
+
+  /** 物品能力判定：转发到物品级扩展。 */
+  public boolean canPerformAction(cn.neoforged.neoforge.common.ItemAbility ability) {
+    ItemStack stack = self();
+    return ((IItemExtension) stack.getItem()).canPerformAction(stack, ability);
+  }
+
+  /**
+   * 损耗物品：NeoForge 在真正扣除耐久前先询问物品的 {@code damageItem}。
+   * 匠魂工具/护甲依赖该入口接管耐久扣除，返回 0 表示物品已自行处理损耗。
+   */
+  @com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod(
+    method = "hurtAndBreak(ILnet/minecraft/server/level/ServerLevel;Lnet/minecraft/server/level/ServerPlayer;Ljava/util/function/Consumer;)V")
+  private void neocompat$damageItem(int amount, net.minecraft.server.level.ServerLevel level,
+                                    @org.jetbrains.annotations.Nullable net.minecraft.server.level.ServerPlayer player,
+                                    java.util.function.Consumer<ItemStack> onBreak,
+                                    com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original) {
+    ItemStack stack = self();
+    int modified = ((IItemExtension) stack.getItem()).damageItem(stack, amount, player, onBreak);
+    original.call(modified, level, player, onBreak);
+  }
 }

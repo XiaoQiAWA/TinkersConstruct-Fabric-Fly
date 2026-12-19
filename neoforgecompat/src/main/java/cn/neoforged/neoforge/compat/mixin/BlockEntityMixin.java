@@ -122,7 +122,7 @@ public abstract class BlockEntityMixin implements IBlockEntityExtension, RenderD
     for (Map.Entry<AttachmentType<?>, Object> entry : neocompat$attachments.entrySet()) {
       AttachmentType<?> type = entry.getKey();
       Codec<?> codec = type.codec();
-      if (codec == null) {
+      if (codec == null && !type.isValueIoSerializable()) {
         continue;
       }
       Identifier id = neocompat$idOf(type);
@@ -132,7 +132,11 @@ public abstract class BlockEntityMixin implements IBlockEntityExtension, RenderD
       if (child == null) {
         child = output.child("NeoForgeAttachments");
       }
-      neocompat$store(child, id.getPath(), codec, entry.getValue());
+      if (type.isValueIoSerializable()) {
+        ((cn.neoforged.neoforge.common.util.ValueIOSerializable) entry.getValue()).serialize(child.child(id.getPath()));
+      } else {
+        neocompat$store(child, id.getPath(), codec, entry.getValue());
+      }
     }
   }
 
@@ -142,6 +146,14 @@ public abstract class BlockEntityMixin implements IBlockEntityExtension, RenderD
     input.child("NeoForgeAttachments").ifPresent(child -> {
       for (Map.Entry<Identifier, AttachmentType<?>> entry : CustomRegistries.values(NeoForgeRegistries.Keys.ATTACHMENT_TYPES).entrySet()) {
         AttachmentType<?> type = entry.getValue();
+        if (type.isValueIoSerializable()) {
+          child.child(entry.getKey().getPath()).ifPresent(sub -> {
+            Object created = type.create(this);
+            ((cn.neoforged.neoforge.common.util.ValueIOSerializable) created).deserialize(sub);
+            neocompat$attachmentMap().put(type, created);
+          });
+          continue;
+        }
         Codec<?> codec = type.codec();
         if (codec == null) {
           continue;

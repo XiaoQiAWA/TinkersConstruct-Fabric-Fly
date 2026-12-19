@@ -67,8 +67,8 @@ public final class Conditions {
       return;
     }
     bootstrapped = true;
-    register("true", AlwaysCondition.CODEC);
-    register("false", NeverCondition.CODEC);
+    register("always", AlwaysCondition.CODEC);
+    register("never", NeverCondition.CODEC);
     register("not", NotCondition.CODEC);
     register("and", AndCondition.CODEC);
     register("or", OrCondition.CODEC);
@@ -77,7 +77,7 @@ public final class Conditions {
     register("tag_empty", TagEmptyCondition.CODEC);
     register("tag_filled", TagFilledCondition.CODEC);
     register("registered", RegisteredCondition.CODEC);
-    register("features_enabled", FeatureFlagsEnabledCondition.CODEC);
+    register("feature_flags_enabled", FeatureFlagsEnabledCondition.CODEC);
   }
 
   private Conditions() {

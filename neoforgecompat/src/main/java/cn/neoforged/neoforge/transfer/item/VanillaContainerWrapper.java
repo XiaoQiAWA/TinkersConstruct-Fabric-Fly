@@ -168,8 +168,8 @@ public class VanillaContainerWrapper implements ResourceHandler<ItemResource> {
 
         @Override
         protected void setStack(ItemStack item) {
-            // Compat: 原版 Container 没有 3 参 setItem（insideTransaction=true 版本）。
-            container.setItem(index, item);
+            // 与 NeoForge 一致：事务内通过 3 参 setItem 写入，允许容器延迟事务性副作用
+            ((cn.neoforged.neoforge.common.extensions.ContainerExtension) container).setItem(index, item, true);
         }
 
         /// {@inheritDoc}
@@ -214,7 +214,25 @@ public class VanillaContainerWrapper implements ResourceHandler<ItemResource> {
             return resource.isEmpty() ? container.getMaxStackSize() : container.getMaxStackSize(resource.toStack());
         }
 
-        // Compat: 原版 Container 没有 NeoForge 注入的 onTransfer 回调（其默认实现为空），因此不覆写 insert/extract。
+        @Override
+        public int insert(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            int inserted = super.insert(index, resource, amount, transaction);
+            if (inserted > 0) {
+                ((cn.neoforged.neoforge.common.extensions.ContainerExtension) container)
+                  .onTransfer(this.index, inserted, transaction);
+            }
+            return inserted;
+        }
+
+        @Override
+        public int extract(int index, ItemResource resource, int amount, TransactionContext transaction) {
+            int extracted = super.extract(index, resource, amount, transaction);
+            if (extracted > 0) {
+                ((cn.neoforged.neoforge.common.extensions.ContainerExtension) container)
+                  .onTransfer(this.index, -extracted, transaction);
+            }
+            return extracted;
+        }
 
         // We override updateSnapshots to also schedule a setChanged call for the backing container.
         @Override

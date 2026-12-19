@@ -90,6 +90,15 @@ public final class CommonHooks {
     return level.removeBlock(pos, false);
   }
 
+  /** 是否可以把状态效果施加到生物上：先广播 {@code MobEffectEvent.Applicable}，再回退到原版判定。 */
+  public static boolean canMobEffectBeApplied(net.minecraft.world.entity.LivingEntity living,
+                                              net.minecraft.world.effect.MobEffectInstance effect,
+                                              @Nullable Entity source) {
+    var event = new cn.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable(living, effect, source);
+    NeoForge.EVENT_BUS.post(event);
+    return event.getApplicationResult();
+  }
+
   /** 生物落地事件，允许参与者改写坠落距离与伤害倍率。 */
   public static cn.neoforged.neoforge.event.entity.living.LivingFallEvent onLivingFall(
       net.minecraft.world.entity.LivingEntity entity, double distance, float damageMultiplier) {

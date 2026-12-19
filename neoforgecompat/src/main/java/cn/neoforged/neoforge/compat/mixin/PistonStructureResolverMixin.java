@@ -16,8 +16,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(PistonStructureResolver.class)
 public abstract class PistonStructureResolverMixin {
+  /** 原版 isSticky 硬编码只认黏液块与蜂蜜块，这里改为询问方块的 isStickyBlock 扩展。 */
+  @Inject(method = "isSticky", at = @At("HEAD"), cancellable = true)
+  private static void neocompat$isSticky(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+    cir.setReturnValue(((IBlockExtension) state.getBlock()).isStickyBlock(state));
+  }
+
+  /** 与 NeoForge 一致：双方都允许黏连时才视为可互相带动。 */
   @Inject(method = "canStickToEachOther", at = @At("HEAD"), cancellable = true)
   private static void neocompat$canStickTo(BlockState state, BlockState other, CallbackInfoReturnable<Boolean> cir) {
-    cir.setReturnValue(((IBlockExtension) state.getBlock()).canStickTo(state, other));
+    cir.setReturnValue(((IBlockExtension) state.getBlock()).canStickTo(state, other)
+      && ((IBlockExtension) other.getBlock()).canStickTo(other, state));
   }
 }

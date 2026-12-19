@@ -102,13 +102,8 @@ public class ArmorDyeingRecipe implements ITinkerStationRecipe, IMultiRecipe<IDi
     for (int i = 0; i < inv.getInputCount(); i++) {
       ItemStack stack = inv.getInput(i);
       if (!stack.isEmpty()) {
-        DyeColor dye = null;
-        for (DyeColor candidate : DyeColor.values()) {
-          if (stack.is(net.minecraft.world.item.Items.DYE.pick(candidate))) {
-            dye = candidate;
-            break;
-          }
-        }
+        // 26.4 中染料颜色由数据组件携带，直接读取即可兼容模组染料
+        DyeColor dye = stack.get(net.minecraft.core.component.DataComponents.DYE);
         if (dye != null) {
           int color = CommonColors.TEXTURE_TINT_COLORS.pick(dye);
           int r = ARGB.red(color);

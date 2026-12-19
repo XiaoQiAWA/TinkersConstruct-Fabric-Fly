@@ -110,8 +110,9 @@ public class SlimeGrassBlock extends GrassBlock implements BonemealableBlock {
   @Override
   public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
     // based on vanilla logic, reimplemented to remove dirt hardcode
-    // prevent loading unloaded chunks
-    if (!world.isLoaded(pos)) return;
+    // prevent loading unloaded chunks (spread touches pos ±(1,3,1))
+    if (!world.isLoaded(pos.offset(-1, -3, -1)) || !world.isLoaded(pos.offset(1, 1, 1))
+        || !world.isLoaded(pos.offset(-1, 0, 1)) || !world.isLoaded(pos.offset(1, 0, -1))) return;
 
     // if this is no longer valid grass, destroy
     if (!isValidPos(state, world, pos)) {

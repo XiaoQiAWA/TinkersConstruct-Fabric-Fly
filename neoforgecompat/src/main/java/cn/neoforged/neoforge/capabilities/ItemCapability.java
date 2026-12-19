@@ -40,6 +40,11 @@ public final class ItemCapability<T, C> {
     providers.put(item, provider);
   }
 
+  /** 该物品是否已有显式注册的能力提供者（用于兜底注册避免覆盖模组条目）。 */
+  public boolean hasProvider(Item item) {
+    return providers.containsKey(item);
+  }
+
   @Nullable
   public T getCapability(ItemStack stack, C context) {
     ItemCapabilityProvider<T, C> provider = providers.get(stack.getItem());

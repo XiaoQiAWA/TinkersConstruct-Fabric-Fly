@@ -76,3 +76,6 @@ accessible class net/minecraft/resources/RegistryLoadTask$PendingRegistration
 
 
 
+
+# fallback item capability: horse inventory access (NeoForge getInventory patch)
+accessible field net/minecraft/world/entity/animal/equine/AbstractHorse inventory Lnet/minecraft/world/SimpleContainer;

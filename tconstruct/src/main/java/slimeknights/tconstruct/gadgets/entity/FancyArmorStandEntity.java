@@ -143,17 +143,6 @@ public class FancyArmorStandEntity extends ArmorStand {
     return Component.translatable(getStandItem().getDescriptionId());
   }
 
-  @Override
-  protected void kill(ServerLevel level, DamageSource source) {
-    ItemStack stack = new ItemStack(getStandItem());
-    if (this.hasCustomName()) {
-      stack.set(DataComponents.CUSTOM_NAME, this.getCustomName());
-    }
-    Block.popResource(level, this.blockPosition(), stack);
-
-    this.kill(level);
-  }
-
 
   /** List of all stand types */
   public enum StandType implements StringRepresentable {

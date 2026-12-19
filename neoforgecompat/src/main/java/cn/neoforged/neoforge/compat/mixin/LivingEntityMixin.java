@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.Level;
@@ -22,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -94,6 +96,59 @@ public abstract class LivingEntityMixin {
       return;
     }
     original.call((double) event.getStrength(), event.getRatioX(), event.getRatioZ(), source, damage, flag);
+  }
+
+  /** 状态效果施加前广播 {@code MobEffectEvent.Applicable}，并让事件决定是否施加。 */
+  @Redirect(
+      method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;canBeAffected(Lnet/minecraft/world/effect/MobEffectInstance;)Z"))
+  private boolean neocompat$canMobEffectBeApplied(LivingEntity self, net.minecraft.world.effect.MobEffectInstance newEffect,
+                                                  net.minecraft.world.effect.MobEffectInstance argEffect, Entity source) {
+    return cn.neoforged.neoforge.common.CommonHooks.canMobEffectBeApplied(self, newEffect, source);
+  }
+
+  /** 施加状态效果时广播 {@code MobEffectEvent.Added}（包含已有同类效果的旧实例）。 */
+  @Inject(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z",
+      at = @At(value = "INVOKE", target = "Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;", shift = At.Shift.AFTER))
+  private void neocompat$fireEffectAdded(net.minecraft.world.effect.MobEffectInstance newEffect, Entity source, CallbackInfoReturnable<Boolean> cir) {
+    LivingEntity self = (LivingEntity) (Object) this;
+    // 这里拿不到局部变量 effect，直接按效果类型查询当前实例（与 NeoForge 的 oldEffectInstance 等价）
+    MobEffectInstance oldEffect = self.getEffect(newEffect.getEffect());
+    NeoForgeRegistrationBridge.post(new cn.neoforged.neoforge.event.entity.living.MobEffectEvent.Added(self, oldEffect, newEffect, source));
+  }
+
+  /** 坠落伤害计算前广播 {@code LivingFallEvent}，允许取消或改写坠落距离与伤害倍率。 */
+  @WrapMethod(method = "calculateFallDamage(DF)I")
+  private int neocompat$fireLivingFall(double distance, float damageMultiplier, Operation<Integer> original) {
+    LivingEntity self = (LivingEntity) (Object) this;
+    var event = cn.neoforged.neoforge.common.CommonHooks.onLivingFall(self, distance, damageMultiplier);
+    if (event.isCanceled()) {
+      return 0;
+    }
+    return original.call(event.getDistance(), event.getDamageMultiplier());
+  }
+
+  /** 移除状态效果前广播可取消的 {@code MobEffectEvent.Remove}。 */
+  @WrapMethod(method = "removeEffect(Lnet/minecraft/core/Holder;)Z")
+  private boolean neocompat$fireEffectRemove(net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect,
+                                              Operation<Boolean> original) {
+    if (cn.neoforged.neoforge.event.EventHooks.onEffectRemoved((LivingEntity) (Object) this, effect)) {
+      return false;
+    }
+    return original.call(effect);
+  }
+
+  /** 效果到期时广播可取消的 {@code MobEffectEvent.Expired}；取消则保留该效果继续计时。 */
+  @Redirect(method = "tickEffects",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/effect/MobEffectInstance;tickServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Ljava/lang/Runnable;)Z"))
+  private boolean neocompat$fireEffectExpired(net.minecraft.world.effect.MobEffectInstance effect, ServerLevel level,
+                                              LivingEntity entity, Runnable onUpdate) {
+    if (!effect.tickServer(level, entity, onUpdate)) {
+      var event = new cn.neoforged.neoforge.event.entity.living.MobEffectEvent.Expired(entity, effect);
+      NeoForgeRegistrationBridge.post(event);
+      return event.isCanceled();
+    }
+    return true;
   }
 
   /** 收集死亡流程中通过 {@code drop} 抛出的物品。 */

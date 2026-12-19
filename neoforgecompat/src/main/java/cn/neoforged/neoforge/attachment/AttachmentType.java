@@ -3,6 +3,7 @@ package cn.neoforged.neoforge.attachment;
 import com.mojang.serialization.Codec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import cn.neoforged.neoforge.common.util.ValueIOSerializable;
 
 import javax.annotation.Nullable;
 import java.util.function.Function;
@@ -16,22 +17,34 @@ public class AttachmentType<T> {
   @Nullable
   private final StreamCodec<RegistryFriendlyByteBuf, T> syncCodec;
   private final boolean copyOnDeath;
+  private final boolean valueIoSerializable;
 
   private AttachmentType(Function<Object, T> factory, @Nullable Codec<T> codec,
-                         @Nullable StreamCodec<RegistryFriendlyByteBuf, T> syncCodec, boolean copyOnDeath) {
+                         @Nullable StreamCodec<RegistryFriendlyByteBuf, T> syncCodec, boolean copyOnDeath,
+                         boolean valueIoSerializable) {
     this.factory = factory;
     this.codec = codec;
     this.syncCodec = syncCodec;
     this.copyOnDeath = copyOnDeath;
+    this.valueIoSerializable = valueIoSerializable;
   }
 
   public static <T> Builder<T> builder(Supplier<T> supplier) {
     return new Builder<>(holder -> supplier.get());
   }
 
-  /** 兼容层：可序列化附件（序列化编解码器需另行通过 {@link Builder#serialize} 指定）。 */
-  public static <T> Builder<T> serializable(Supplier<T> supplier) {
-    return new Builder<>(holder -> supplier.get());
+  /** 可序列化附件：通过 {@link ValueIOSerializable} 的 ValueInput/ValueOutput 写入存档。 */
+  public static <T extends ValueIOSerializable> Builder<T> serializable(Supplier<T> supplier) {
+    Builder<T> builder = new Builder<>(holder -> supplier.get());
+    builder.valueIoSerializable = true;
+    return builder;
+  }
+
+  /** 可序列化附件：允许附件捕获持有者引用。 */
+  public static <T extends ValueIOSerializable> Builder<T> serializable(Function<Object, T> factory) {
+    Builder<T> builder = new Builder<>(factory);
+    builder.valueIoSerializable = true;
+    return builder;
   }
 
   public static <T> Builder<T> builder(Function<Object, T> factory) {
@@ -59,6 +72,11 @@ public class AttachmentType<T> {
     return copyOnDeath;
   }
 
+  /** 是否通过 {@link ValueIOSerializable} 进行持久化。 */
+  public boolean isValueIoSerializable() {
+    return valueIoSerializable;
+  }
+
   public static class Builder<T> {
     private final Function<Object, T> factory;
     @Nullable
@@ -66,6 +84,7 @@ public class AttachmentType<T> {
     @Nullable
     private StreamCodec<RegistryFriendlyByteBuf, T> syncCodec;
     private boolean copyOnDeath;
+    private boolean valueIoSerializable;
 
     private Builder(Function<Object, T> factory) {
       this.factory = factory;
@@ -87,7 +106,7 @@ public class AttachmentType<T> {
     }
 
     public AttachmentType<T> build() {
-      return new AttachmentType<>(factory, codec, syncCodec, copyOnDeath);
+      return new AttachmentType<>(factory, codec, syncCodec, copyOnDeath, valueIoSerializable);
     }
   }
 }

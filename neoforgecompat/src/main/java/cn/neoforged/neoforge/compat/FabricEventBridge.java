@@ -69,7 +69,8 @@ public final class FabricEventBridge {
       PlayerInteractEvent.RightClickBlock event = new PlayerInteractEvent.RightClickBlock(
           player, hand, hitResult.getBlockPos(), hitResult);
       NeoForgeRegistrationBridge.post(event);
-      return event.isCanceled() ? InteractionResult.SUCCESS : InteractionResult.PASS;
+      // 与 NeoForge 一致：取消时返回事件指定的 cancellationResult（默认 PASS，继续后续交互）。
+      return event.isCanceled() ? event.getCancellationResult() : InteractionResult.PASS;
     });
   }
 }

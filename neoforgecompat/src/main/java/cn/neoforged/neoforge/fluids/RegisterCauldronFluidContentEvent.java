@@ -21,6 +21,8 @@ public class RegisterCauldronFluidContentEvent extends Event {
       throw new IllegalArgumentException("Cannot register a second fluid content for " + block);
     }
     contents.put(block, new Content(fluid, amount, levelProperty));
+    // 写入实际的炼药锅内容映射（重复注册会抛出与原版 NeoForge 一致的异常）
+    CauldronFluidContent.register(block, fluid, amount, levelProperty);
   }
 
   public Map<Block, Content> getContents() {

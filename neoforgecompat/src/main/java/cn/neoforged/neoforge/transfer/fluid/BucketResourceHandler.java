@@ -26,6 +26,8 @@ public final class BucketResourceHandler extends ItemAccessResourceHandler<Fluid
     protected FluidResource getResourceFrom(ItemResource accessResource, int index) {
         if (accessResource.getItem() instanceof BucketItem bucketItem) {
             return FluidResource.of(bucketItem.getContent());
+        } else if (accessResource.is(Items.MILK_BUCKET) && cn.neoforged.neoforge.common.NeoForgeMod.MILK.isBound()) {
+            return FluidResource.of(cn.neoforged.neoforge.common.NeoForgeMod.MILK.get());
         } else {
             return FluidResource.EMPTY;
         }

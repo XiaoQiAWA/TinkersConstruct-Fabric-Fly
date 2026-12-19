@@ -103,6 +103,38 @@ public final class EventHooks {
     return event.isCanceled();
   }
 
+  /** 实体 tick 前广播可取消的 {@code EntityTickEvent.Pre}。 */
+  public static cn.neoforged.neoforge.event.tick.EntityTickEvent.Pre fireEntityTickPre(Entity entity) {
+    var event = new cn.neoforged.neoforge.event.tick.EntityTickEvent.Pre(entity);
+    NeoForge.EVENT_BUS.post(event);
+    return event;
+  }
+
+  /** 实体 tick 后广播 {@code EntityTickEvent.Post}。 */
+  public static void fireEntityTickPost(Entity entity) {
+    NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.tick.EntityTickEvent.Post(entity));
+  }
+
+  /** 玩家 tick 前广播 {@code PlayerTickEvent.Pre}。 */
+  public static void firePlayerTickPre(Player player) {
+    NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.tick.PlayerTickEvent.Pre(player));
+  }
+
+  /** 玩家 tick 后广播 {@code PlayerTickEvent.Post}。 */
+  public static void firePlayerTickPost(Player player) {
+    NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
+  }
+
+  /** 移除状态效果前广播可取消的 {@code MobEffectEvent.Remove}；返回 true 表示取消移除。 */
+  public static boolean onEffectRemoved(LivingEntity entity, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect) {
+    return NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.living.MobEffectEvent.Remove(entity, effect)).isCanceled();
+  }
+
+  /** 移除状态效果前广播可取消的 {@code MobEffectEvent.Remove}；返回 true 表示取消移除。 */
+  public static boolean onEffectRemoved(LivingEntity entity, net.minecraft.world.effect.MobEffectInstance effectInstance) {
+    return NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.living.MobEffectEvent.Remove(entity, effectInstance)).isCanceled();
+  }
+
   /** 生物放置方块前的事件，返回 {@code true} 表示取消放置。 */
   public static boolean onBlockPlace(LivingEntity entity, BlockSnapshot blockSnapshot, Direction direction) {
     cn.neoforged.neoforge.event.level.BlockEvent.EntityPlaceEvent event =
