@@ -82,3 +82,6 @@ accessible field net/minecraft/world/entity/animal/equine/AbstractHorse inventor
 
 # RegisterKeyMappingsEvent needs to append modded categories to vanilla sort order
 accessible field net/minecraft/client/KeyMapping$Category SORT_ORDER Ljava/util/List;
+
+# 独立模型烘焙需要捕获原版模型烘焙器的内部实现类型
+accessible class net/minecraft/client/resources/model/ModelBakery$ModelBakerImpl

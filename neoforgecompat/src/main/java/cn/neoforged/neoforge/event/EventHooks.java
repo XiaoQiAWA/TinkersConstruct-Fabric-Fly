@@ -42,8 +42,11 @@ public final class EventHooks {
     return true;
   }
 
-  /** 物品被消耗时触发的事件；Fabric 移植层暂不广播。 */
+  /** 玩家销毁物品时广播 {@code PlayerDestroyItemEvent}。 */
   public static void onPlayerDestroyItem(Player player, ItemStack stack, InteractionHand hand) {
+    cn.neoforged.neoforge.event.entity.player.PlayerDestroyItemEvent event =
+        new cn.neoforged.neoforge.event.entity.player.PlayerDestroyItemEvent(player, stack, hand);
+    NeoForge.EVENT_BUS.post(event);
   }
 
   /** 物品使用完成时广播 {@code LivingEntityUseItemEvent.Finish}，返回事件改写后的结果物品。 */

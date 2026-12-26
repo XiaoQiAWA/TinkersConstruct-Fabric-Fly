@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** 让 NeoForge 的自定义液体覆盖层在屏幕特效渲染时生效。 */
+/** 让 NeoForge 的自定义方块/液体/火焰屏幕覆盖层在屏幕特效渲染时生效。 */
 @Mixin(ScreenEffectRenderer.class)
 public abstract class ScreenEffectRendererMixin {
   @Shadow
@@ -23,23 +23,38 @@ public abstract class ScreenEffectRendererMixin {
   private SpriteGetter sprites;
 
   @Inject(method = "submit", at = @At("HEAD"))
-  private void neoforgecompat$submitCustomFluidOverlay(float partialTicks, SubmitNodeCollector submitNodeCollector,
-                                                       PlayerRenderState playerRenderState,
-                                                       CameraRenderState cameraRenderState, boolean hideGui,
-                                                       CallbackInfo ci) {
-    CustomBlockScreenEffectRenderer renderer = IPlayerRenderStateExtension.customFluidOverlayOf(playerRenderState);
-    if (renderer == null) {
-      return;
-    }
+  private void neocompat$submitCustomOverlays(float partialTicks, SubmitNodeCollector submitNodeCollector,
+                                              PlayerRenderState playerRenderState,
+                                              CameraRenderState cameraRenderState, boolean hideGui,
+                                              CallbackInfo ci) {
     var avatar = playerRenderState.avatarRenderState;
-    if (cameraRenderState.entityRenderState.isSleeping || !playerRenderState.hasPlayer || avatar == null
-        || !cameraRenderState.isFirstPerson || avatar.isSpectator) {
+    if (cameraRenderState.entityRenderState.isSleeping || !playerRenderState.hasPlayer || avatar == null) {
       return;
     }
-    if (renderer.submit(playerRenderState, cameraRenderState, submitNodeCollector, new PoseStack(), this.sprites,
-        partialTicks, hideGui)) {
-      // 阻止原版水面覆盖层继续渲染
-      playerRenderState.waterOverlay = null;
+    PoseStack poseStack = new PoseStack();
+    // 方块覆盖层
+    CustomBlockScreenEffectRenderer blockRenderer = IPlayerRenderStateExtension.customBlockOverlayOf(playerRenderState);
+    if (blockRenderer != null && blockRenderer.submit(playerRenderState, cameraRenderState, submitNodeCollector,
+        poseStack, this.sprites, partialTicks, hideGui)) {
+      // 阻止原版方块覆盖层继续渲染
+      playerRenderState.blockOverlay = null;
+    }
+    if (cameraRenderState.isFirstPerson && !avatar.isSpectator) {
+      // 液体覆盖层
+      CustomBlockScreenEffectRenderer fluidRenderer = IPlayerRenderStateExtension.customFluidOverlayOf(playerRenderState);
+      if (fluidRenderer != null && fluidRenderer.submit(playerRenderState, cameraRenderState, submitNodeCollector,
+          poseStack, this.sprites, partialTicks, hideGui)) {
+        // 阻止原版水面覆盖层继续渲染
+        playerRenderState.waterOverlay = null;
+      }
+      // 火焰覆盖层
+      CustomBlockScreenEffectRenderer fireRenderer = IPlayerRenderStateExtension.customFireOverlayOf(playerRenderState);
+      if (fireRenderer != null && playerRenderState.isOnFire
+          && fireRenderer.submit(playerRenderState, cameraRenderState, submitNodeCollector,
+              poseStack, this.sprites, partialTicks, hideGui)) {
+        // 阻止原版火焰覆盖层继续渲染
+        playerRenderState.isOnFire = false;
+      }
     }
   }
 }

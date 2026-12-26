@@ -4,6 +4,8 @@ import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntMaps;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.subtypes.UidContext;
@@ -81,10 +83,36 @@ public class MeltingFuelHandler {
 
   /** Sets the solid fuels from the given fuel stacks */
   public static void registerSolidFuels(IIngredientManager ingredientManager) {
-    // 26.4 不再提供显式燃料时长表，JEI 燃料分类退化为标签示例列表
+    // 26.4 的固体燃料由原版 COOKING_FUEL 组件定义，直接遍历全部物品读取燃烧时长
+    Collection<ItemStack> allStacks = ingredientManager.getAllItemStacks();
+    List<ItemStack> fuels = new ArrayList<>(allStacks.size());
+    Object2IntMap<Object> newFuels = new Object2IntOpenHashMap<>(allStacks.size());
     itemHelper = ingredientManager.getIngredientHelper(VanillaTypes.ITEM_STACK);
-    allSolidFuels = List.of();
-    fuelDurations = Object2IntMaps.emptyMap();
+    for (ItemStack stack : allStacks) {
+      try {
+        int burnTime = getBurnTime(stack);
+        if (burnTime > 0) {
+          fuels.add(stack);
+          newFuels.put(itemHelper.getUid(stack, UidContext.Ingredient), burnTime);
+        }
+      } catch (RuntimeException | LinkageError e) {
+        TConstruct.LOG.error("Failed to check if item is fuel {}.", stack, e);
+      }
+    }
+    allSolidFuels = List.copyOf(fuels);
+    fuelDurations = Object2IntMaps.unmodifiable(newFuels);
+  }
+
+  /** 读取物品的恒定燃烧时长；依赖上下文的燃料在 JEI 阶段无法求值，直接忽略 */
+  private static int getBurnTime(ItemStack stack) {
+    var fuel = stack.get(net.minecraft.core.component.DataComponents.COOKING_FUEL);
+    if (fuel == null) {
+      return 0;
+    }
+    if (fuel.burnTime() instanceof net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt.Constant constant) {
+      return constant.value();
+    }
+    return 0;
   }
 
   /** Gets a list of all solid fuels for display in the fuel category */

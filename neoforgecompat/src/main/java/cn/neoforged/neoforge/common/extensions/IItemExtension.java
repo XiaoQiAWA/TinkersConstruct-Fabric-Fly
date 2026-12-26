@@ -21,6 +21,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
+import cn.neoforged.neoforge.common.ItemAbilities;
 import cn.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.Nullable;
 
@@ -67,7 +68,30 @@ public interface IItemExtension {
   }
 
   default boolean canPerformAction(ItemInstance stack, ItemAbility itemAbility) {
-    return false;
+    // 与原版工具能力保持一致（对应 NeoForge 的默认实现）
+    if (itemAbility == ItemAbilities.SWORD_SWEEP || itemAbility == ItemAbilities.SWORD_DIG) {
+      return stack.is(net.minecraft.tags.ItemTags.SWORDS);
+    } else if (itemAbility == ItemAbilities.SHOVEL_DOUSE) {
+      return stack.is(net.minecraft.tags.ItemTags.DOUSES_CAMPFIRES);
+    } else if (itemAbility == ItemAbilities.AXE_DIG) {
+      return stack.is(net.minecraft.tags.ItemTags.AXES);
+    } else if (itemAbility == ItemAbilities.PICKAXE_DIG) {
+      return stack.is(net.minecraft.tags.ItemTags.PICKAXES);
+    } else if (itemAbility == ItemAbilities.SHOVEL_DIG) {
+      return stack.is(net.minecraft.tags.ItemTags.SHOVELS);
+    } else if (itemAbility == ItemAbilities.HOE_DIG) {
+      return stack.is(net.minecraft.tags.ItemTags.HOES);
+    }
+    return switch (stack.typeHolder().value()) {
+      case net.minecraft.world.item.BrushItem ignored -> ItemAbilities.DEFAULT_BRUSH_ACTIONS.contains(itemAbility);
+      case net.minecraft.world.item.FireChargeItem ignored -> ItemAbilities.DEFAULT_FIRECHARGE_ACTIONS.contains(itemAbility);
+      case net.minecraft.world.item.FishingRodItem ignored -> ItemAbilities.DEFAULT_FISHING_ROD_ACTIONS.contains(itemAbility);
+      case net.minecraft.world.item.FlintAndSteelItem ignored -> ItemAbilities.DEFAULT_FLINT_ACTIONS.contains(itemAbility);
+      case net.minecraft.world.item.ShearsItem ignored -> ItemAbilities.DEFAULT_SHEARS_ACTIONS.contains(itemAbility);
+      case net.minecraft.world.item.SpyglassItem ignored -> ItemAbilities.DEFAULT_SPYGLASS_ACTIONS.contains(itemAbility);
+      case net.minecraft.world.item.TridentItem ignored -> ItemAbilities.DEFAULT_TRIDENT_ACTIONS.contains(itemAbility);
+      default -> false;
+    };
   }
 
   @Nullable

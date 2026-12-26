@@ -76,4 +76,11 @@ public interface IPlayerRenderStateExtension {
   static CustomBlockScreenEffectRenderer customBlockOverlayOf(PlayerRenderState state) {
     return CUSTOM_BLOCK_OVERLAYS.get(state);
   }
+
+  /** 清空该渲染状态的全部自定义覆盖层（原版每帧 reset 时调用）。 */
+  static void clearOverlays(PlayerRenderState state) {
+    CUSTOM_FLUID_OVERLAYS.remove(state);
+    CUSTOM_FIRE_OVERLAYS.remove(state);
+    CUSTOM_BLOCK_OVERLAYS.remove(state);
+  }
 }
