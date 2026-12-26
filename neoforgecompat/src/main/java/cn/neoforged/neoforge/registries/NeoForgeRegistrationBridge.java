@@ -172,6 +172,8 @@ public final class NeoForgeRegistrationBridge {
       }
       // 所有实体类型注册完成后再广播生成放置事件
       cn.neoforged.neoforge.compat.SpawnPlacementCompat.fire();
+      // 物品注册完成后广播默认组件修改事件
+      cn.neoforged.neoforge.internal.DataComponentModifiers.init();
       // 炼药锅内容必须先于能力事件初始化（包含原版水/熔岩锅与模组注册的粉末雪锅）
       cn.neoforged.neoforge.fluids.CauldronFluidContent.init();
       post(new RegisterCapabilitiesEvent());

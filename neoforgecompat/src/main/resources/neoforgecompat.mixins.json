@@ -47,6 +47,8 @@
     "BuiltInRegistriesMixin",
     "BuiltinRegistryBuilderMixin",
     "ContainerExtensionMixin",
+    "DataComponentInitializersMixin",
+    "DataComponentMapBuilderMixin",
     "DataGeneratorMixin",
     "DefaultAttributesMixin",
     "EnchantedCountIncreaseFunctionMixin",
