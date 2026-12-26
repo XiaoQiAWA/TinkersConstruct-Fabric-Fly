@@ -71,6 +71,7 @@
     "LootTableMixin",
     "MappedRegistryMixin",
     "PendingRegistrationMixin",
+    "PersistentEntitySectionManagerMixin",
     "PiglinAiMixin",
     "PistonStructureResolverMixin",
     "PlayerAttackMixin",
