@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.BlockUtil;
@@ -23,9 +22,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 /** 兼容层：潜影贝随机传送时广播 {@code EntityTeleportEvent.EnderEntity}。 */
 @Mixin(Shulker.class)
 public abstract class ShulkerMixin {
-  @Shadow
-  protected SynchedEntityData entityData;
-
   @Shadow
   @Final
   protected static final EntityDataAccessor<Byte> DATA_PEEK_ID = null;
@@ -69,7 +65,8 @@ public abstract class ShulkerMixin {
             level.gameEvent(GameEvent.TELEPORT, oldPos, GameEvent.Context.of(self));
             int packedDiff = BlockUtil.packDifferenceInPosition(oldPos, self.blockPosition(), 8, 8, 8);
             level.levelEvent(2016, oldPos, packedDiff);
-            this.entityData.set(DATA_PEEK_ID, (byte) 0);
+            // entityData 声明在父类 Entity 中，不能直接 @Shadow，改用公开访问器
+            self.getEntityData().set(DATA_PEEK_ID, (byte) 0);
             self.setTarget(null);
             return true;
           }
