@@ -63,6 +63,8 @@ public final class CompatInitializer implements ModInitializer {
 
     // 游戏内玩法事件桥接
     FabricEventBridge.register();
+    // 创造模式标签页内容修改事件桥接
+    CreativeTabBridge.register();
     // 配方实例同步（原版只同步配方展示数据）
     RecipeSync.registerClientbound();
     // 附件同步（类型在两侧注册，接收端由客户端入口注册）
