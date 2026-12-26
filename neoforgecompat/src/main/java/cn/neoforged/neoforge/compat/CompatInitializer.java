@@ -46,11 +46,20 @@ public final class CompatInitializer implements ModInitializer {
     });
     // 首次数据包加载不会触发 END_DATA_PACK_RELOAD，服务器启动完成时补一次
     ServerLifecycleEvents.SERVER_STARTED.register(CompatInitializer::reloadDataListeners);
+    ServerLifecycleEvents.SERVER_STARTING.register(server ->
+        NeoForgeRegistrationBridge.post(new cn.neoforged.neoforge.event.server.ServerStartingEvent(server)));
+    ServerLifecycleEvents.SERVER_STOPPING.register(server ->
+        NeoForgeRegistrationBridge.post(new cn.neoforged.neoforge.event.server.ServerStoppingEvent(server)));
     ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+      NeoForgeRegistrationBridge.post(
+          new cn.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent(handler.getPlayer()));
       OnDatapackSyncEvent sync = new OnDatapackSyncEvent(server.getPlayerList(), handler.getPlayer());
       NeoForgeRegistrationBridge.post(sync);
       RecipeSync.send(server, sync);
     });
+    ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+        NeoForgeRegistrationBridge.post(
+            new cn.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent(handler.getPlayer())));
 
     // 游戏内玩法事件桥接
     FabricEventBridge.register();

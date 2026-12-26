@@ -62,8 +62,11 @@ public final class FabricEventBridge {
   private static void registerEntityLeaveLevel() {
     ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) ->
         NeoForgeRegistrationBridge.post(new EntityLeaveLevelEvent(entity, level)));
-    ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) ->
-        NeoForgeRegistrationBridge.post(new EntityLeaveLevelEvent(player, origin)));
+    ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> {
+      NeoForgeRegistrationBridge.post(new EntityLeaveLevelEvent(player, origin));
+      NeoForgeRegistrationBridge.post(new PlayerEvent.PlayerChangedDimensionEvent(
+          player, origin.dimension(), destination.dimension()));
+    });
     ServerEntityLevelChangeEvents.AFTER_ENTITY_CHANGE_LEVEL.register((original, newEntity, origin, destination) ->
         NeoForgeRegistrationBridge.post(new EntityLeaveLevelEvent(original, origin)));
   }

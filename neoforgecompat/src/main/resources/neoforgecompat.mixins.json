@@ -78,6 +78,7 @@
     "RecipeManagerMixin",
     "RecipeOutputMixin",
     "RegistryLoadTaskMixin",
+    "ServerEntityMixin",
     "ServerLevelMixin",
     "SlotMixin",
     "TagAppenderMixin",
