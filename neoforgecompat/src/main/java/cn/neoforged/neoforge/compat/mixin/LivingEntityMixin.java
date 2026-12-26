@@ -378,6 +378,18 @@ public abstract class LivingEntityMixin {
     }
   }
 
+  /** 物品使用完成时广播 {@code LivingEntityUseItemEvent.Finish}，并采用事件改写后的结果物品。 */
+  @WrapOperation(method = "completeUsingItem",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;finishUsingItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)Lnet/minecraft/world/item/ItemStack;"))
+  private ItemStack neocompat$finishUsingItemWithEvent(ItemStack stack, Level level, LivingEntity user,
+                                                       Operation<ItemStack> original) {
+    LivingEntity self = (LivingEntity) (Object) this;
+    ItemStack copy = stack.copy();
+    int duration = self.getUseItemRemainingTicks();
+    ItemStack result = original.call(stack, level, user);
+    return EventHooks.onItemUseFinish(self, copy, duration, result);
+  }
+
   /** 随机传送（末影人/消耗物品）时广播对应的 {@code EntityTeleportEvent} 子类。 */
   @WrapOperation(method = "checkPositionAndTeleport",
       at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;teleportTo(DDD)V"))

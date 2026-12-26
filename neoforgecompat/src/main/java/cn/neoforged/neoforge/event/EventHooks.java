@@ -46,6 +46,14 @@ public final class EventHooks {
   public static void onPlayerDestroyItem(Player player, ItemStack stack, InteractionHand hand) {
   }
 
+  /** 物品使用完成时广播 {@code LivingEntityUseItemEvent.Finish}，返回事件改写后的结果物品。 */
+  public static ItemStack onItemUseFinish(LivingEntity entity, ItemStack item, int duration, ItemStack result) {
+    cn.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish event =
+        new cn.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish(entity, item, duration, result);
+    NeoForge.EVENT_BUS.post(event);
+    return event.getResultStack();
+  }
+
   /** 爆炸开始；返回 true 表示事件被取消，调用方应中止爆炸。 */
   public static boolean onExplosionStart(Level level, Explosion explosion) {
     ExplosionEvent.Start event = new ExplosionEvent.Start(level, explosion);
