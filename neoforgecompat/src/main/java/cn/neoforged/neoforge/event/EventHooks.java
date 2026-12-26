@@ -3,6 +3,7 @@ package cn.neoforged.neoforge.event;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -10,6 +11,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
@@ -133,6 +135,52 @@ public final class EventHooks {
   /** 移除状态效果前广播可取消的 {@code MobEffectEvent.Remove}；返回 true 表示取消移除。 */
   public static boolean onEffectRemoved(LivingEntity entity, net.minecraft.world.effect.MobEffectInstance effectInstance) {
     return NeoForge.EVENT_BUS.post(new cn.neoforged.neoforge.event.entity.living.MobEffectEvent.Remove(entity, effectInstance)).isCanceled();
+  }
+
+  /** 传送命令执行前广播 {@code EntityTeleportEvent.TeleportCommand}。 */
+  public static cn.neoforged.neoforge.event.entity.EntityTeleportEvent.TeleportCommand onEntityTeleportCommand(
+      Entity entity, ServerLevel targetLevel, double targetX, double targetY, double targetZ) {
+    var event = new cn.neoforged.neoforge.event.entity.EntityTeleportEvent.TeleportCommand(
+        entity, targetLevel, targetX, targetY, targetZ);
+    NeoForge.EVENT_BUS.post(event);
+    return event;
+  }
+
+  /** 随机分散命令传送前广播 {@code EntityTeleportEvent.SpreadPlayersCommand}。 */
+  public static cn.neoforged.neoforge.event.entity.EntityTeleportEvent.SpreadPlayersCommand onEntityTeleportSpreadPlayersCommand(
+      Entity entity, ServerLevel targetLevel, double targetX, double targetY, double targetZ) {
+    var event = new cn.neoforged.neoforge.event.entity.EntityTeleportEvent.SpreadPlayersCommand(
+        entity, targetLevel, targetX, targetY, targetZ);
+    NeoForge.EVENT_BUS.post(event);
+    return event;
+  }
+
+  /** 末影人与潜影贝随机传送前广播 {@code EntityTeleportEvent.EnderEntity}。 */
+  public static cn.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderEntity onEnderTeleport(
+      LivingEntity entity, double targetX, double targetY, double targetZ) {
+    var event = new cn.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderEntity(
+        entity, targetX, targetY, targetZ);
+    NeoForge.EVENT_BUS.post(event);
+    return event;
+  }
+
+  /** 末影珍珠落地时广播 {@code EntityTeleportEvent.EnderPearl}。 */
+  public static cn.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderPearl onEnderPearlLand(
+      ServerPlayer entity, double targetX, double targetY, double targetZ, ThrownEnderpearl pearlEntity,
+      float attackDamage, @Nullable HitResult hitResult) {
+    var event = new cn.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderPearl(
+        entity, targetX, targetY, targetZ, pearlEntity, attackDamage, hitResult);
+    NeoForge.EVENT_BUS.post(event);
+    return event;
+  }
+
+  /** 消耗物品触发随机传送前广播 {@code EntityTeleportEvent.ItemConsumption}。 */
+  public static cn.neoforged.neoforge.event.entity.EntityTeleportEvent.ItemConsumption onItemConsumptionTeleport(
+      LivingEntity entity, ItemStack itemStack, double targetX, double targetY, double targetZ) {
+    var event = new cn.neoforged.neoforge.event.entity.EntityTeleportEvent.ItemConsumption(
+        entity, itemStack, targetX, targetY, targetZ);
+    NeoForge.EVENT_BUS.post(event);
+    return event;
   }
 
   /** 生物放置方块前的事件，返回 {@code true} 表示取消放置。 */

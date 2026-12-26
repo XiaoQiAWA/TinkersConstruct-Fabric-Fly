@@ -27,6 +27,13 @@ import cn.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import cn.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 import cn.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import cn.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
+import cn.neoforged.neoforge.event.EventHooks;
+import cn.neoforged.neoforge.event.entity.EntityTeleportEvent;
+import cn.neoforged.neoforge.compat.TeleportCompat;
+import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.level.block.state.BlockState;
+import java.util.function.Predicate;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import cn.neoforged.neoforge.registries.NeoForgeRegistrationBridge;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -369,6 +376,37 @@ public abstract class LivingEntityMixin {
         item.hurtAndBreak(fixedDamage, user, hand.asEquipmentSlot());
       }
     }
+  }
+
+  /** 随机传送（末影人/消耗物品）时广播对应的 {@code EntityTeleportEvent} 子类。 */
+  @WrapOperation(method = "checkPositionAndTeleport",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;teleportTo(DDD)V"))
+  private void neocompat$randomTeleportWithEvent(LivingEntity self, double x, double y, double z,
+                                                 Operation<Void> original) {
+    if (self.level() instanceof ServerLevel) {
+      ItemStack consumed = TeleportCompat.currentConsumedStack();
+      EntityTeleportEvent event = null;
+      if (!consumed.isEmpty()) {
+        event = EventHooks.onItemConsumptionTeleport(self, consumed, x, y, z);
+      } else if (self instanceof Enderman) {
+        event = EventHooks.onEnderTeleport(self, x, y, z);
+      }
+      if (event != null) {
+        if (event.isCanceled()) {
+          TeleportCompat.markTeleportCanceled();
+          return;
+        }
+        x = event.getTargetX();
+        y = event.getTargetY();
+        z = event.getTargetZ();
+      }
+    }
+    original.call(self, x, y, z);
+  }
+
+  @ModifyReturnValue(method = "checkPositionAndTeleport", at = @At("RETURN"))
+  private boolean neocompat$applyRandomTeleportCancel(boolean original) {
+    return TeleportCompat.consumeTeleportCanceled() ? false : original;
   }
 
   /** 收集死亡流程中通过 {@code drop} 抛出的物品。 */

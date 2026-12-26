@@ -81,8 +81,13 @@
     "RegistryLoadTaskMixin",
     "ServerEntityMixin",
     "ServerLevelMixin",
+    "ShulkerMixin",
     "SlotMixin",
+    "SpreadPlayersCommandMixin",
     "TagAppenderMixin",
+    "TeleportCommandMixin",
+    "TeleportRandomlyConsumeEffectMixin",
+    "ThrownEnderpearlMixin",
     "TagEntryMixin",
     "TooltipContextMixin"
   ],
