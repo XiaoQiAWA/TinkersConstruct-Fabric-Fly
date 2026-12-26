@@ -12,9 +12,17 @@ import cn.neoforged.neoforge.common.ItemAbility;
 
 /** 兼容层：注入到 {@link ItemStack} 的 NeoForge 扩展。 */
 public interface IItemStackExtension {
-  /** 物品属性修饰符（含组件提供的部分）。 */
+  /** 物品属性修饰符（含组件提供的部分），并广播 {@code ItemAttributeModifierEvent} 允许外部修改。 */
   default ItemAttributeModifiers getAttributeModifiers() {
-    return ((ItemStack) this).getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+    ItemStack stack = (ItemStack) this;
+    ItemAttributeModifiers defaultModifiers = stack.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+    if (defaultModifiers.modifiers().isEmpty() && stack.getItem() instanceof IItemExtension extension) {
+      defaultModifiers = extension.getDefaultAttributeModifiers(stack);
+    }
+    cn.neoforged.neoforge.event.ItemAttributeModifierEvent event =
+        new cn.neoforged.neoforge.event.ItemAttributeModifierEvent(stack, defaultModifiers);
+    cn.neoforged.neoforge.registries.NeoForgeRegistrationBridge.post(event);
+    return event.build();
   }
 
   /** 横扫攻击命中范围，与原版挥击一致。 */

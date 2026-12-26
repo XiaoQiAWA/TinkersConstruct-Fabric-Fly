@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import cn.neoforged.neoforge.common.extensions.IItemExtension;
+import cn.neoforged.neoforge.common.extensions.IItemStackExtension;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -29,21 +30,7 @@ public abstract class ItemStackAttributeModifiersMixin {
       target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"))
   private Object neocompat$applyDefaultAttributeModifiers(Object original) {
     ItemStack self = (ItemStack) (Object) this;
-    // 组件显式配置了修饰符时以组件为准；原版物品默认带一个空的属性组件，空组件也要回退
-    ItemAttributeModifiers component = self.get(DataComponents.ATTRIBUTE_MODIFIERS);
-    if (component != null && !component.modifiers().isEmpty()) {
-      return original;
-    }
-    if (self.getItem() instanceof IItemExtension extension) {
-      ItemAttributeModifiers defaults = extension.getDefaultAttributeModifiers(self);
-      if (!defaults.modifiers().isEmpty()) {
-        if (!loggedDefaultModifiers) {
-          loggedDefaultModifiers = true;
-          LOGGER.info("[neocompat] applied item default attribute modifiers for {}", self.getItem());
-        }
-        return defaults;
-      }
-    }
-    return original;
+    // 与 NeoForge 一致：先取组件/物品默认修饰符，再广播 ItemAttributeModifierEvent 允许外部修改
+    return ((IItemStackExtension) self).getAttributeModifiers();
   }
 }

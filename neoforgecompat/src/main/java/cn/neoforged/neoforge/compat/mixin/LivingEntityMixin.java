@@ -8,8 +8,15 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlocksAttacks;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.player.Player;
+import cn.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent;
+import java.util.Optional;
 import net.minecraft.world.phys.Vec3;
 import cn.neoforged.neoforge.common.CommonHooks;
 import cn.neoforged.neoforge.common.damagesource.DamageContainer;
@@ -262,6 +269,106 @@ public abstract class LivingEntityMixin {
       return event.isCanceled();
     }
     return true;
+  }
+
+  /** 当前 {@code applyItemBlocking} 调用的上下文（支持嵌套调用）。 */
+  @Unique
+  private static final class ShieldContext {
+    final DamageSource source;
+    final float damage;
+    LivingShieldBlockEvent event;
+
+    ShieldContext(DamageSource source, float damage) {
+      this.source = source;
+      this.damage = damage;
+    }
+  }
+
+  @Unique
+  private static final ThreadLocal<Deque<ShieldContext>> neocompat$shieldContexts =
+      ThreadLocal.withInitial(ArrayDeque::new);
+
+  /**
+   * 在 {@code applyItemBlocking} 中广播 {@code LivingShieldBlockEvent}：
+   * 与 NeoForge 一致，事件可决定是否格挡、格挡多少伤害以及盾牌消耗的耐久。
+   */
+  @WrapMethod(method = "applyItemBlocking")
+  private Optional<Float> neocompat$applyItemBlockingWithEvent(ServerLevel level, DamageSource source, float damage,
+                                                               Operation<Optional<Float>> original) {
+    Deque<ShieldContext> stack = neocompat$shieldContexts.get();
+    ShieldContext context = new ShieldContext(source, damage);
+    stack.push(context);
+    Optional<Float> result;
+    try {
+      result = original.call(level, source, damage);
+    } finally {
+      stack.pop();
+      if (stack.isEmpty()) {
+        neocompat$shieldContexts.remove();
+      }
+    }
+    if (context.event == null) {
+      return result;
+    }
+    if (!context.event.getBlocked()) {
+      return Optional.empty();
+    }
+    return Optional.of(context.event.getBlockedDamage());
+  }
+
+  @WrapOperation(method = "applyItemBlocking",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;hurtBlockingItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/InteractionHand;F)V"))
+  private void neocompat$fireShieldBlock(BlocksAttacks blocksAttacks, Level level, ItemStack item, LivingEntity user,
+                                         InteractionHand hand, float damage, Operation<Void> original) {
+    ShieldContext context = neocompat$shieldContexts.get().peek();
+    if (context == null) {
+      original.call(blocksAttacks, level, item, user, hand, damage);
+      return;
+    }
+    DamageContainer container = new DamageContainer(context.source, context.damage);
+    LivingShieldBlockEvent event = new LivingShieldBlockEvent(user, container, damage, true);
+    NeoForgeRegistrationBridge.post(event);
+    context.event = event;
+    if (!event.getBlocked()) {
+      return;
+    }
+    container.setBlockedDamage(event);
+    int shieldDamage = event.shieldDamage();
+    if (shieldDamage >= 0) {
+      neocompat$hurtBlockingItem(level, item, user, hand, shieldDamage);
+    } else {
+      original.call(blocksAttacks, level, item, user, hand, event.getBlockedDamage());
+    }
+  }
+
+  @WrapOperation(method = "applyItemBlocking",
+      at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;blockUsingItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/damagesource/DamageSource;FZ)V"))
+  private void neocompat$blockUsingItemWithEvent(LivingEntity self, ServerLevel level, LivingEntity attacker,
+                                                 DamageSource source, float damage, boolean fullyBlocked,
+                                                 Operation<Void> original) {
+    ShieldContext context = neocompat$shieldContexts.get().peek();
+    if (context != null && context.event != null) {
+      if (!context.event.getBlocked()) {
+        return;
+      }
+      original.call(self, level, attacker, source, damage, context.event.getBlockedDamage() >= context.damage);
+      return;
+    }
+    original.call(self, level, attacker, source, damage, fullyBlocked);
+  }
+
+  /** 与 NeoForge 扩展的 {@code hurtBlockingItem(..., fixedDamage)} 一致：扣除指定耐久。 */
+  @Unique
+  private static void neocompat$hurtBlockingItem(Level level, ItemStack item, LivingEntity user, InteractionHand hand,
+                                                 int fixedDamage) {
+    if (user instanceof Player player) {
+      if (!level.isClientSide()) {
+        player.awardStat(Stats.ITEM_USED.get(item.getItem()));
+      }
+      if (fixedDamage > 0) {
+        item.hurtAndBreak(fixedDamage, user, hand.asEquipmentSlot());
+      }
+    }
   }
 
   /** 收集死亡流程中通过 {@code drop} 抛出的物品。 */
