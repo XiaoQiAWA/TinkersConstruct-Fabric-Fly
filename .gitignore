@@ -15,7 +15,6 @@ Thumbs.db
 /build/
 /mantle/build/
 /tconstruct/build/
-/neoforgecompat/build/
 /run/
 #generated data caches
 /src/generated/**/.cache/

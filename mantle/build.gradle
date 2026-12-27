@@ -11,6 +11,10 @@ base {
 }
 
 repositories {
+    maven {
+        name = 'LocalCompat'
+        url = rootProject.uri('repo')
+    }
     mavenCentral()
     maven {
         name = 'BlameJared'
@@ -45,9 +49,9 @@ dependencies {
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-    // NeoForge API 兼容层，作为 jar-in-jar 嵌入
-    implementation project(':neoforgecompat')
-    include project(':neoforgecompat')
+    // NeoForge API 兼容层（独立仓库构建产物，存放于仓库内置本地 Maven，作为 jar-in-jar 嵌入）
+    implementation 'cn.neoforged.compat:neoforgecompat:1.0.0+26.4'
+    include 'cn.neoforged.compat:neoforgecompat:1.0.0+26.4'
 
     // JEI 26.4 Fabric API is optional at runtime but needed to compile the
     // Mantle ingredient helpers and plugin.

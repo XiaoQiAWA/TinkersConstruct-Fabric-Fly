@@ -13,6 +13,10 @@ base {
 }
 
 repositories {
+    maven {
+        name = 'LocalCompat'
+        url = rootProject.uri('repo')
+    }
     mavenCentral()
     maven {
         name = 'BlameJared'
@@ -68,9 +72,9 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
     // 已移植的 Mantle 与 NeoForge API 兼容层。
-    // 兼容层只作为 Mantle 的嵌套依赖分发，这里不再重复 include。
+    // 兼容层使用独立仓库构建出的 jar，只作为 Mantle 的嵌套依赖分发，这里不再重复 include。
     implementation project(':mantle')
-    implementation project(':neoforgecompat')
+    implementation 'cn.neoforged.compat:neoforgecompat:1.0.0+26.4'
 
     compileOnly "mezz.jei:jei-${project.minecraft_version}-fabric-api:${project.jei_version}"
     compileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"

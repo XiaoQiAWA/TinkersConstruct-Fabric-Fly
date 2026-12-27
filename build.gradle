@@ -4,7 +4,7 @@ plugins {
 }
 
 tasks.named('build') {
-    dependsOn ':mantle:build', ':neoforgecompat:build', ':tconstruct:build'
+    dependsOn ':mantle:build', ':tconstruct:build'
 }
 
 // 便捷入口：在根目录直接生成三合一发布包

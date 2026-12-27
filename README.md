@@ -3,8 +3,9 @@
 把 [Tinkers' Construct](https://github.com/SlimeKnights/TinkersConstruct)（匠魂）及其前置 [Mantle](https://github.com/SlimeKnights/Mantle)
 移植到 **Minecraft 26.4 / Fabric** 的非官方版本。
 
-仓库同时包含一个独立的 NeoForge API 兼容层（`neoforgecompat`），在 Fabric 上提供 `cn.neoforged.*`
-命名空间，使上游 NeoForge 形态的代码可以基本原样编译、运行。
+NeoForge API 兼容层已独立为单独仓库 [NeoForgeCompat-Fabric](https://github.com/XiaoQiAWA/NeoForgeCompat-Fabric)，
+在 Fabric 上提供 `cn.neoforged.*` 命名空间，使上游 NeoForge 形态的代码可以基本原样编译、运行。
+本仓库通过内置本地 Maven 仓库 `repo/` 中的预编译 `neoforgecompat-1.0.0+26.4.jar` 作为依赖，并随 Mantle 以 jar-in-jar 方式打包。
 
 - 仓库：<https://github.com/XiaoQiAWA/TinkersConstruct-Fabric-Fly>
 - 发布页：<https://github.com/XiaoQiAWA/TinkersConstruct-Fabric-Fly/releases>
@@ -33,11 +34,11 @@
 | --- | --- |
 | `mantle` | Mantle 公共库：流体、配方、数据加载、书、GUI 框架等 |
 | `tconstruct` | 匠魂本体：工具、材料、冶炼炉、铸造、JEI 分类等 |
-| `neoforgecompat` | NeoForge API 兼容层（mod id `neoforgeapi-fabric`），把能力、事件、传输与渲染 API 桥接到 Fabric |
+| `repo/` | 本地 Maven 仓库，存放预编译的 NeoForge API 兼容层（mod id `neoforgeapi-fabric`）jar 与 POM |
 
 ## 构建
 
-需要 JDK 25。
+需要 JDK 25。兼容层已预编译并随仓库提供，直接构建即可，无需额外拉取兼容层源码。
 
 ```powershell
 # Windows
